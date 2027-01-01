@@ -2,11 +2,11 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { CircleCheck, CircleX } from "lucide-react";
 import type { Booking } from "@/lib/types";
 import { api, errorMessage } from "@/lib/api";
 import { formatRange, formatShortDate } from "@/lib/format";
 import { refreshBookings } from "@/lib/refresh";
-import { Lamp } from "@/components/lamp";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,6 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 type Answer = "confirm" | "decline";
 
@@ -91,6 +92,7 @@ const takeFocus = (note: HTMLElement | null) => note?.focus({ preventScroll: tru
 /** Takes the place of the buttons, and of their focus, once a request is answered. */
 export function AnswerNote({ booking }: { booking: Booking }) {
   const isConfirmed = booking.status === "confirmed";
+  const Icon = isConfirmed ? CircleCheck : CircleX;
   const firstName = booking.creatorName.split(" ")[0];
 
   return (
@@ -99,7 +101,10 @@ export function AnswerNote({ booking }: { booking: Booking }) {
       tabIndex={-1}
       className="flex items-center gap-3 rounded-sm text-[15px] text-body outline-offset-4"
     >
-      <Lamp lit={isConfirmed} className="w-6.5" />
+      <Icon
+        className={cn("size-6 shrink-0", isConfirmed ? "text-success" : "text-muted")}
+        aria-hidden
+      />
       <span>
         <strong className="font-semibold text-ink">
           {isConfirmed ? "Booking confirmed." : "Request declined."}

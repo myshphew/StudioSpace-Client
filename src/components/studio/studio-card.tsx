@@ -3,16 +3,15 @@ import { cn } from "@/lib/utils";
 import type { Availability, StudioSummary } from "@/lib/types";
 import { useLists } from "@/lib/lists";
 import { formatMoney } from "@/lib/format";
-import { Lamp } from "@/components/lamp";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/status";
 import { FavoriteButton } from "@/components/studio/favorite-button";
 import { StudioImage } from "@/components/studio/studio-image";
 
-const AVAILABILITY: Record<Availability, { label: string; isLit: boolean }> = {
-  available: { label: "Available", isLit: true },
-  limited: { label: "Limited availability", isLit: true },
-  full: { label: "Full this week", isLit: false },
+const AVAILABILITY: Record<Availability, string> = {
+  available: "Available",
+  limited: "Limited availability",
+  full: "Full this week",
 };
 
 export function StudioCard({
@@ -25,7 +24,6 @@ export function StudioCard({
   className?: string;
 }) {
   const category = useLists().labelOf(studio.category);
-  const availability = studio.availability && AVAILABILITY[studio.availability];
 
   return (
     <article className={cn("group relative flex h-full flex-col", className)}>
@@ -68,10 +66,14 @@ export function StudioCard({
           <p className="text-[15px] text-muted">
             <span className="type-card text-ink">{formatMoney(studio.hourlyRate)}</span> / hr
           </p>
-          {availability ? (
-            <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <Lamp lit={availability.isLit} className="w-5" />
-              {availability.label}
+          {studio.availability ? (
+            <p
+              className={cn(
+                "text-right text-sm font-semibold",
+                studio.availability === "full" ? "text-muted" : "text-ink",
+              )}
+            >
+              {AVAILABILITY[studio.availability]}
             </p>
           ) : null}
         </div>

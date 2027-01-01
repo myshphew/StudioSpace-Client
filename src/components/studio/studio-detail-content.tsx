@@ -12,7 +12,6 @@ import { BookingPanel } from "@/components/booking/booking-panel";
 import { SimilarStudios } from "@/components/studio/similar-studios";
 import { FavoriteButton } from "@/components/studio/favorite-button";
 import { StarRating, StarRow } from "@/components/status";
-import { Lamp } from "@/components/lamp";
 import { Button } from "@/components/ui/button";
 import { useFreeDay } from "@/components/booking/use-booking-choice";
 
@@ -73,10 +72,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                 <p className="text-muted">No reviews yet</p>
               )}
               {NOT_BOOKABLE[studio.status] ? (
-                <p className="flex items-center gap-2 font-semibold">
-                  <Lamp className="w-5" />
-                  {NOT_BOOKABLE[studio.status]}
-                </p>
+                <p className="font-semibold">{NOT_BOOKABLE[studio.status]}</p>
               ) : (
                 <NextFreeDay studio={studio} />
               )}
@@ -197,14 +193,14 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
 
 const CRUMB = "inline-block py-2 underline-offset-4 hover:text-ink hover:underline";
 
-/** Lit while there is still a day to book. */
 function NextFreeDay({ studio }: { studio: Studio }) {
   const { isReady, freeDay } = useFreeDay(studio);
   if (!isReady) return null;
   return (
-    <p className="flex items-center gap-2 font-semibold">
-      <Lamp lit={freeDay !== null} className="w-5" />
-      {freeDay ? `Next free on ${formatDate(freeDay, { weekday: "short", month: "short", day: "numeric" })}` : "No free days right now"}
+    <p className="font-semibold">
+      {freeDay
+        ? `Next free on ${formatDate(freeDay, { weekday: "short", month: "short", day: "numeric" })}`
+        : "No free days right now"}
     </p>
   );
 }

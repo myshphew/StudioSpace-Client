@@ -7,7 +7,6 @@ import useSWR from "swr";
 import type { StudioSummary } from "@/lib/types";
 import { formatMoney, pluralize } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
-import { Lamp } from "@/components/lamp";
 import { LoadError } from "@/components/load-error";
 import { DeleteStudioDialog, useStatusChange } from "@/components/host/studio-actions";
 import { Button } from "@/components/ui/button";
@@ -51,7 +50,6 @@ export function MyListingsContent() {
           href="/my-listings/requests"
           className="group flex flex-wrap items-center gap-4 rounded-md border border-line bg-surface px-5 py-4 transition-colors hover:border-ink"
         >
-          <Lamp className="w-6" />
           <span className="text-[15px] text-body">
             <strong className="font-semibold text-ink">{waiting}</strong> booking{" "}
             {waiting === 1 ? "request is" : "requests are"} waiting for your answer

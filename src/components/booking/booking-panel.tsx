@@ -12,7 +12,6 @@ import { BookingDialog } from "@/components/booking/booking-dialog";
 import { BookingPicker } from "@/components/booking/booking-picker";
 import { PriceSummary, Row } from "@/components/booking/price-summary";
 import { useBookingChoice } from "@/components/booking/use-booking-choice";
-import { Lamp } from "@/components/lamp";
 import { BookingStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
 
@@ -46,11 +45,10 @@ export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: s
   if (sent) {
     return (
       <aside
-        className="rounded-lg border border-line bg-surface px-6 pb-7 shadow-card sm:px-7"
+        className="rounded-lg border border-line bg-surface p-6 shadow-card sm:p-7"
         aria-live="polite"
       >
-        <Lamp cord={10} className="w-20" />
-        <h2 className="type-block mt-6 text-ink">Request sent.</h2>
+        <h2 className="type-block text-ink">Request sent.</h2>
         <p className="mt-3 leading-relaxed text-body">
           {hostName} has your request now. You&rsquo;ll see the answer in My Bookings. Until
           it&rsquo;s confirmed, the time isn&rsquo;t held for you.
@@ -110,21 +108,15 @@ export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: s
           <Button size="lg" disabled={!ready} onClick={start}>
             Book Workspace Now
           </Button>
-          <div className="flex items-start gap-3.5">
-            <Lamp className="w-7" />
-            <p className="text-[15px] leading-relaxed text-body">
-              This sends a request. The time is yours once {hostName} confirms it, and you pay them
-              directly.
-            </p>
-          </div>
+          <p className="text-[15px] leading-relaxed text-body">
+            This sends a request. The time is yours once {hostName} confirms it, and you pay them
+            directly.
+          </p>
         </>
       ) : (
-        <div className="flex items-start gap-3.5">
-          <Lamp className="w-7" />
-          <p className="text-[15px] leading-relaxed text-body">
-            This studio isn&rsquo;t taking booking requests right now.
-          </p>
-        </div>
+        <p className="text-[15px] leading-relaxed text-body">
+          This studio isn&rsquo;t taking booking requests right now.
+        </p>
       )}
 
       <BookingDialog

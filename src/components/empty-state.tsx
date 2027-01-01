@@ -1,7 +1,6 @@
-import { Lamp } from "@/components/lamp";
 import { cn } from "@/lib/utils";
 
-/** Shown where there is nothing yet: a quiet room with the lamp off. */
+/** Shown where there is nothing yet: what it is for, and where to go next. */
 export function EmptyState({
   title,
   description,
@@ -19,12 +18,11 @@ export function EmptyState({
     <div
       role={role}
       className={cn(
-        "flex flex-col items-center rounded-lg bg-quiet px-6 pb-14 text-center sm:px-8",
+        "flex flex-col items-center rounded-lg bg-quiet px-6 py-16 text-center sm:px-8 sm:py-20",
         className,
       )}
     >
-      <Lamp cord={14} className="w-20" />
-      <p className="type-block mt-8 text-ink">{title}</p>
+      <p className="type-block text-ink">{title}</p>
       <p className="mt-3 max-w-md leading-relaxed text-body">{description}</p>
       {action ? <div className="mt-6">{action}</div> : null}
     </div>

@@ -5,7 +5,6 @@ import { Avatar } from "@/components/avatar";
 import { DateBlock } from "@/components/booking/date-block";
 import { InvoiceButton } from "@/components/booking/invoice-button";
 import { AnswerButtons, AnswerNote, ClashWarning } from "@/components/host/request-answer";
-import { Lamp } from "@/components/lamp";
 import { BookingStatusBadge } from "@/components/status";
 
 /** One booking as the studio's host sees it. */
@@ -78,8 +77,7 @@ export function RequestRow({
             <ClashWarning clash={clash} />
           </div>
         ) : sameDay.length > 0 ? (
-          <p className="mt-2.5 flex items-start gap-2.5">
-            <Lamp lit className="mt-0.5 w-4" />
+          <p className="mt-2.5">
             {sameDay.length === 1
               ? `You also host ${sameDay[0].creatorName} that day, ${formatRange(sameDay[0])}.`
               : `You also host ${sameDay.length} other bookings that day.`}

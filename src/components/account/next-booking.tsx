@@ -8,7 +8,6 @@ import type { Booking, StudioPage } from "@/lib/types";
 import { bookingHref } from "@/lib/bookings";
 import { formatDate, formatRange } from "@/lib/format";
 import { InvoiceButton } from "@/components/booking/invoice-button";
-import { Lamp } from "@/components/lamp";
 import { BookingStatusBadge } from "@/components/status";
 import { StudioDrawing } from "@/components/account/studio-drawing";
 import { StudioImage } from "@/components/studio/studio-image";
@@ -50,21 +49,14 @@ export function NextBooking({
   return (
     <section
       aria-labelledby="next-booking"
-      className="relative overflow-hidden rounded-lg bg-quiet @min-[50rem]:grid @min-[50rem]:grid-cols-[minmax(0,1fr)_clamp(320px,40%,400px)]"
+      className="overflow-hidden rounded-lg bg-quiet @min-[50rem]:grid @min-[50rem]:grid-cols-[minmax(0,1fr)_clamp(320px,40%,400px)]"
     >
-      {/* Where there is no space for the drawing, only its lamp. */}
-      <Lamp
-        lit
-        cord={14}
-        className="absolute right-6 top-0 w-14 @2xl:right-10 @2xl:w-20 @min-[50rem]:hidden"
-      />
-
       <div className="flex flex-col items-start px-5 py-6 @2xl:px-10 @2xl:py-9">
         <h2 id="next-booking" className="font-semibold text-body">
           {isHost ? "Next at your studio" : "Your next booking"}
         </h2>
         <p className="mt-3.5 font-display text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-ink @2xl:text-[40px]">
-          <span className="block pr-16 @2xl:pr-0">
+          <span className="block">
             {formatDate(booking.date, { weekday: "long", month: "short", day: "numeric" })}
           </span>
           <span className="block">{formatRange(booking)}</span>

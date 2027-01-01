@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LampSteps, type LampStep } from "@/components/marketing/lamp-steps";
+import { Steps, type Step } from "@/components/marketing/steps";
 import { PageHeader, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
         />
       </Reveal>
       <div className="mt-12">
-        <LampSteps steps={CREATOR_STEPS} />
+        <Steps steps={CREATOR_STEPS} />
       </div>
 
       <Reveal className="mt-10">
@@ -56,7 +56,7 @@ export default function HowItWorksPage() {
         />
       </Reveal>
       <div className="mt-12">
-        <LampSteps steps={HOST_STEPS} />
+        <Steps steps={HOST_STEPS} />
       </div>
 
       {/* What you always control */}
@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
   );
 }
 
-const CREATOR_STEPS: LampStep[] = [
+const CREATOR_STEPS: Step[] = [
   {
     title: "Browse",
     copy: "Filter by neighbourhood, category, capacity or hourly rate — then look inside every space with photos, equipment lists and host notes.",
@@ -120,11 +120,10 @@ const CREATOR_STEPS: LampStep[] = [
   {
     title: "Confirm and create",
     copy: "Once the host confirms, the time is yours and you see the exact address. Pay the host directly and show up ready to work.",
-    isLit: true,
   },
 ];
 
-const HOST_STEPS: LampStep[] = [
+const HOST_STEPS: Step[] = [
   {
     title: "List",
     copy: "Add your studio step by step — the basics, pricing, photos, equipment and the hours it's available.",
@@ -136,12 +135,10 @@ const HOST_STEPS: LampStep[] = [
   {
     title: "Confirm or decline",
     copy: "Confirm a booking to hold the time, or decline it so the creator can look at other spaces.",
-    isLit: true,
   },
   {
     title: "Meet your creators",
     copy: "Deal directly with creators for payment and session details — many turn once-off bookings into regular clients.",
-    isLit: true,
   },
 ];
 

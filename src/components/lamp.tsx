@@ -1,11 +1,10 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The lamp from the logo. Lit means a studio is free or a booking is confirmed.
- * Unlit means waiting, empty or not found. Screen readers skip it, so always
- * say the same thing in words next to it.
+ * The lamp from the logo. Only for the few large scenes named in design.md, never
+ * as a small mark in a list, tab or badge. Screen readers skip it.
  *
- * Set the width with a class such as `w-5`. `cord` is the length of the cable
+ * Set the width with a class such as `w-44`. `cord` is the length of the cable
  * above the lamp, on a scale where the lamp is 46 wide.
  */
 export function Lamp({
