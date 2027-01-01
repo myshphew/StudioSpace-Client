@@ -13,11 +13,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CATEGORY_META, CATEGORY_ORDER } from "@/lib/constants";
-import { todayISO } from "@/lib/format";
+import { useToday } from "@/lib/hooks";
 
 /** Hero search — location, studio type and date hand off to /studios. */
 export function SearchBar() {
   const router = useRouter();
+  const today = useToday();
   const [location, setLocation] = useState("");
   const [category, setCategory] = useState<string>("");
   const [date, setDate] = useState("");
@@ -84,7 +85,7 @@ export function SearchBar() {
         <Input
           type="date"
           value={date}
-          min={todayISO()}
+          min={today || undefined}
           onChange={(e) => setDate(e.target.value)}
           placeholder="Choose a date"
           className="rounded-none border-0 bg-neutral-50 focus:shadow-[inset_0_0_0_2px_var(--color-neutral-950)]"
