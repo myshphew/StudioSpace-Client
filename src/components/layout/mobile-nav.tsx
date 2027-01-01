@@ -50,7 +50,10 @@ export function MobileNav() {
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-neutral-200 p-0 sm:max-w-sm">
+      <DialogContent
+        showClose={false}
+        className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-neutral-200 p-0 sm:max-w-sm"
+      >
         <DialogTitle className="sr-only">Navigation</DialogTitle>
         <div className="flex min-h-full flex-col">
           <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-neutral-200 px-5">
