@@ -139,6 +139,7 @@ The server decides this on every request. Hiding a button is helpful, but it is 
 | `GET /api/bookings/requests` | Signed in | Only for studios you own |
 | `PATCH /api/bookings/:id/confirm` or `/decline` | Host of that studio | Pending bookings only |
 | `PATCH /api/bookings/:id/cancel` | Creator of that booking | Pending or confirmed only |
+| `GET /api/bookings/:id/invoice` | Creator and host of that booking | Confirmed only. A PDF |
 | `GET`, `PUT`, `DELETE /api/favorites` | Signed in | Own favourites only |
 | `POST /api/uploads` | Signed in | Size and type limits |
 | `POST /api/newsletter`, `/api/contact` | Everyone | Strict request limit |

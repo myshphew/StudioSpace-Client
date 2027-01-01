@@ -8,6 +8,7 @@ import { api, errorMessage } from "@/lib/api";
 import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
 import { refreshBookings } from "@/lib/refresh";
 import { Avatar } from "@/components/avatar";
+import { InvoiceButton } from "@/components/booking/invoice-button";
 import { BookingStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
 import {
@@ -93,7 +94,11 @@ export function BookingRequestCard({
             Decline
           </Button>
         </div>
-      ) : null}
+      ) : (
+        <div className="shrink-0 empty:hidden">
+          <InvoiceButton booking={booking} label={`Download invoice for ${booking.creatorName}`} />
+        </div>
+      )}
 
       <AnswerDialog booking={booking} answer={asking} onClose={() => setAsking(null)} />
     </li>

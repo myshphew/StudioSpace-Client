@@ -98,7 +98,7 @@ const SECTIONS = [
     title: "Fees, payments and deposits",
     paragraphs: [
       "Money never moves through StudioSpace. Session fees and any security deposit shown on a listing are arranged and settled directly between host and creator by whatever means both sides agree on.",
-      "Because of that, StudioSpace issues no invoices, refunds or payment protection. Get payment terms clear in writing with your host or guest before the session.",
+      "Both of you can download an invoice for a confirmed booking. It shows the agreed time and price, and isn't proof of payment. StudioSpace gives no refunds or payment protection, so get payment terms clear in writing before the session.",
     ],
   },
   {
