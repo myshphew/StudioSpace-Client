@@ -127,6 +127,3 @@ export const SORT_OPTIONS = [
 ] as const;
 
 export type SortValue = (typeof SORT_OPTIONS)[number]["value"];
-
-/** Booking flow guard message used when the selected slot disappears. */
-export const SLOT_GONE = "This time slot is no longer available.";

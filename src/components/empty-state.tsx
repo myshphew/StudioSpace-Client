@@ -36,12 +36,3 @@ export function EmptyState({
     </div>
   );
 }
-
-/** Marked-duplicate guard: availability/price shown on cards lives with the card. */
-export function DemoDataNote({ className }: { className?: string }) {
-  return (
-    <p className={cn("text-[11px] uppercase tracking-[0.08em] text-muted", className)}>
-      Demo data — fictional spaces for design review
-    </p>
-  );
-}

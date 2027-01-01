@@ -29,4 +29,4 @@ export const IMG = {
   auditorium: base("1587825140708-dfaf72ae4b04"),
 } as const;
 
-export type ImgKey = keyof typeof IMG;
+type ImgKey = keyof typeof IMG;
