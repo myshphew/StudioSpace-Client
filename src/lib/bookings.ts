@@ -16,13 +16,20 @@ export function useWaitingCount() {
   return data?.bookings.filter((booking) => booking.status === "pending").length ?? 0;
 }
 
-/** True when another booking of the same studio was already confirmed for this time. */
-export const isTaken = (request: Booking, all: Booking[]) =>
-  request.status === "pending" &&
-  all.some(
-    (other) =>
-      other.status === "confirmed" &&
-      other.studioId === request.studioId &&
-      other.date === request.date &&
-      overlaps(other, request),
-  );
+/** Another booking of the same studio that was already confirmed for this time. */
+export const clashOf = (request: Booking, all: Booking[]) =>
+  request.status === "pending"
+    ? all.find(
+        (other) =>
+          other.status === "confirmed" &&
+          other.studioId === request.studioId &&
+          other.date === request.date &&
+          overlaps(other, request),
+      )
+    : undefined;
+
+/** What else the host has confirmed for the day of this request. */
+export const sameDay = (request: Booking, all: Booking[]) =>
+  request.status === "pending"
+    ? all.filter((other) => other.status === "confirmed" && other.date === request.date)
+    : [];
