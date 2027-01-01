@@ -10,7 +10,7 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 Accounts are on the server: registering, logging in, logging out and editing your profile all use the real database. Studios, bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's studios or bookings yet.
 
-The server has its own project, in the `server` folder next to this one. Moving studios and bookings to it is the biggest remaining piece. After it come a few missing screens and parts, listed below.
+The server has its own project, in the `server` folder next to this one. It can already add, list, view, change and delete studios, with sample data to try it on, but the pages here don't use that yet. Connecting them and moving bookings to the server is the biggest remaining piece. After it come a few missing screens and parts, listed below.
 
 ## What StudioSpace is
 
@@ -135,7 +135,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Partly | The server sets the cookies and answers `401`. Studio and booking requests still need building. See [security.md](security.md) |
+| Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Partly | The server sets the cookies and answers `401`. The studio routes are protected too. Booking requests still need building. See [security.md](security.md) |
 | Challenge 2: no double bookings | Partly | Checked in the browser only, so two people can still clash |
 | Challenge 3: light and dark theme | Missing | Plan in [design.md](design.md) |
 | Optional: PDF invoice for confirmed bookings | Missing | |
@@ -184,11 +184,11 @@ These apply to both the site and the server. The server has the final say.
 
 ## Data to store in MongoDB
 
-Better Auth creates its own collections for users, sessions and linked accounts. StudioSpace adds three more. Field names follow [types.ts](src/lib/types.ts).
+Better Auth creates its own collections for users, sessions and linked accounts. StudioSpace adds four more. Field names follow [types.ts](src/lib/types.ts).
 
 **`studios`**
 
-- Owner: `ownerId`, `ownerEmail`, `ownerName`
+- Owner: `ownerId`. The name and email come from the account, so they are never out of date
 - About: `name`, `tagline`, `description`, `category`, `city`, `area`, `address`, `sizeSqft`, `capacity`
 - Price and rules: `hourlyRate`, `securityDeposit`, `minHours`, `maxHours`, `cancellationPolicy`
 - Content: `images`, `amenities`, `equipment`, `rating`, `reviewCount`
@@ -206,7 +206,9 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 
 - `userId`, `studioId`, `createdAt`, with one record per user and studio
 
-Reviews are sample text today. The brief asks to show them, not to let people write them.
+**`reviews`**
+
+- `studioId`, `author`, `context`, `rating`, `date`, `text`. These are sample reviews, added by the server's `npm run seed`. The brief asks to show them, not to let people write them.
 
 ## Known bugs
 
