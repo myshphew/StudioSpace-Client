@@ -1,76 +1,87 @@
 # StudioSpace
 
-A peer-to-peer marketplace for creative workspaces — photography studios, podcast rooms, rehearsal spaces, darkrooms — built with Next.js 16 (App Router, Cache Components / Partial Prerendering), Tailwind CSS v4 and a shadcn-style Radix UI kit.
+A marketplace where people rent creative spaces from each other by the hour: photo studios, film stages, podcast rooms, music studios and art workshops.
 
-Accounts are saved on the [StudioSpace server](https://github.com/myshphew/StudioSpace-Server). Studios, bookings and favorites are still sample data in your own browser, and move to the server next.
+- **Live site:** not online yet. Add the link here.
+- **Server:** [StudioSpace-Server](https://github.com/myshphew/StudioSpace-Server), a separate project
 
-## Quick start
+## Try it
+
+On the Login page, choose **Use the test account**. It needs no password. To log in by hand:
+
+| | |
+| --- | --- |
+| Email | `demo@studiospace.app` |
+| Password | Add the live site's test password here |
+
+The test account is shared, so don't put anything private in it.
+
+## Features
+
+- **Explore studios:** search, filters for category, price, size, rating, amenities and free dates, and sorting
+- **Studio pages:** a photo gallery, equipment, opening hours, reviews and a calendar that shows only free times
+- **Booking:** ask for a time, and the host confirms or declines it. Two bookings for the same time can't both be confirmed
+- **Hosting:** add a studio in five steps with photo upload, then update, pause, archive or delete it
+- **Your account:** dashboard, bookings, booking requests, favorites and profile
+- **PDF invoices** for confirmed bookings, for the creator and the host
+- **Login** with email or Google, kept in cookies that scripts on the page can't read
+- **Light and dark theme**, on phones, tablets and computers
+
+People pay the host directly. StudioSpace never handles money.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix UI, SWR, Swiper, Sonner, Lenis and Lucide. The server uses Express, MongoDB and Better Auth.
+
+## Run it on your computer
+
+You need Node.js 22.24 or newer. Put both projects next to each other, in folders named `client` and `server`, and start the server first. Its README explains how.
+
+Then, in this folder:
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build (31 routes, static + PPR)
-npm run lint       # eslint (react-compiler-era rules enabled)
+cp .env.example .env
+npm run dev
 ```
 
-### Run it with the server
+Open http://localhost:3000. To check that the server is connected, open http://localhost:3000/api/health.
 
-Logging in needs the server, which is a separate project. Start it first, then copy `.env.example` to `.env` here and start the site. Requests to `/api` are passed on to the server, so both share one address. To check, open http://localhost:3000/api/health.
-
-Every account starts with sample studios, bookings and favorites, saved in your browser under `studiospace.demo.v2`.
-
-## What's in the demo
-
-- **Explore** — `/studios` with search, category filter, sort and availability labels; studio detail pages with gallery, amenities, host info and fictional reviews.
-- **Booking** — pick a date, start time and duration from the studio's real weekly hours; submit a *request* (never an instant reservation); the host must **approve** it before the time is locked. Overlapping requests can be declined, and the decline tells the creator the slot is gone.
-- **Host side** — Add Studio wizard (5 steps, draft or publish), My Listings with publish/pause/archive statuses, request queue with Approve/Decline, per-studio booking registers, full listing editor (photos, equipment, amenities, weekly hours, blackout dates, book-ahead window).
-- **Account** — profile editing, My Bookings with cancel, Favorites, and login, register and logout on the server. Google login turns on once the server has its keys.
-- **Guest access** — browsing is open; gated pages bounce guests to `/login?next=…`.
-
-Payment is deliberately not part of the demo: pricing is shown in **৳ (BDT)** with the security deposit listed separately, and every booking flow states that payment is arranged directly with the host.
-
-## Routes
-
-| Access | Routes |
+| Command | What it does |
 | --- | --- |
-| Public | `/`, `/studios`, `/studios/[id]`, `/how-it-works`, `/about`, `/contact`, `/faq`, `/terms`, `/privacy` |
-| Guest only | `/login`, `/register` |
-| Signed in | `/profile`, `/my-bookings`, `/favorites`, `/add-studio`, `/my-listings`, `/studios/edit/[id]`, `/my-listings/[id]/bookings`, `/my-listings/requests` |
-| System | not-found (inline 404 inside studio detail), `error.tsx`, `loading.tsx` |
+| `npm run dev` | Starts the site and updates it when you save a file |
+| `npm run build`, then `npm start` | Builds and runs the live version |
+| `npm run lint` | Looks for mistakes in the code |
+| `npx tsc --noEmit` | Looks for type errors. Run a build first, because it creates some of the types |
 
-Password reset and email verification are left out on purpose.
+## Settings
 
-## How the demo data layer works
+| Name | What to put there |
+| --- | --- |
+| `API_ORIGIN` | The server's address, with no slash at the end. Read when the site is built, so build again after changing it |
+| `NEXT_PUBLIC_SITE_URL` | The address people use to open the site, with no slash at the end |
 
-`src/lib/demo/store.ts` is the seam. It exposes an observable store seeded from `SEED_STUDIOS` + localStorage, and its function signatures mirror the future REST contract:
+## Put it online
 
-- **Listings** — `allStudios`, `getStudioById`, `createListing`, `updateListing`, `setListingStatus`
-- **Bookings** — `createBooking`, `acceptBooking`, `declineBooking`, `cancelBooking`, `bookingConflicts`, `displayStatus`
-- **Favorites** — `toggleFavorite`, `isFavorite`
+The server's README has the full list of steps, in order, for MongoDB Atlas, the server and this site. The part for this site, on [Vercel](https://vercel.com):
 
-Connecting the real backend (an external Express + MongoDB service) means swapping these bodies for `fetch` calls; pages and components don't change.
+1. Import this repository. Vercel recognises Next.js by itself.
+2. Add both settings above, with the live addresses.
+3. Deploy, then open `/api/health` on the live site. It should say `"database":"connected"`.
+4. Put the live link and the test password at the top of this file.
 
-House rules that keep the store safe with React 19 + Cache Components:
+## Where things are
 
-- First client paint matches the prerendered HTML: components read **subscribed snapshots** (`useDemoData`) rather than store getters during render, so nothing time- or storage-dependent renders early.
-- Clock-dependent work (availability labels, preselected dates, footer year) happens only after mount via the `useMounted()` external store in `src/lib/hooks.ts` — no clocks during prerender, no `setState` in effects.
-- Ownership-gated screens (`RequireAuth`) only render once the session store is hydrated; forms then mount with a `key` and seed from state initializers instead of sync effects.
+| Folder or file | What is in it |
+| --- | --- |
+| `src/app/(main)` | The pages with the header and footer |
+| `src/app/(auth)` | Login and Register |
+| `src/components` | Everything on the pages, grouped by subject. `ui` has the basic parts |
+| `src/lib/api.ts` | Talks to the server |
+| `src/lib/auth/session.tsx` | Who is logged in |
+| `next.config.ts` | Passes `/api` on to the server, and sets the security headers |
+| [product.md](product.md) | What the site must do |
+| [design.md](design.md) | How it looks |
+| [security.md](security.md) | How accounts and data stay safe |
 
-## Architecture notes
-
-- `src/app/(main)` — public shell (header/mobile nav/footer); `src/app/(auth)` — split-screen auth layout.
-- `src/lib/auth/session.tsx` — who is signed in, as the server says.
-- `src/lib/demo/store.ts` — observable data store (`useSyncExternalStore`-compatible).
-- `src/lib/hooks.ts` — `useDemoData`, `useMounted`, `useAvailabilityFor`.
-- `src/lib/schedule.ts` — slot generation, overlap prevention, availability labels; `src/lib/format.ts` — BDT currency, dates, labels.
-- `src/components` — `studio/`, `booking/`, `host/`, `account/`, `marketing/`, `layout/`, `ui/`.
-
-## Design system
-
-- Canvas cream `#F7F4EE`, charcoal `#111111`, signal orange `#FF6B35`; soft tint backgrounds for status colors (status is never color alone — badges carry text).
-- Type: Satoshi for display headings, Instrument Sans for UI, Instrument Serif for editorial accents.
-- Editorial layout language: big display numerals, generous whitespace, "eyebrow" labels.
-
-## Stack
-
-Next.js 16.4.5 · React 19.3 · Tailwind CSS v4 · Radix UI (`radix-ui` package) · lucide-react · sonner · lenis (smooth scrolls) · react-compiler lint rules.
+Password reset and email verification are left out on purpose, as the brief asks.
