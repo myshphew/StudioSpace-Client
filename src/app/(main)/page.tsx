@@ -7,7 +7,7 @@ import { FeaturedStudios } from "@/components/marketing/featured-studios";
 import { CategoryGrid } from "@/components/marketing/category-grid";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/section";
-import { IMG } from "@/lib/demo/images";
+import { IMG } from "@/lib/photos";
 import { HomeSteps } from "@/components/marketing/home-steps";
 
 export default function HomePage() {

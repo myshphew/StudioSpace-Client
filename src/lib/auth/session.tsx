@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { api, errorMessage } from "@/lib/api";
-import { ensureUserContent } from "@/lib/demo/store";
 import type { User } from "@/lib/types";
 
 const LOGGED_OUT_NOTE = "studiospace.logged-out";
@@ -48,11 +47,6 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     window.sessionStorage.removeItem(LOGGED_OUT_NOTE);
     toast.success("You're logged out.");
   }, []);
-
-  // Studios and bookings are still samples in the browser.
-  useEffect(() => {
-    if (user) ensureUserContent(user.id, user.name);
-  }, [user]);
 
   return (
     <SessionContext

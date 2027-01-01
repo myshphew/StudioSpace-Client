@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import type { Booking } from "@/lib/types";
+import useSWR from "swr";
+import type { Booking, StudioSummary } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
 import { useDemoData } from "@/lib/hooks";
 import { formatMoney } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
+import { LoadError } from "@/components/load-error";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ListingStatusBadge } from "@/components/status";
@@ -26,18 +28,16 @@ export function StudioBookingsContent() {
   const { user, ready } = useSession();
   const data = useDemoData();
   const routeId = useParams().id as string;
+  const mine = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
   const [tab, setTab] = useState<TabValue>("pending");
 
-  if (!ready) return null;
-
-  if (!user) {
-    return <NoPermission />;
+  if (!ready || !user) return null;
+  if (!mine.data) {
+    if (mine.error) return <LoadError error={mine.error} onRetry={() => mine.mutate()} />;
+    return <div className="skeleton h-40 w-full rounded-md" aria-busy="true" />;
   }
 
-  // Ownership from the subscribed snapshot; RequireAuth only lets children
-  // through once the store is hydrated, so a miss is genuine.
-  const listing =
-    data.listings.find((l) => l.ownerId === user.id && l.id === routeId) ?? null;
+  const listing = mine.data.studios.find((studio) => studio.id === routeId);
 
   if (!listing) return <NoPermission />;
 
@@ -67,10 +67,10 @@ export function StudioBookingsContent() {
         </div>
         <div className="flex flex-wrap gap-2.5">
           <span className="text-sm text-neutral-600">
-            {formatMoney(listing.hourlyRate)} / hour
+            {formatMoney(listing.hourlyRate)} / hr
           </span>
           <Button asChild variant="ghost" size="sm">
-            <Link href={`/my-listings/${listing.id}/edit`}>Edit Listing</Link>
+            <Link href={`/studios/edit/${listing.id}`}>Update Studio</Link>
           </Button>
         </div>
       </div>

@@ -1,7 +1,4 @@
-/**
- * Verified Unsplash photography used for demo listings.
- * Wrapped in helper so query params stay consistent.
- */
+/** Photos from Unsplash used on the site, and offered as samples to hosts. */
 const base = (id: string) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=1600&auto=format&fit=crop`;
 

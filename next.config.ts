@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
     const api = process.env.API_ORIGIN;
     return api ? [{ source: "/api/:path*", destination: `${api}/api/:path*` }] : [];
   },
+  // The edit page's old address.
+  async redirects() {
+    return [
+      { source: "/my-listings/:id/edit", destination: "/studios/edit/:id", permanent: true },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

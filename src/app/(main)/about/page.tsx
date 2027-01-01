@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Eyebrow, PageHeader, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
-import { IMG } from "@/lib/demo/images";
+import { IMG } from "@/lib/photos";
 
 export const metadata = {
   title: "About — StudioSpace",

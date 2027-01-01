@@ -55,7 +55,10 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            // Updating your own studio isn't exploring.
+            const active =
+              (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
+              !pathname.startsWith("/studios/edit/");
             return (
               <Link
                 key={link.href}

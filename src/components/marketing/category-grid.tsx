@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CATEGORY_META, CATEGORY_ORDER } from "@/lib/constants";
 import type { StudioCategory } from "@/lib/types";
-import { IMG } from "@/lib/demo/images";
+import { IMG } from "@/lib/photos";
 import { Eyebrow } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 

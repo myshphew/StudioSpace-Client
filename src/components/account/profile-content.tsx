@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import useSWR from "swr";
 import { api, errorMessage } from "@/lib/api";
-import type { User } from "@/lib/types";
+import type { StudioSummary, User } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import { useDemoData } from "@/lib/hooks";
 import { IMAGE_HOST_HINT, isAllowedImage } from "@/lib/images";
@@ -14,10 +15,10 @@ import { Field, Input, Textarea } from "@/components/ui/input";
 export function ProfileContent() {
   const { user } = useSession();
   const data = useDemoData();
+  const mine = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
 
   if (!user) return null;
 
-  const myListingCount = data.listings.filter((l) => l.ownerId === user.id).length;
   const myBookingCount = data.bookings.filter((b) => b.creatorId === user.id).length;
   const favoritesCount = (data.favorites[user.id] ?? []).length;
 
@@ -29,7 +30,7 @@ export function ProfileContent() {
       <aside className="flex h-fit flex-col gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-6">
         <p className="eyebrow">At a glance</p>
         <dl className="flex flex-col gap-4 text-sm">
-          <Stat label="Listings" value={String(myListingCount)} />
+          <Stat label="Studios" value={mine.data ? String(mine.data.studios.length) : "–"} />
           <Stat label="Bookings" value={String(myBookingCount)} />
           <Stat label="Favorites" value={String(favoritesCount)} />
         </dl>
