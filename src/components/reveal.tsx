@@ -6,11 +6,13 @@ import { cn } from "@/lib/utils";
 /** Subtle scroll reveal. Respects prefers-reduced-motion via CSS. */
 export function Reveal({
   children,
+  id,
   className,
   delay = 0,
   as: Tag = "div",
 }: {
   children: React.ReactNode;
+  id?: string;
   className?: string;
   delay?: number;
   as?: "div" | "section" | "li";
@@ -38,6 +40,7 @@ export function Reveal({
   return (
     <Component
       ref={ref}
+      id={id}
       className={cn("reveal", className)}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >

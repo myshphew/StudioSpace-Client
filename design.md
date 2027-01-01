@@ -38,8 +38,6 @@ These never change with the theme.
 | Signal orange | `#FF6B35` | Main buttons, small highlights |
 | Sunshine | `#FFC533` | Rating stars |
 
-Lavender `#7B61FF` and sage `#7E8B6E` are also defined. Keep them out of buttons and text.
-
 ### Colours by job
 
 Every other colour is named by its job, so `bg-surface` or `text-muted` is right in both themes. Never use a fixed grey.

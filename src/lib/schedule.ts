@@ -35,7 +35,7 @@ function openingHours(studio: Schedule, date: string): TimeRange | null {
 }
 
 /** From today up to the studio's book-ahead limit. */
-export const isBookableDate = (studio: Schedule, date: string, now: Moment) =>
+const isBookableDate = (studio: Schedule, date: string, now: Moment) =>
   date >= now.date && date <= addDaysISO(now.date, studio.advanceWindowDays);
 
 export interface Slot {

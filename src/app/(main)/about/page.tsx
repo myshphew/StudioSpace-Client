@@ -21,10 +21,10 @@ export default function AboutPage() {
       />
 
       <Reveal className="mt-20">
-        <div className="relative flex aspect-[16/9] items-end overflow-hidden rounded-xl border border-line sm:aspect-[2/1]">
+        <figure className="relative flex aspect-[16/9] items-end overflow-hidden rounded-xl border border-line sm:aspect-[2/1]">
           <Image
             src={IMG.photographerStreet}
-            alt="A photographer working with lights in a bright studio"
+            alt="A photographer taking a picture on a busy street"
             fill
             sizes="(min-width: 1280px) 72vw, 92vw"
             className="object-cover"
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <figcaption className="m-5 rounded-sm bg-surface/90 px-3 py-2 text-xs backdrop-blur sm:m-8">
             Every project starts somewhere.
           </figcaption>
-        </div>
+        </figure>
       </Reveal>
 
       {/* Story */}
@@ -99,9 +99,8 @@ export default function AboutPage() {
             ))}
           </dl>
           <p className="mt-10 max-w-xl text-sm leading-relaxed text-muted">
-            This build is a design preview, so every listing, booking and review
-            you see is fictional sample data. The flows they demo are the ones
-            we&rsquo;re shipping.
+            We are just getting started. The studios, hosts and reviews you see
+            first are samples that show how StudioSpace works.
           </p>
         </div>
       </Reveal>
@@ -166,19 +165,7 @@ const VALUES = [
 ];
 
 const STATS = [
-  {
-    label: "Creative spaces on the map",
-    value: "2,400+",
-    note: "From single-room pods to full production studios — our long-term goal for the first city.",
-  },
-  {
-    label: "Creative categories",
-    value: "5",
-    note: "Photography, film, podcast, music and art — with cross-over rooms in plenty.",
-  },
-  {
-    label: "Hello emails replied to",
-    value: "1",
-    note: "Ours. Write to us and we'll keep the streak going.",
-  },
+  { label: "City to start with", value: "1", note: "Dhaka, in every neighbourhood." },
+  { label: "Kinds of space", value: "5", note: "Photography, film, podcast, music and art." },
+  { label: "Booking fees", value: "$0", note: "You pay the host directly. We take no cut." },
 ];

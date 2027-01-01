@@ -13,7 +13,6 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Real deployments log to the observability stack; the demo logs plainly.
     console.error(error);
   }, [error]);
 
@@ -25,8 +24,8 @@ export default function GlobalError({
         Let&rsquo;s try that again.
       </h1>
       <p className="mt-5 max-w-md text-base leading-relaxed text-body">
-        An unexpected error interrupted the page. Retrying usually does the
-        trick — your listing and session data stay right where they are.
+        An unexpected error interrupted the page. Trying again usually helps,
+        and everything you saved is still there.
       </p>
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <Button onClick={reset}>Try again</Button>

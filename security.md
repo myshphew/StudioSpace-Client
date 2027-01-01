@@ -1,34 +1,28 @@
 # StudioSpace: security
 
-How StudioSpace keeps accounts, studios and bookings safe: what is true today, and what the server must do.
+How StudioSpace keeps accounts, studios and bookings safe.
 
-- **Today's site** was checked on 1 January 2027, by reading the code and testing in a browser.
-- **The server** is in the `server` folder next to this project. Email login, its cookies, the password rule and the `401` check are built and tested. The website doesn't use them yet.
-- **Everything else about the server** is still a plan: studios, bookings, photos, request limits and headers for the site.
-- **The code samples** leave out the imports. Where the server already has the code, its version is the one to follow.
-- **Better Auth and Next.js settings** were checked against their own documentation on the same date.
+- **Everything here is built**, on the site and on the server, which is a [separate project](https://github.com/myshphew/StudioSpace-Server).
+- **The tests at the end** were last run on 1 January 2027, on a copy built like the live site.
+- **The code samples** are shortened. The real code is the one to follow.
 - **Related documents:** [product.md](product.md) has the requirements and booking rules.
 
-## Today: a demo, not a secure app
+## What changed since the first version
 
-**Don't enter a real password on the current site.** Accounts live in the browser's local storage, and passwords are saved there as plain text. Anyone using that browser can read them.
+The first version was a demo that kept everything in the browser. These were its problems, and what solved them.
 
-That's acceptable for a demo with made-up data. It isn't acceptable once real people sign up, so the server must come first.
+| # | Problem then | Solved by |
+| --- | --- | --- |
+| 1 | Passwords were saved as plain text in the browser | Better Auth stores only scrambled (hashed) ones. The site also clears what the demo left in people's browsers |
+| 2 | The signed-in user was just an id that anyone could change | Session cookies that page scripts can't read |
+| 3 | Permission checks ran only in the browser | The server checks every request |
+| 4 | Accepting, declining and editing never checked who owns the studio | The owner is part of every database change |
+| 5 | Draft studios opened for anyone with the link | Only their owner can open them |
+| 6 | After login, a fake link could lead to another website | The safe check below |
+| 7 | Double-booking checks ran in one browser | The check below, inside a database transaction |
+| 8 | No security headers | The list below |
 
-| # | Problem today | Why it matters | Fixed by |
-| --- | --- | --- | --- |
-| 1 | Passwords are stored as plain text in the browser ([store.ts](src/lib/demo/store.ts)) | Anyone at that computer can read them | Better Auth, which stores only scrambled (hashed) passwords |
-| 2 | The signed-in user is just an id in local storage | Changing it signs you in as someone else | Session cookies that page scripts can't read |
-| 3 | Permission checks run only in the browser ([gates.tsx](src/components/gates.tsx)) | Anyone can skip them | The same checks on the server |
-| 4 | The functions that accept, decline and edit never check who owns the studio (`acceptBooking`, `declineBooking`, `updateListing`). Only the screens do | One person could change another's data | Ownership check on every change |
-| 5 | Draft studios open for anyone with the link | Unfinished details and addresses leak | Show drafts to their owner only |
-| 6 | The "return to this page" check on Login accepts `/\evil.example`, which browsers read as another website ([login-form.tsx](src/components/forms/login-form.tsx)) | A fake link could send people to a copycat site after login. Bug 2 in product.md hides this today, so **fix both together** | The safe check below |
-| 7 | Double-booking checks run in one browser | Two people can confirm the same time | The server check below |
-| 8 | The site sends no security headers | Less protection if something else goes wrong | The header list below |
-
-**Already fine:** the `.env` file is ignored by git and empty, the code never inserts raw HTML, and `npm audit` found no known problems in the packages the site ships with.
-
-## How sign-in will work
+## How sign-in works
 
 The brief asks for Better Auth with MongoDB, and a JWT stored in an HttpOnly cookie. A JWT is a small signed note saying who you are. HttpOnly means scripts on the page can't read it.
 
@@ -39,7 +33,7 @@ The brief asks for Better Auth with MongoDB, and a JWT stored in an HttpOnly coo
 3. The browser sends both cookies with each request.
 4. The server checks them before doing anything private. If nobody is signed in, it answers `401 Unauthorized`.
 
-By default, Better Auth's main cookie is not a JWT. The `strategy: "jwt"` setting below adds the one the brief asks for.
+Better Auth's main cookie is not a JWT. The `strategy: "jwt"` setting below adds the one the brief asks for.
 
 ```ts
 // Server: auth.ts
@@ -297,17 +291,21 @@ The brief wants test credentials in the README, so that account is public. Make 
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Content-Security-Policy` | Only this site, plus the approved image hosts. Include `frame-ancestors 'none'` |
 
-Start the content policy in report-only mode, because a mistake can break pages. The site's pages are built in advance, so one-time script codes (nonces) won't work without giving that up. Use `helmet` for the server's own headers.
+They are set in [next.config.ts](next.config.ts). The content policy blocks for real: every page was opened with it and nothing was stopped. When something new needs another website, such as a map, add it there and open the page to check.
+
+The site's pages are built in advance, so one-time script codes (nonces) won't work without giving that up. That is why the policy allows scripts written inside the page. The server sets its own headers with `helmet`.
 
 ## Personal information
 
 - Public studio pages show the host's name, never their email.
 - Host and creator see each other's email only when they share a booking.
 - Errors shown to people stay general. Details go to the server log, without passwords, cookies or tokens.
-- The [privacy page](src/app/%28main%29/privacy/page.tsx) already makes promises: encrypted data, hashed passwords, access records, and removal within 90 days of closing an account. Build these or change the text before launch.
-- Hosting, MongoDB, Google and the image host will all handle user data. Name them on the privacy page.
+- The [privacy page](src/app/%28main%29/privacy/page.tsx) says what is saved, who sees it and which companies help. Change it whenever that changes.
+- It promises to close accounts and send copies of data on request. There is no button for that, so somebody has to do it by hand in MongoDB Atlas when a message comes in.
 
 ## Tests before launch
+
+All of these passed on 1 January 2027, except Safari, which still has to be tried by hand.
 
 | Try this | Expected |
 | --- | --- |
@@ -327,9 +325,11 @@ Start the content policy in report-only mode, because a mistake can break pages.
 | Log in and reload private pages in Safari | Still signed in |
 | Search the built site for your secret values | Nothing found |
 
+On the live site, also check `TRUST_PROXY` as the server's README explains, and try Google login and a photo upload once their keys are in.
+
 ## Keeping it safe
 
 - Run `npm audit` in both projects before each release.
 - Turn on GitHub's Dependabot alerts and secret scanning.
 - Back up the database before changing how data is stored.
-- The site lists `hello@studiospace.app` for security problems. Make sure someone receives that mail, or change the address.
+- People report security problems through the contact form. Read the `messages` collection regularly.

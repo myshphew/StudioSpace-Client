@@ -24,7 +24,7 @@ export type CancellationPolicy = "flexible" | "moderate" | "strict";
 export type Availability = "available" | "limited" | "full";
 
 /** `"09:00"`–`"21:00"` or `null` for a closed day. */
-export interface DailyHours {
+interface DailyHours {
   open: string;
   close: string;
 }
@@ -90,14 +90,14 @@ export interface Studio {
   status: ListingStatus;
 }
 
-export interface Host {
+interface Host {
   name: string;
   image: string | null;
   bio: string | null;
   memberSince: string;
 }
 
-export interface Review {
+interface Review {
   id: string;
   author: string;
   context: string;
