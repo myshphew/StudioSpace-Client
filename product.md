@@ -8,9 +8,9 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 ## Where things stand
 
-Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Listings and Update Studio. Bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's bookings yet.
+Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Listings and Update Studio. So do bookings: two people on different devices can ask, confirm and cancel with each other. Only favourites are still saved in the browser.
 
-The server has its own project, in the `server` folder next to this one. It can also take, confirm, decline and cancel bookings, but the pages here don't use that yet. After it come a few missing screens and parts, listed below.
+The server has its own project, in the `server` folder next to this one. A few screens and parts are still missing. They are listed below.
 
 ## What StudioSpace is
 
@@ -48,7 +48,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 ## Requirements and status
 
-- **Built:** works on the site today. Bookings and favourites are still saved only in the browser.
+- **Built:** works on the site today, with everything saved on the server. Only favourites are still saved in the browser.
 - **Partly:** some of it works. The notes say what is missing.
 - **Missing:** not there yet.
 
@@ -108,7 +108,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; until then the site says it is off and accepts photo links. Not tried with a real key yet |
 | Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Partly | The gallery has thumbnails and "View All Photos", but no previous/next carousel |
-| "Book Workspace Now" button that opens a booking dialog | Partly | The dialog works; the button says "Request to Book" |
+| "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
 | My Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
 | Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
 | Update page with saved values, then a toast and `/my-listings` | Built | At `/studios/edit/[id]`. The old address leads there |
@@ -117,9 +117,9 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| New bookings are saved as Pending | Built | |
-| Status badges: Pending, Confirmed, Completed, Cancelled | Built | The site also has Declined and Expired |
-| Cancel a pending booking | Partly | Works for most bookings. See bug 3 |
+| New bookings are saved as Pending | Built | On the server, which works out the price |
+| Status badges: Pending, Confirmed, Completed, Cancelled | Built | Also Declined, and Expired when the host didn't answer in time |
+| Cancel a pending booking | Built | Confirmed ones too, until the start time |
 
 ### Everywhere
 
@@ -136,7 +136,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Built | Every private route answers `401`, and the server's tests check each one. See [security.md](security.md) |
-| Challenge 2: no double bookings | Partly | Built and tested on the server, in a database transaction. The pages don't use it yet |
+| Challenge 2: no double bookings | Built | Checked when a request is sent and again when it is confirmed, inside a database transaction. Tested with confirmations at the same moment |
 | Challenge 3: light and dark theme | Missing | Plan in [design.md](design.md) |
 | Optional: PDF invoice for confirmed bookings | Missing | |
 | Optional: saved studios | Partly | Favourites work, but only in the browser |
@@ -148,11 +148,11 @@ The site and the brief disagree in these places. The recommendation follows the 
 | # | Topic | Brief | Site today | Recommendation |
 | --- | --- | --- | --- | --- |
 | 1 | Currency | `$XX / hr` | `$`, with new sample prices | Done |
-| 2 | Booking | "Book Instantly", but saved as Pending | Host approves each request | Keep host approval. Say clearly that the booking is Pending until the host confirms |
+| 2 | Booking | "Book Instantly", but saved as Pending | The host confirms each request, and the site says so clearly | Done |
 | 3 | Edit address | `/studios/edit/[id]` | The same. The old address leads there | Done |
 | 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive | Done |
-| 5 | Cancelling | Pending bookings | Pending and confirmed | Keep both. The brief doesn't rule it out |
-| 6 | What blocks a time slot | Confirmed bookings only | The same, on the server | Done on the server |
+| 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time | Done |
+| 6 | What blocks a time slot | Confirmed bookings only | The same | Done |
 | 7 | Dashboard | In the avatar menu | Left out on purpose (README) | Add a small `/dashboard` with counts and links to listings, bookings and requests |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | Not shown | Show the link. Clicking it says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | Terms say StudioSpace isn't liable | Add the section, and change either its wording or the Terms so they agree |
@@ -215,13 +215,7 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 
 ## Known bugs
 
-All of these were reproduced in a browser. Fixed ones are removed from the list; the numbers stay the same.
-
-| # | What happens | Where |
-| --- | --- | --- |
-| 3 | A newly created account can't cancel its sample bookings | Sample booking ids repeat between accounts in [store.ts](src/lib/demo/store.ts) |
-| 6 | Times that have already passed today can be booked | [schedule.ts](src/lib/schedule.ts) never checks the current time |
-| 7 | Choosing a long duration can hide the duration picker, leaving no way back | [booking-panel.tsx](src/components/booking/booking-panel.tsx) |
+The nine bugs found at the start are fixed.
 
 Small visual issues: page titles end with "— StudioSpace" twice, the studio page breadcrumb sits too far left, and the phone menu shows two close buttons on top of each other.
 
@@ -229,16 +223,10 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Fix the bugs that will stay:** 6 and 7. Bug 3 goes away once real bookings replace the samples.
-2. **Finish login:** done. Google login only needs its keys.
-3. **Move studios to the server:** done.
-4. **Move bookings to the server:** including the double-booking check.
-5. **Add the missing parts:** hero slider, 6 featured studios, footer items, dashboard, host guarantee, 404 illustration.
-6. **Add the dark theme.**
-7. **Put it online:** deploy both parts, then add the live link and new test login to the README.
-8. **Extras if there is time:** PDF invoice.
-
-[store.ts](src/lib/demo/store.ts) was written for this change: its functions can be replaced with calls to the server one group at a time. They return results immediately today, while server calls take time, so the screens that use them will also need loading and error states.
+1. **Add the missing parts:** saved studios and the dashboard, hero slider, host guarantee, footer items, 404 illustration.
+2. **Add the dark theme.**
+3. **Add the PDF invoice.**
+4. **Put it online:** deploy both parts, then add the live link and the test login to the README.
 
 ## Ready to submit when
 
