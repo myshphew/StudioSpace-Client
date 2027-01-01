@@ -5,8 +5,6 @@ import Link from "next/link";
 import { CalendarCheck, Eye, MoreHorizontal, Pencil, Send, Trash2 } from "lucide-react";
 import useSWR from "swr";
 import type { StudioSummary } from "@/lib/types";
-import { useSession } from "@/lib/auth/session";
-import { useDemoData } from "@/lib/hooks";
 import { formatMoney, pluralize } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
 import { LoadError } from "@/components/load-error";
@@ -33,8 +31,6 @@ const FILTERS = [
 type FilterValue = (typeof FILTERS)[number]["value"];
 
 export function MyListingsContent() {
-  const { user } = useSession();
-  const bookings = useDemoData().bookings;
   const { data, error, mutate } = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
   const [filter, setFilter] = useState<FilterValue>("all");
 
@@ -45,7 +41,7 @@ export function MyListingsContent() {
 
   const studios = data.studios;
   const visible = filter === "all" ? studios : studios.filter((s) => s.status === filter);
-  const waiting = bookings.filter((b) => b.hostId === user?.id && b.status === "pending").length;
+  const waiting = studios.reduce((sum, studio) => sum + (studio.waiting ?? 0), 0);
 
   return (
     <div className="flex flex-col gap-10">
@@ -154,6 +150,14 @@ function ListingRow({
               {name}
             </Link>
             <ListingStatusBadge status={status} />
+            {studio.waiting ? (
+              <Link
+                href={`/my-listings/${id}/bookings`}
+                className="text-[13px] font-medium text-neutral-950 underline underline-offset-4"
+              >
+                {pluralize(studio.waiting, "request")} waiting
+              </Link>
+            ) : null}
           </div>
           <p className="text-sm text-neutral-700">
             {[studio.area, studio.city].filter(Boolean).join(", ")} ·{" "}

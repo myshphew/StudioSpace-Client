@@ -1,132 +1,141 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Studio } from "@/lib/types";
-import { addDaysISO, todayISO } from "@/lib/format";
-import { getSlotsForDate, hoursForDate, isWithinWindow } from "@/lib/schedule";
-import type { Booking } from "@/lib/types";
+import { addDaysISO, formatDate, weekdayOf } from "@/lib/format";
+import { isFreeDay, type BusyTime, type Moment, type Schedule } from "@/lib/schedule";
 import { cn } from "@/lib/utils";
 
-const WEEKDAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
+const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
-export interface MonthCalendarProps {
-  studio: Studio;
-  bookings: Booking[];
-  selected: string | null;
-  onSelect: (iso: string) => void;
+/** `2026-12` and 1 → `2027-01`. */
+function shiftMonth(month: string, by: number) {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + by, 1)).toISOString().slice(0, 7);
 }
 
-/**
- * Month calendar for the booking panel. States: available, unavailable,
- * selected, past — never color alone; disabled buttons carry aria labels.
- */
-export function MonthCalendar({ studio, bookings, selected, onSelect }: MonthCalendarProps) {
-  const today = todayISO();
-  const [view, setView] = useState(() => monthOf(today));
+function daysOf(month: string) {
+  const days: string[] = [];
+  for (let day = `${month}-01`; day.startsWith(month); day = addDaysISO(day, 1)) days.push(day);
+  return days;
+}
 
-  const { grid, label, canPrev, canNext } = useMemo(() => {
-    const [year, month] = view.split("-").map(Number);
-    const first = new Date(year, month - 1, 1);
-    const daysInMonth = new Date(year, month, 0).getDate();
-    const lead = (first.getDay() + 7) % 7;
-    const cells: Array<{ iso: string | null } | { iso: string }> = [];
-    for (let i = 0; i < lead; i++) cells.push({ iso: null });
-    for (let d = 1; d <= daysInMonth; d++) {
-      cells.push({
-        iso: `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
-      });
-    }
-    const prevKey = month === 1 ? `${year - 1}-12` : `${year}-${String(month - 1).padStart(2, "0")}`;
-    const nextKey = month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, "0")}`;
-    const prevProbe = `${prevKey}-15`;
-    const nextProbe = `${nextKey}-01`;
-    const farthest = addDaysISO(today, studio.advanceWindowDays);
-    return {
-      grid: cells,
-      label: first.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
-      canPrev: prevProbe >= today,
-      canNext: nextProbe <= farthest,
-    };
-  }, [view, studio, today]);
+/** One month of days. Days without a free time can't be chosen. */
+export function MonthCalendar({
+  studio,
+  busy,
+  now,
+  selected,
+  onSelect,
+}: {
+  studio: Schedule;
+  busy: BusyTime[];
+  now: Moment;
+  selected: string | null;
+  onSelect: (date: string) => void;
+}) {
+  const [turnedTo, setTurnedTo] = useState<string | null>(null);
+  const month = turnedTo ?? (selected ?? now.date).slice(0, 7);
+  const days = daysOf(month);
+  const label = formatDate(days[0], { month: "long", year: "numeric" });
+  const lastDay = addDaysISO(now.date, studio.advanceWindowDays);
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => setView(shiftMonth(view, -1))}
-          disabled={!canPrev}
-          aria-label="Previous month"
-          className="flex size-8 items-center justify-center rounded-xs text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+        <MonthButton
+          label="Previous month"
+          disabled={month <= now.date.slice(0, 7)}
+          onClick={() => setTurnedTo(shiftMonth(month, -1))}
         >
-          <ChevronLeft className="size-4" />
-        </button>
+          <ChevronLeft className="size-4" aria-hidden />
+        </MonthButton>
         <p className="text-sm font-semibold text-neutral-950" aria-live="polite">
           {label}
         </p>
-        <button
-          type="button"
-          onClick={() => setView(shiftMonth(view, 1))}
-          disabled={!canNext}
-          aria-label="Next month"
-          className="flex size-8 items-center justify-center rounded-xs text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+        <MonthButton
+          label="Next month"
+          disabled={month >= lastDay.slice(0, 7)}
+          onClick={() => setTurnedTo(shiftMonth(month, 1))}
         >
-          <ChevronRight className="size-4" />
-        </button>
+          <ChevronRight className="size-4" aria-hidden />
+        </MonthButton>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center" role="grid" aria-label={`Available dates — ${label}`}>
-        {WEEKDAY_LABELS.map((d, i) => (
-          <p key={`${d}-${i}`} className="pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
-            {d}
+      <div
+        className="grid grid-cols-7 gap-1 text-center"
+        role="group"
+        aria-label={`Days in ${label}`}
+      >
+        {WEEKDAYS.map((day, i) => (
+          <p
+            key={i}
+            className="pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500"
+            aria-hidden
+          >
+            {day}
           </p>
         ))}
-        {grid.map((cell, i) => {
-          if (!cell.iso) return <span key={`pad-${i}`} />;
-          const iso = cell.iso;
-          if (iso < today || !isWithinWindow(studio, iso)) {
-            return (
-              <span
-                key={iso}
-                aria-disabled
-                className={cn("flex h-9 items-center justify-center rounded-xs text-sm text-neutral-400 line-through decoration-neutral-300")}
-              >
-                {Number(iso.slice(-2))}
-              </span>
-            );
-          }
-          const day = stateForDate(studio, iso, bookings);
-          const isSelected = selected === iso;
-          const disabled = day === "closed";
+        {days.map((date, i) => {
+          const isFree = isFreeDay(studio, date, busy, now);
+          const isSelected = selected === date;
+          const name = formatDate(date, { weekday: "long", month: "long", day: "numeric" });
           return (
             <button
-              key={iso}
+              key={date}
               type="button"
-              disabled={disabled}
-              onClick={() => onSelect(iso)}
+              disabled={!isFree}
+              onClick={() => onSelect(date)}
               aria-pressed={isSelected}
-              aria-label={dateAriaLabel(iso, day)}
+              aria-label={isFree ? name : `${name}, unavailable`}
+              style={i === 0 ? { gridColumnStart: weekdayOf(date) + 1 } : undefined}
               className={cn(
                 "flex h-9 items-center justify-center rounded-xs text-sm transition-colors",
-                !isSelected && "hover:bg-neutral-100",
-                day === "open" && !isSelected && "text-neutral-950 border border-neutral-200",
-                day === "closed" && "text-neutral-400",
                 isSelected && "bg-neutral-950 font-semibold text-brand-canvas",
+                !isSelected &&
+                  isFree &&
+                  "border border-neutral-200 text-neutral-950 hover:bg-neutral-100",
+                !isSelected && !isFree && "text-neutral-400 line-through decoration-neutral-300",
               )}
             >
-              {Number(iso.slice(-2))}
+              {Number(date.slice(-2))}
             </button>
           );
         })}
       </div>
 
-      <p className="flex items-center gap-4 text-[11px] text-neutral-500">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
         <Legend swatch="bg-neutral-950" label="Selected" />
-        <Legend swatch="border border-neutral-200 bg-transparent" label="Open" />
-        <Legend swatch="text-neutral-300" label="Unavailable" />
+        <Legend swatch="border border-neutral-300" label="Free" />
+        <span>
+          <s>12</s> Unavailable
+        </span>
       </p>
     </div>
+  );
+}
+
+function MonthButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className="flex size-8 items-center justify-center rounded-xs text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+    >
+      {children}
+    </button>
   );
 }
 
@@ -137,37 +146,4 @@ function Legend({ swatch, label }: { swatch: string; label: string }) {
       {label}
     </span>
   );
-}
-
-type DayState = "open" | "closed";
-
-function stateForDate(
-  studio: Studio,
-  iso: string,
-  bookings: Booking[],
-): DayState {
-  const hours = hoursForDate(studio, iso);
-  if (!hours) return "closed";
-  const slots = getSlotsForDate(studio, iso, studio.minHours, bookings);
-  return slots.some((s) => s.available) ? "open" : "closed";
-}
-
-/** Every past/disabled cell still reads clearly to screen readers. */
-export function dateAriaLabel(iso: string, state: DayState) {
-  const date = new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-  return state === "open" ? `${date} — available` : `${date} — unavailable`;
-}
-
-function monthOf(iso: string) {
-  return iso.slice(0, 7);
-}
-
-function shiftMonth(monthKey: string, delta: number) {
-  const [y, m] = monthKey.split("-").map(Number);
-  const next = new Date(y, m - 1 + delta, 1);
-  return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
 }

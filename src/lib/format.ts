@@ -32,33 +32,34 @@ export function formatMonth(moment: string) {
   });
 }
 
-/** `14:30` → `2:30 PM` */
-export function formatTime(hhmm: string) {
-  const [h, m] = hhmm.split(":").map(Number);
+/** Minutes after midnight → `2:30 PM`. */
+export function formatMinutes(minutes: number) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
   const ampm = h % 24 >= 12 ? "PM" : "AM";
   const hour = h % 12 === 0 ? 12 : h % 12;
   return m === 0 ? `${hour} ${ampm}` : `${hour}:${String(m).padStart(2, "0")} ${ampm}`;
 }
 
-/** `14:30` (start) + hours → `17:30` */
-export function addHours(hhmm: string, hours: number) {
-  const [h, m] = hhmm.split(":").map(Number);
-  const total = h * 60 + m + hours * 60;
-  const wrapped = ((total % 1440) + 1440) % 1440;
-  const hh = Math.floor(wrapped / 60);
-  const mm = wrapped % 60;
-  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-}
+/** `14:30` → `2:30 PM`. */
+export const formatTime = (hhmm: string) => formatMinutes(minutesOf(hhmm));
 
-export function endLabel(start: string, hours: number) {
-  return `${formatTime(start)} – ${formatTime(addHours(start, hours))}`;
+/** `10 AM – 1 PM`. */
+export const formatRange = (time: { startMin: number; endMin: number }) =>
+  `${formatMinutes(time.startMin)} – ${formatMinutes(time.endMin)}`;
+
+/** The clock in Dhaka, as `yyyy-mm-dd hh:mm`. */
+export function dhakaClock() {
+  // The Swedish format happens to be exactly this.
+  return new Date().toLocaleString("sv-SE", {
+    timeZone: "Asia/Dhaka",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
 }
 
 /** Today in Dhaka, as `yyyy-mm-dd`. */
-export function todayISO() {
-  // The Swedish date format happens to be exactly "yyyy-mm-dd".
-  return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Dhaka" });
-}
+export const todayISO = () => dhakaClock().slice(0, 10);
 
 export function addDaysISO(iso: string, days: number) {
   const d = new Date(`${iso}T00:00:00Z`);

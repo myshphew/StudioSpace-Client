@@ -4,7 +4,7 @@ import { BookingsContent } from "@/components/account/bookings-content";
 
 export const metadata = {
   title: "My Bookings — StudioSpace",
-  description: "Every booking request you've sent, in every state it can be.",
+  description: "Every booking you've asked for, and where it stands.",
 };
 
 export default function MyBookingsPage() {
@@ -13,7 +13,7 @@ export default function MyBookingsPage() {
       <PageHeader
         eyebrow="Your sessions"
         title="My Bookings."
-        description="Requests stay pending until a host approves — statuses here never skip ahead of that."
+        description="A request stays pending until the host confirms it. Only confirmed bookings hold your time."
       />
       <div className="mt-14">
         <RequireAuth>

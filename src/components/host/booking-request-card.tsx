@@ -4,11 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import type { Booking } from "@/lib/types";
-import * as store from "@/lib/demo/store";
-import type { DisplayStatus } from "@/lib/demo/store";
-import { formatMoney, endLabel, formatShortDate } from "@/lib/format";
-import { Button } from "@/components/ui/button";
+import { api, errorMessage } from "@/lib/api";
+import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
+import { refreshBookings } from "@/lib/refresh";
+import { Avatar } from "@/components/avatar";
 import { BookingStatusBadge } from "@/components/status";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -18,68 +19,37 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-/**
- * One incoming booking request as seen by the host. Used in both the
- * aggregate request queue and a single studio's bookings page.
- */
+type Answer = "confirm" | "decline";
+
+/** One booking as the studio's host sees it. */
 export function BookingRequestCard({
   booking,
-  showStudio = true,
+  showStudio,
+  taken,
 }: {
   booking: Booking;
-  showStudio?: boolean;
+  showStudio: boolean;
+  /** Another booking was already confirmed for this time. */
+  taken: boolean;
 }) {
-  const display = store.displayStatus(booking);
-  const awaiting = display === "pending";
-
-  const [dialog, setDialog] = useState<null | "accept" | "decline">(null);
-  const [busy, setBusy] = useState(false);
-
-  const initials = booking.creatorName
-    .split(" ")
-    .map((p) => p.charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-
-  const act = (kind: "accept" | "decline") => {
-    setBusy(true);
-    const result =
-      kind === "accept" ? store.acceptBooking(booking.id) : store.declineBooking(booking.id);
-    setBusy(false);
-    setDialog(null);
-    if (!result.ok) {
-      toast.error(result.error);
-      return;
-    }
-    if (kind === "accept") {
-      toast.success("Booking approved.", {
-        description: "The slot is locked and the creator sees it as confirmed.",
-      });
-    } else {
-      toast("Request declined.", {
-        description: "The creator can rebook another space or time.",
-      });
-    }
-  };
+  const [asking, setAsking] = useState<Answer | null>(null);
 
   return (
     <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-neutral-950 font-display text-sm font-bold text-brand-canvas">
-        {initials || "?"}
-      </span>
+      <Avatar name={booking.creatorName} className="size-11" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-display text-base font-bold tracking-[-0.02em] text-neutral-950">
+          <p className="min-w-0 break-words font-display text-base font-bold tracking-[-0.02em] text-neutral-950">
             {booking.creatorName}
           </p>
-          <BookingStatusBadge status={display} />
+          <BookingStatusBadge status={booking.status} />
         </div>
-        {booking.creatorEmail ? (
-          <p className="text-[13px] text-neutral-600">{booking.creatorEmail}</p>
-        ) : null}
+        <p className="min-w-0 break-words text-[13px] text-neutral-600">
+          <a href={`mailto:${booking.creatorEmail}`} className="underline underline-offset-4">
+            {booking.creatorEmail}
+          </a>
+        </p>
         {showStudio ? (
           <p className="text-sm text-neutral-700">
             for{" "}
@@ -91,85 +61,128 @@ export function BookingRequestCard({
             </Link>
           </p>
         ) : null}
-        <p className="text-sm text-neutral-700">
-          {formatShortDate(booking.date)} · {endLabel(booking.start, booking.hours)}
+        <p className="text-sm font-medium text-neutral-950">
+          {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         {booking.message ? (
-          <blockquote className="max-w-xl rounded-sm bg-neutral-100 px-3.5 py-2.5 text-sm leading-relaxed text-neutral-800">
+          <blockquote className="max-w-xl whitespace-pre-line break-words rounded-sm bg-neutral-100 px-3.5 py-2.5 text-sm leading-relaxed text-neutral-800">
             “{booking.message}”
           </blockquote>
         ) : null}
-        <p className="text-xs text-neutral-500">
-          {booking.reference} — session {formatMoney(booking.total)}
-          {booking.securityDeposit > 0
-            ? ` · deposit ${formatMoney(booking.securityDeposit)} arranged directly`
-            : ""}
+        {booking.closedReason ? (
+          <p className="text-sm text-neutral-700">{booking.closedReason}</p>
+        ) : null}
+        {taken ? (
+          <p className="text-sm text-warning">
+            You already confirmed another booking for this time, so only one of them can go ahead.
+          </p>
+        ) : null}
+        <p className="text-xs text-neutral-600">
+          {booking.reference} · {formatMoney(booking.total)}
+          {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
+          paid directly to you
         </p>
       </div>
 
-      {awaiting ? (
-        <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col sm:items-end">
-          <Button size="sm" onClick={() => setDialog("accept")}>
-            Approve
+      {booking.status === "pending" ? (
+        <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col sm:items-stretch">
+          <Button size="sm" disabled={taken} onClick={() => setAsking("confirm")}>
+            Confirm
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => setDialog("decline")}>
+          <Button size="sm" variant="secondary" onClick={() => setAsking("decline")}>
             Decline
           </Button>
         </div>
       ) : null}
 
-      <AcceptDialog
-        kind={dialog}
-        booking={booking}
-        display={display}
-        busy={busy}
-        onClose={() => setDialog(null)}
-        onConfirm={act}
-      />
+      <AnswerDialog booking={booking} answer={asking} onClose={() => setAsking(null)} />
     </li>
   );
 }
 
-function AcceptDialog({
-  kind,
+const WORDS = {
+  confirm: {
+    title: "Confirm this booking?",
+    text: "This holds the time for them. They'll see your address and email, and pay you directly.",
+    button: "Confirm Booking",
+    done: "Booking confirmed.",
+  },
+  decline: {
+    title: "Decline this request?",
+    text: "They'll see that it was declined. This can't be undone.",
+    button: "Decline Request",
+    done: "Request declined.",
+  },
+};
+
+function AnswerDialog({
   booking,
-  display,
-  busy,
+  answer,
   onClose,
-  onConfirm,
 }: {
-  kind: null | "accept" | "decline";
   booking: Booking;
-  display: DisplayStatus;
-  busy: boolean;
+  answer: Answer | null;
   onClose: () => void;
-  onConfirm: (kind: "accept" | "decline") => void;
 }) {
-  const accept = kind === "accept";
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const words = WORDS[answer ?? "confirm"];
+
+  const send = async () => {
+    setBusy(true);
+    setProblem("");
+    try {
+      await api(`/bookings/${booking.id}/${answer}`, { method: "PATCH" });
+      onClose();
+      toast.success(words.done, {
+        description: `${booking.creatorName}, ${formatShortDate(booking.date)}.`,
+      });
+      await refreshBookings();
+    } catch (error) {
+      setProblem(errorMessage(error));
+    }
+    setBusy(false);
+  };
+
   return (
-    <Dialog open={kind !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent aria-describedby="host-action-desc">
+    <Dialog
+      open={answer !== null}
+      onOpenChange={() => {
+        if (busy) return;
+        setProblem("");
+        onClose();
+        // After a refused answer, show what the request looks like now.
+        if (problem) void refreshBookings();
+      }}
+    >
+      <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {accept ? "Approve this booking?" : "Decline this request?"}
-          </DialogTitle>
-          <DialogDescription id="host-action-desc">
-            {accept
-              ? "The slot gets confirmed and locked for this creator. Payment for the session and any deposit is settled directly with them."
-              : "The creator sees the request as declined and can look at other spaces or times."}{" "}
-            {formatShortDate(booking.date)} · {endLabel(booking.start, booking.hours)}
+          <DialogTitle>{words.title}</DialogTitle>
+          <DialogDescription>
+            <strong className="font-semibold text-neutral-950">{booking.creatorName}</strong>,{" "}
+            {booking.studioName}, {formatShortDate(booking.date)}, {formatRange(booking)}.{" "}
+            {words.text}
           </DialogDescription>
         </DialogHeader>
+        {problem ? (
+          <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+            {problem}
+          </p>
+        ) : null}
         <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            {accept ? "Not now" : "Keep Request"}
-          </Button>
           <Button
-            variant={accept ? "dark" : "dark"}
-            disabled={busy || display !== "pending"}
-            onClick={() => onConfirm(kind === "accept" ? "accept" : "decline")}
+            variant="ghost"
+            disabled={busy}
+            onClick={() => {
+              setProblem("");
+              onClose();
+              if (problem) void refreshBookings();
+            }}
           >
-            {busy ? "Working..." : accept ? "Approve Booking" : "Decline Request"}
+            Not Now
+          </Button>
+          <Button variant="dark" disabled={busy} onClick={send}>
+            {busy ? "Saving..." : words.button}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,134 +1,57 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
-import type { Booking, StudioSummary } from "@/lib/types";
-import { useSession } from "@/lib/auth/session";
-import * as store from "@/lib/demo/store";
-import { useDemoData } from "@/lib/hooks";
+import type { StudioSummary } from "@/lib/types";
+import { useRequests } from "@/lib/bookings";
 import { formatMoney } from "@/lib/format";
-import { EmptyState } from "@/components/empty-state";
+import { ListSkeleton } from "@/components/account/bookings-content";
+import { RequestList } from "@/components/host/request-list";
 import { LoadError } from "@/components/load-error";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ListingStatusBadge } from "@/components/status";
-import { BookingRequestCard } from "@/components/host/booking-request-card";
-
-const TABS = [
-  { value: "pending", label: "Pending" },
-  { value: "confirmed", label: "Confirmed" },
-  { value: "history", label: "History" },
-] as const;
-
-type TabValue = (typeof TABS)[number]["value"];
+import { Button } from "@/components/ui/button";
 
 export function StudioBookingsContent() {
-  const { user, ready } = useSession();
-  const data = useDemoData();
-  const routeId = useParams().id as string;
+  const { id } = useParams<{ id: string }>();
   const mine = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
-  const [tab, setTab] = useState<TabValue>("pending");
+  const requests = useRequests();
 
-  if (!ready || !user) return null;
-  if (!mine.data) {
-    if (mine.error) return <LoadError error={mine.error} onRetry={() => mine.mutate()} />;
-    return <div className="skeleton h-40 w-full rounded-md" aria-busy="true" />;
+  if (!mine.data || !requests.data) {
+    const broken = [mine, requests].find((answer) => answer.error && !answer.data);
+    if (broken) return <LoadError error={broken.error} onRetry={() => broken.mutate()} />;
+    return <ListSkeleton />;
   }
 
-  const listing = mine.data.studios.find((studio) => studio.id === routeId);
-
-  if (!listing) return <NoPermission />;
-
-  // Pure derivation — newest first, scoped to this studio.
-  const requests = data.bookings
-    .filter((b) => b.studioId === routeId)
-    .sort((a, b) => b.createdAt - a.createdAt);
-
-  const pending = requests.filter((b) => store.displayStatus(b) === "pending");
-  const confirmed = requests.filter((b) => store.displayStatus(b) === "confirmed");
-  const history = requests.filter((b) =>
-    ["completed", "cancelled", "declined", "expired"].includes(store.displayStatus(b) as string),
-  );
-
-  const lists: Record<TabValue, Booking[]> = { pending, confirmed, history };
-  const visible = lists[tab];
-  const hasAny = requests.length > 0;
+  const studio = mine.data.studios.find((s) => s.id === id);
+  if (!studio) return <NoPermission />;
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-neutral-200 bg-neutral-50 px-5 py-4">
-        <div className="flex flex-wrap items-center gap-4">
-          <p className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950">
-            {listing.name}
+        <div className="flex min-w-0 flex-wrap items-center gap-4">
+          <p className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-neutral-950">
+            {studio.name}
           </p>
-          <ListingStatusBadge status={listing.status} />
+          <ListingStatusBadge status={studio.status} />
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <span className="text-sm text-neutral-600">
-            {formatMoney(listing.hourlyRate)} / hr
-          </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="text-sm text-neutral-600">{formatMoney(studio.hourlyRate)} / hr</span>
           <Button asChild variant="ghost" size="sm">
-            <Link href={`/studios/edit/${listing.id}`}>Update Studio</Link>
+            <Link href={`/studios/edit/${studio.id}`}>Update Studio</Link>
           </Button>
         </div>
       </div>
 
-      {listing.status === "draft" && hasAny ? (
-        <p className="rounded-sm bg-warning-soft px-4 py-3 text-sm text-neutral-800">
-          This listing is a draft, yet it has requests — publish it before they
-          can turn into confirmed bookings.
-        </p>
-      ) : null}
-
-      <Tabs value={tab} onValueChange={(v) => setTab(v as TabValue)}>
-        <TabsList>
-          {TABS.map((t) => (
-            <TabsTrigger key={t.value} value={t.value}>
-              {t.label}
-              <span className="ml-1.5 text-xs text-neutral-500">{lists[t.value].length}</span>
-            </TabsTrigger>
-          ))}
-        </TabsList>
-
-        {!hasAny ? (
-          <div className="mt-10">
-            <EmptyState
-              title="No requests yet."
-              description="Spread the word — the listing shines when the first creator brings a session."
-              action={
-                <Button asChild variant="secondary">
-                  <Link href={`/studios/${listing.id}`}>View Listing</Link>
-                </Button>
-              }
-            />
-          </div>
-        ) : null}
-
-        {hasAny ? (
-          <TabsContent value={tab} forceMount>
-            {visible.length === 0 ? (
-              <EmptyState
-                title={
-                  tab === "pending"
-                    ? "Inbox at zero."
-                    : tab === "confirmed"
-                      ? "No confirmed sessions right now."
-                      : "History fills up as requests resolve."
-                }
-                description="Nothing in this state yet."
-              />
-            ) : (
-              <ul className="flex flex-col gap-4">
-                {visible.map((b) => (
-                  <BookingRequestCard key={b.id} booking={b} showStudio={false} />
-                ))}
-              </ul>
-            )}
-          </TabsContent>
-        ) : null}
-      </Tabs>
+      <RequestList
+        bookings={requests.data.bookings.filter((b) => b.studioId === id)}
+        showStudio={false}
+        emptyAction={
+          <Button asChild variant="secondary">
+            <Link href={`/studios/${studio.id}`}>View Studio Page</Link>
+          </Button>
+        }
+      />
     </div>
   );
 }
@@ -138,11 +61,11 @@ function NoPermission() {
     <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-neutral-300 bg-neutral-100/60 px-8 py-14">
       <div>
         <p className="font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
-          You don&rsquo;t have permission to host this studio&rsquo;s bookings.
+          You can&rsquo;t see this studio&rsquo;s bookings.
         </p>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600">
-          Only the studio&rsquo;s host sees this register. If it&rsquo;s yours,
-          log in with the account that listed it.
+          Only its host can, and only while the studio exists. If it&rsquo;s yours, log in
+          with the account that added it.
         </p>
       </div>
       <Button asChild variant="secondary">

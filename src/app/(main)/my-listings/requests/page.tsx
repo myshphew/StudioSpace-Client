@@ -4,7 +4,7 @@ import { RequestsQueueContent } from "@/components/host/requests-queue-content";
 
 export const metadata = {
   title: "Booking Requests — StudioSpace",
-  description: "Every incoming booking request across your listings, in one queue.",
+  description: "Booking requests for all your studios in one place.",
 };
 
 export default function BookingRequestsPage() {
@@ -13,7 +13,7 @@ export default function BookingRequestsPage() {
       <PageHeader
         eyebrow="Hosting"
         title="Booking Requests."
-        description="Approve what fits, decline what doesn't — a request only becomes a booking once you say so."
+        description="Confirm what fits and decline what doesn't. A request only becomes a booking once you confirm it."
       />
       <div className="mt-14">
         <RequireAuth>
