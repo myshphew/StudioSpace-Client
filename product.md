@@ -154,7 +154,7 @@ The first site and the brief disagreed in these places. This is what was decided
 | 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive |
 | 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time |
 | 6 | What blocks a time slot | Confirmed bookings only | The same |
-| 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings |
+| 7 | Dashboard | In the avatar menu | `/dashboard` opens with your next booking. Hosts can answer their first two requests there, and the bookings after that are listed below |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree |
 | 10 | Test login | In the README | Left out on purpose. Everyone registers their own account or uses Google |

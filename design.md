@@ -20,12 +20,27 @@ Use the [Lamp component](src/components/lamp.tsx). It always means the same thin
 
 | Lamp | Means | Where |
 | --- | --- | --- |
-| Lit | Yes: free, confirmed, open | Studio cards, next free day, Confirmed and Active badges, the last booking steps |
-| Unlit | Not now: waiting, full, paused, empty, not found | Pending and Paused badges, request sent, empty states, errors, 404 |
+| Lit | Yes: free, confirmed, open | Studio cards, next free day, Confirmed and Active badges, the next booking on the Dashboard, a request you just confirmed, the last booking steps |
+| Unlit | Not now: waiting, full, paused, empty, not found | Pending and Paused badges, request sent or declined, empty states, errors, 404 |
 
 - The big lamp lights the home page search, and the form on the login pages.
-- On the login pages and the 404 page it is a real switch ([room.tsx](src/components/room.tsx)).
-- The glow on its own marks where you are: the current page in the header, the open tab, the chosen day and time. Use the `glow-mark` class.
+- On the login pages, the 404 page and an empty Dashboard it is a real switch ([room.tsx](src/components/room.tsx)).
+- The glow on its own marks where you are: the current page in the header and the account menu, the open tab, the chosen day and time. Use the `glow-mark` class, or `glow-mark-side` for a link in a column.
+
+### The rooms
+
+On the Dashboard, the lamp hangs over a line drawing that fits the studio you booked ([studio-drawing.tsx](src/components/account/studio-drawing.tsx)).
+
+| Studio type | In the room |
+| --- | --- |
+| Podcast | A microphone on an arm, headphones, a stool |
+| Photography | A camera on a tripod, a paper backdrop, a vase on a stool |
+| Film | A film light, a director's chair with a clapperboard |
+| Music | A guitar and an amplifier |
+| Art | A canvas on an easel, a vase on a stool |
+| Any other, or a studio that was removed | A chair and a vase, as on the login pages |
+
+Draw new ones with the same thin lines and no colour. Only the lamp glows. Screen readers skip the drawing, because the words beside it say everything.
 
 ## Logo
 
@@ -65,6 +80,7 @@ Every other colour is named by its job, so `bg-surface` or `text-muted` is right
 | `field` | `#8A8980` | `#77776E` | Borders of inputs, buttons and chips |
 | `room` | `#F0ECE4` | `#0C0C0B` | The wall behind the big lamp |
 | `beam` | `#FBFAF7` | `#272723` | The light it throws |
+| `lit` | `#FBFAF7` | `#33332E` | The same light on a `quiet` panel |
 | `ink` | `#111111` | `#F7F4EE` | Headings, main text |
 | `body` | `#55554E` | `#D8D4C9` | Body text |
 | `muted` | `#6B6B62` | `#B8B5AA` | Secondary text, hints, icons |
@@ -119,13 +135,14 @@ Never use orange for text. Orange buttons use charcoal text, which is 6.7. Never
 | Home headline | `type-hero` | 44px | up to 80px |
 | Page title (`h1`) | `type-page` | 40px | up to 64px |
 | Section title (`h2`) | `type-section` | 34px | up to 48px |
+| Account page title (`h1`) | `type-account` | 30px | up to 40px |
 | Smaller section title | `type-block` | 28px | 28px |
 | Card title (`h3`), prices | `type-card` | 21px | 21px |
 | Body | | 16px | 16 to 18px |
 | Small text, labels, buttons | | 15px | 15px |
 | Smallest text | | 13px | 13px |
 
-- Use [PageHeader and SectionHeading](src/components/section.tsx) instead of styling headings by hand.
+- Use [PageHeader, AccountHeader and SectionHeading](src/components/section.tsx) instead of styling headings by hand.
 - No small labels above titles, and no words in capitals.
 - Keep paragraphs narrow, around 60 to 70 characters per line.
 
@@ -134,6 +151,7 @@ Never use orange for text. Orange buttons use charcoal text, which is 6.7. Never
 - **Page width:** up to 1440px, with side margins of 20px on phones, 32px on tablets and 64px on desktops. Use the `container-page` class.
 - **Space between home sections:** 96px, 112px, then 128px as the screen grows.
 - **Header:** 68px tall on phones, 80px on desktops. It stays at the top while scrolling.
+- **Account pages:** the menu is a 224px column beside the page from 1280px, and a row above it on smaller screens. Their titles are smaller, because people come for the list below.
 - **Corners:** 6px for buttons and inputs, 10px for cards, 14px for panels, 20px for large features.
 - **Shadows:** almost none. Only panels you work in, such as search and booking, have a soft one.
 
@@ -168,6 +186,16 @@ Reuse these before making something new. They live in [src/components](src/compo
 **Login pages** ([layout.tsx](src/app/(auth)/layout.tsx)): the room from the 404 page with the lamp on, set up for a shoot. The form is the paper backdrop.
 
 **Booking panel** ([booking-panel.tsx](src/components/booking/booking-panel.tsx)): price, calendar, start times, hours, total and "Book Workspace Now". It stays beside the page on desktops. On smaller screens it is further down, so the price and a "See Free Times" button sit under the photos.
+
+**Account menu** ([account-nav.tsx](src/components/layout/account-nav.tsx)): on the Dashboard, My Bookings, Booking Requests, My Studio Listings, Favorites and My Profile. It shows how many requests are waiting. On phones the names are shorter and the row scrolls to the current page. New account pages go in the [(account) folder](src/app/(main)/(account)/) and get it by themselves.
+
+**Next booking** ([next-booking.tsx](src/components/account/next-booking.tsx)): the day and time in large type, the studio, and its room. The small photo opens the whole one. Without space for the room, only the lamp stays.
+
+**Filter buttons** ([filter-pills.tsx](src/components/filter-pills.tsx)): choose which part of a list to show, each with its count. The choice is kept in the address ([address.ts](src/lib/address.ts)), so links, reloading and the back button work.
+
+**Booking rows** ([bookings-content.tsx](src/components/account/bookings-content.tsx)): the day as a block, the photo, then the place and time. Rows are split by lines, without boxes. Host, price and message are under "Details", one booking at a time.
+
+**Request rows** ([request-row.tsx](src/components/host/request-row.tsx)): who asks, when, their message and the price, with "Confirm" and "Decline". A warning names the booking that is in the way. An answered request stays where it was and says what happened ([request-answer.tsx](src/components/host/request-answer.tsx)), so the list doesn't jump.
 
 **Theme button** ([theme-button.tsx](src/components/theme-button.tsx)): a sun or moon in the header, in the phone menu and on the login pages.
 
