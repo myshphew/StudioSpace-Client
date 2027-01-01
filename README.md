@@ -2,7 +2,7 @@
 
 A marketplace where people rent creative spaces from each other by the hour: photo studios, film stages, podcast rooms, music studios and art workshops.
 
-- **Live site:** not online yet. Add the link here.
+- **Live site:** https://studiospace-myshphew.vercel.app
 - **Server:** [StudioSpace-Server](https://github.com/myshphew/StudioSpace-Server), a separate project
 
 ## Try it
