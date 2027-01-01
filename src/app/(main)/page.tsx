@@ -15,20 +15,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div className="relative py-20 sm:py-28">
-        <Sticker
-          name="voice"
-          className="right-[7%] top-0 w-22 -translate-y-2/5 rotate-7 sm:w-32 lg:right-[17%] lg:w-38"
-        />
+      <div className="py-20 sm:py-28">
         <FeaturedStudios />
       </div>
-      <div className="relative">
-        <Sticker
-          name="record"
-          className="left-[8%] top-0 w-24 -translate-y-1/2 -rotate-8 sm:left-[62%] sm:w-36 lg:w-42"
-        />
-        <CategoryGrid />
-      </div>
+      <CategoryGrid />
       <HomeSteps />
       <div className="relative flex flex-col gap-20 py-20 sm:gap-28 sm:py-28">
         <Sticker
@@ -133,11 +123,7 @@ function HostCta() {
 /** Runs straight on into the footer, which has the same background. */
 function FinalCta() {
   return (
-    <section aria-labelledby="final-cta-heading" className="dark-section relative">
-      <Sticker
-        name="mug"
-        className="right-[12%] top-0 w-22 -translate-y-1/2 rotate-6 sm:left-[56%] sm:right-auto sm:w-30 lg:w-36"
-      />
+    <section aria-labelledby="final-cta-heading" className="dark-section">
       <div className="container-page pt-20 sm:pt-24">
         <div className="flex flex-col items-start gap-6 border-b border-line pb-14 sm:flex-row sm:items-center sm:justify-between">
           <h2 id="final-cta-heading" className="type-section">

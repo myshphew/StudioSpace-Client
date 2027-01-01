@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Camera, IdCard, MessageCircle, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { Sticker } from "@/components/marketing/sticker";
 import { SectionHeading } from "@/components/section";
 import { Button } from "@/components/ui/button";
 
@@ -35,7 +34,7 @@ export function HostGuarantee() {
       aria-labelledby="guarantee-heading"
       className="container-page grid gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] xl:gap-16"
     >
-      <Reveal className="relative flex flex-col items-start gap-6 xl:self-start">
+      <Reveal className="flex flex-col items-start gap-6">
         <SectionHeading
           id="guarantee-heading"
           title="Host Guarantee & Creator Support."
@@ -44,10 +43,6 @@ export function HostGuarantee() {
         <Button asChild variant="secondary">
           <Link href="/terms#what-we-guarantee">What We Promise</Link>
         </Button>
-        <Sticker
-          name="palette"
-          className="-bottom-7 right-0 w-20 rotate-9 min-[360px]:right-[8%] sm:w-30 xl:bottom-auto xl:right-[14%] xl:top-full xl:mt-6 xl:w-40"
-        />
       </Reveal>
 
       <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">

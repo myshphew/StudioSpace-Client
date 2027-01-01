@@ -183,7 +183,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
 
-**Stickers** ([sticker.tsx](src/components/marketing/sticker.tsx)): a camera, a sound wave, a record, a clapperboard, a palette and a mug, scattered over the home page. One for each part of the page, tilted, mostly lying across the line between two sections. Each is a plain cream shape with a white edge and a few large solid shapes in charcoal, orange, honey `#F5B546` and clay `#A8431C`. No words, no thin detail and no lamp. They look the same in both themes, never cover words or buttons, and stay on the home page.
+**Sticker** ([sticker.tsx](src/components/marketing/sticker.tsx)): one clapperboard on the home page, tilted, across the edge above "More than four walls". It is a plain cream shape with a white edge and a few large solid shapes in charcoal, orange, honey `#F5B546` and clay `#A8431C`. No words, no thin detail and no lamp. It looks the same in both themes and never covers words or buttons. Don't add more of them without a good reason.
 
 **Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 

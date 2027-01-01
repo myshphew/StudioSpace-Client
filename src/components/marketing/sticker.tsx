@@ -1,13 +1,8 @@
 import Image from "next/image";
-import camera from "@/components/marketing/stickers/camera.svg";
 import clapper from "@/components/marketing/stickers/clapper.svg";
-import mug from "@/components/marketing/stickers/mug.svg";
-import palette from "@/components/marketing/stickers/palette.svg";
-import record from "@/components/marketing/stickers/record.svg";
-import voice from "@/components/marketing/stickers/voice.svg";
 import { cn } from "@/lib/utils";
 
-const STICKERS = { camera, clapper, mug, palette, record, voice };
+const STICKERS = { clapper };
 
 /**
  * A sticker on the home page. Only for looks, so screen readers skip it and
