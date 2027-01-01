@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/section";
 import { BookingsContent } from "@/components/account/bookings-content";
 
 export const metadata = {
-  title: "My Bookings — StudioSpace",
+  title: "My Bookings",
   description: "Every booking you've asked for, and where it stands.",
 };
 

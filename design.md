@@ -127,9 +127,13 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Form fields** ([input.tsx](src/components/ui/input.tsx)): label above, hint below. An error replaces the hint and the field turns red. Required fields have a star. Read-only fields, such as host name and email, use the greyed-out style.
 
-**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo, category label, heart button, name, rating, location and price. All cards in a row have equal height.
+**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo, category label, heart button, name, rating, location, price and a full-width "View Details" button. All cards in a row have equal height, and the whole card can be clicked.
 
 **Hero slider** ([hero.tsx](src/components/marketing/hero.tsx)): text on the left, photo on the right, and the previous, next and pause buttons on the photo. It doesn't move by itself when reduced motion is on.
+
+**Gallery** ([gallery.tsx](src/components/studio/gallery.tsx)): a large photo with previous, next and "2 of 5". Arrow keys and swiping work too.
+
+**Photo upload** ([photo-upload.tsx](src/components/photo-upload.tsx)): a dashed box for a click or a dropped file. It says the accepted types and size first.
 
 **Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just a colour.
 
@@ -148,18 +152,6 @@ Reuse these before making something new. They live in [src/components](src/compo
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
 
 ## To build
-
-**"View Details" on cards.** A full-width secondary button at the bottom of every card, lined up across the row. The rest of the card stays clickable.
-
-**Avatar menu.** Start with the photo, name and email, then Dashboard, Add New Studio, My Studio Listings, My Bookings and Log out.
-
-**Dashboard.** Three number boxes (active studios, requests waiting, upcoming bookings), then the next few bookings. Use the existing card style.
-
-**Studio gallery.** Add previous and next buttons and a "2 of 5" counter to the large photo. Support arrow keys and swiping.
-
-**404 page.** A simple line drawing of an empty studio with the brand lamp switched off. The button says "Return to Home".
-
-**Photo upload.** A dashed box that accepts a click or a dropped file, with a preview, progress and a clear error. Say the accepted types and size before the person chooses a file.
 
 **Theme button.** A sun and moon button in the header, and in the phone menu.
 
@@ -213,7 +205,7 @@ Every dark text colour above has a contrast of at least 4.5 on its background.
 
 | Rule | How |
 | --- | --- |
-| 1. Consistent headings | Shared heading styles. One title to fix, noted under Type |
+| 1. Consistent headings | Shared heading styles |
 | 2. Balanced, readable paragraphs | Narrow text, body colour at 6.8 contrast |
 | 3. Uniform image sizes | Fixed shapes: 4:5 on cards, 16:10 in galleries |
 | 4. Same button style everywhere | One Button component |

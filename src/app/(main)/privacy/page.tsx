@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/section";
 
 export const metadata = {
-  title: "Privacy Policy — StudioSpace",
+  title: "Privacy Policy",
   description:
     "What StudioSpace collects, why, how long it stays, and the controls you have over your own data.",
 };

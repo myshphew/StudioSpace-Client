@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "How It Works — StudioSpace",
+  title: "How It Works",
   description:
     "From browsing spaces to sending a booking request, and from listing your studio to managing incoming requests.",
 };

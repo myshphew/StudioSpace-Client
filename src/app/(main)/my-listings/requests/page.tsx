@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/section";
 import { RequestsQueueContent } from "@/components/host/requests-queue-content";
 
 export const metadata = {
-  title: "Booking Requests — StudioSpace",
+  title: "Booking Requests",
   description: "Booking requests for all your studios in one place.",
 };
 

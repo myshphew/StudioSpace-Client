@@ -5,7 +5,7 @@ import { AuthLink, AuthLinkLook } from "@/components/forms/auth-link";
 import { GuestOnly } from "@/components/gates";
 
 export const metadata = {
-  title: "Log in — StudioSpace",
+  title: "Log in",
   description: "Log in to book creative spaces, manage your listings and reply to requests.",
 };
 

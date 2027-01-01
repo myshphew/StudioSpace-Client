@@ -107,7 +107,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Add studio at `/add-studio`, then a toast and `/my-listings` | Built | A 5-step form. It can also save an unfinished draft |
 | Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; until then the site says it is off and accepts photo links. Not tried with a real key yet |
 | Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
-| Details page: specs, gallery carousel, amenities, host, reviews | Partly | The gallery has thumbnails and "View All Photos", but no previous/next carousel |
+| Details page: specs, gallery carousel, amenities, host, reviews | Built | The gallery has previous and next, a counter, arrow keys, swiping and "View All Photos" |
 | "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
 | My Studio Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
 | Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
@@ -126,8 +126,8 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Branded loading states | Built | |
-| 404 page with a studio illustration and "Return to Home" | Partly | No illustration. The button says "Back to Home" |
-| Toasts for studio, account and booking actions | Partly | Logging out shows none |
+| 404 page with a studio illustration and "Return to Home" | Built | An empty studio with the lamp switched off |
+| Toasts for studio, account and booking actions | Built | |
 | Friendly empty states with a button | Built | |
 | Works on phone, tablet and desktop | Built | |
 
@@ -217,16 +217,13 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 
 The nine bugs found at the start are fixed.
 
-Small visual issues: page titles end with "— StudioSpace" twice, the studio page breadcrumb sits too far left, and the phone menu shows two close buttons on top of each other.
-
 ## Suggested order of work
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Add the missing parts:** 404 illustration.
-2. **Add the dark theme.**
-3. **Add the PDF invoice.**
-4. **Put it online:** deploy both parts, then add the live link and the test login to the README.
+1. **Add the dark theme.**
+2. **Add the PDF invoice.**
+3. **Put it online:** deploy both parts, then add the live link and the test login to the README.
 
 ## Ready to submit when
 
