@@ -121,6 +121,7 @@ The server decides this on every request. Hiding a button is helpful, but it is 
 
 | Request | Who | Extra rules |
 | --- | --- | --- |
+| `GET /api/lists` | Everyone | Categories, amenities and search tags. Nobody can change them through the site |
 | `GET /api/studios` | Everyone | Active studios only |
 | `GET /api/studios/:id` | Everyone | Draft and archived: owner only |
 | `GET /api/studios/mine` | Signed in | Own studios only |
@@ -235,7 +236,8 @@ Check every request on the server with a schema library such as Zod. Refuse unkn
 | Tagline | Up to 160 characters |
 | Description | Up to 5,000 characters |
 | Booking message | Up to 1,000 characters |
-| Category, status, cancellation policy | Only values from the fixed lists |
+| Category | Only categories in the database |
+| Status, cancellation policy | Only values from the fixed lists |
 | Hourly rate | Whole number, above 0, with a sensible maximum |
 | Security deposit | Whole number, 0 or more |
 | Capacity | 1 to 500 |
