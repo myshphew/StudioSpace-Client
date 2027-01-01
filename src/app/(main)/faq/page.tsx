@@ -73,7 +73,7 @@ const SECTIONS = [
       },
       {
         q: "How do I know a space is right for my project?",
-        a: "Every listing shows photos, size in square feet, maximum capacity, equipment and amenities, the minimum and maximum hours you can book, and the host's own notes. If something isn't clear, message the host from the studio page.",
+        a: "Every listing shows photos, size in square feet, maximum capacity, equipment and amenities, the minimum and maximum hours you can book, and the host's own notes. If something isn't clear, ask in your booking request. The host reads it before confirming.",
       },
       {
         q: "Do I need an account to browse?",
@@ -107,7 +107,7 @@ const SECTIONS = [
       },
       {
         q: "The slot I wanted disappeared. What happened?",
-        a: "Someone's request was confirmed first. You'll see the time greyed out on the calendar, and if you try to send a request for that exact slot, we'll stop you with a message that it's no longer available.",
+        a: "Someone's request was confirmed first. The studio page no longer offers that time, and if you were just about to send a request for it, we tell you it's taken.",
       },
       {
         q: "Can I book for just an hour?",
@@ -121,7 +121,7 @@ const SECTIONS = [
     items: [
       {
         q: "Do I pay through StudioSpace?",
-        a: "No. There's no online payment in this build. Payment for the session — and any security deposit the studio lists — is arranged directly between you and the host.",
+        a: "No. Payment for the session — and any security deposit the studio lists — is arranged directly between you and the host.",
       },
       {
         q: "What is the security deposit for?",
@@ -147,7 +147,7 @@ const SECTIONS = [
       },
       {
         q: "What does hosting cost?",
-        a: "Listing is free. Because payments happen directly between host and creator, StudioSpace doesn't touch your money in this build.",
+        a: "Listing is free. Because payments happen directly between host and creator, StudioSpace never touches your money, and takes no cut.",
       },
       {
         q: "How do I control when my studio is bookable?",
@@ -173,11 +173,11 @@ const SECTIONS = [
       },
       {
         q: "How do I change my details?",
-        a: "Your Profile page handles your name, location and short bio. Your email stays as the account's anchor in this build.",
+        a: "Your Profile page handles your name, photo, location and short bio. The email address of an account can't be changed.",
       },
       {
-        q: "This site is a demo — what does that mean for my account?",
-        a: "It means everything lives in your own browser: accounts, listings, bookings and favorites are stored locally on this device for everyone to review. When the real backend arrives, real accounts replace them.",
+        q: "Are the studios real?",
+        a: "The first studios, hosts and reviews are samples that show how StudioSpace works. Studios that people add afterwards are their own. Your account, bookings and favorites are saved with us, so you find them again on any device.",
       },
     ],
   },
