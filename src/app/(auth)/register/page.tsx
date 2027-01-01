@@ -11,28 +11,19 @@ export const metadata = {
 export default function RegisterPage() {
   return (
     <GuestOnly>
-      <div className="container-page flex flex-1 flex-col pb-10 sm:pb-14">
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
-          <header className="flex flex-col gap-4">
-            <p className="eyebrow">Get started</p>
-            <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink">
-              Create your account.
-            </h1>
-            <p className="text-base leading-relaxed text-body">
-              One account does both: book spaces for your work and list your own.
-            </p>
-          </header>
-          <div className="mt-10">
-            <RegisterForm />
-          </div>
-          <p className="mt-10 text-sm text-body">
-            Already with us?{" "}
-            <Suspense fallback={<AuthLinkLook href="/login">Log in</AuthLinkLook>}>
-              <AuthLink page="/login">Log in</AuthLink>
-            </Suspense>
-          </p>
-        </div>
+      <h1 className="type-section text-ink">Create your account.</h1>
+      <p className="mt-2 text-pretty leading-relaxed text-body">
+        One account does both: book spaces for your work and list your own.
+      </p>
+      <div className="mt-6">
+        <RegisterForm />
       </div>
+      <p className="mt-5 text-center text-body">
+        Already with us?{" "}
+        <Suspense fallback={<AuthLinkLook href="/login">Log in</AuthLinkLook>}>
+          <AuthLink page="/login">Log in</AuthLink>
+        </Suspense>
+      </p>
     </GuestOnly>
   );
 }

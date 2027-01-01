@@ -320,12 +320,12 @@ export function AvailabilityFields({ form, patch, errors }: FieldsProps) {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-[13px] font-medium text-body">Weekly opening hours</p>
-          <p className="text-[13px] text-muted">
+          <p className="text-[15px] font-semibold text-ink">Weekly opening hours</p>
+          <p className="text-sm text-muted">
             When the space can be booked, week after week. Times are Dhaka time.
           </p>
           {errors.weeklyHours ? (
-            <p className="text-[13px] text-error" role="alert">
+            <p className="text-sm text-error" role="alert">
               {errors.weeklyHours}
             </p>
           ) : null}
@@ -338,12 +338,12 @@ export function AvailabilityFields({ form, patch, errors }: FieldsProps) {
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-[13px] font-medium text-body">Dates to block</p>
-          <p className="text-[13px] text-muted">
+          <p className="text-[15px] font-semibold text-ink">Dates to block</p>
+          <p className="text-sm text-muted">
             Maintenance, private shoots and holidays.
           </p>
           {errors.unavailableDates ? (
-            <p className="text-[13px] text-error" role="alert">
+            <p className="text-sm text-error" role="alert">
               {errors.unavailableDates}
             </p>
           ) : null}

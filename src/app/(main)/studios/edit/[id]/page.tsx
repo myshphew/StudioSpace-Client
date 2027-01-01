@@ -11,7 +11,6 @@ export default function EditStudioPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Hosting"
         title="Update studio."
         description="Saved changes show everywhere right away. Bookings you already have keep their price."
       />

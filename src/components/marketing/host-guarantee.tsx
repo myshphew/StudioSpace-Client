@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Camera, IdCard, MessageCircle, ShieldCheck } from "lucide-react";
+import { Camera, IdCard, MessageCircle, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section";
+import { Button } from "@/components/ui/button";
 
 /** Only promise what the site really does, and keep the Terms page the same. */
 const PROMISES = [
@@ -29,38 +30,30 @@ const PROMISES = [
 
 export function HostGuarantee() {
   return (
-    <section aria-label="Host Guarantee and Creator Support" className="container-page">
-      <Reveal>
+    <section
+      aria-labelledby="guarantee-heading"
+      className="container-page grid gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] xl:gap-16"
+    >
+      <Reveal className="flex flex-col items-start gap-6">
         <SectionHeading
-          eyebrow="Looking after both sides"
+          id="guarantee-heading"
           title="Host Guarantee & Creator Support."
           description="What you can count on here, whether you're opening your doors or walking through them."
         />
+        <Button asChild variant="secondary">
+          <Link href="/terms#what-we-guarantee">What We Promise</Link>
+        </Button>
       </Reveal>
 
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
         {PROMISES.map(({ icon: Icon, title, copy }, i) => (
-          <Reveal as="li" key={title} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-5 bg-surface p-6 sm:p-8">
-              <Icon className="size-7 text-ink" strokeWidth={1.5} aria-hidden />
-              <div className="flex flex-col gap-2">
-                <h3 className="font-display text-lg font-bold tracking-[-0.025em] text-ink">
-                  {title}
-                </h3>
-                <p className="text-sm leading-relaxed text-body">{copy}</p>
-              </div>
-            </div>
+          <Reveal as="li" key={title} delay={(i % 2) * 60} className="flex flex-col gap-2">
+            <Icon className="mb-2 size-7 text-ink" strokeWidth={1.5} aria-hidden />
+            <h3 className="type-card text-ink">{title}</h3>
+            <p className="leading-relaxed text-body">{copy}</p>
           </Reveal>
         ))}
       </ul>
-
-      <Link
-        href="/terms#what-we-guarantee"
-        className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
-      >
-        What we promise, and what we don&rsquo;t
-        <ArrowRight className="size-4" aria-hidden />
-      </Link>
     </section>
   );
 }

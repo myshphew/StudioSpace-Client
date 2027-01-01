@@ -11,7 +11,6 @@ export default function BookingRequestsPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Hosting"
         title="Booking Requests."
         description="Confirm what fits and decline what doesn't. A request only becomes a booking once you confirm it."
       />

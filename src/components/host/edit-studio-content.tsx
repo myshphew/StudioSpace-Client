@@ -24,6 +24,7 @@ import {
   PhotosFields,
   PricingFields,
 } from "@/components/host/studio-fields";
+import { EmptyState } from "@/components/empty-state";
 import { LoadError } from "@/components/load-error";
 import { ListingStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
@@ -207,19 +208,14 @@ function FormSkeleton() {
 
 function NotYours() {
   return (
-    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-14">
-      <div>
-        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-          You can&rsquo;t update this studio.
-        </p>
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
-          It belongs to someone else, or it no longer exists. If it&rsquo;s yours, log in with the
-          account that added it.
-        </p>
-      </div>
-      <Button asChild variant="secondary">
-        <Link href="/my-listings">Back to My Studio Listings</Link>
-      </Button>
-    </div>
+    <EmptyState
+      title="You can't update this studio."
+      description="It belongs to someone else, or it no longer exists. If it's yours, log in with the account that added it."
+      action={
+        <Button asChild variant="secondary">
+          <Link href="/my-listings">Back to My Studio Listings</Link>
+        </Button>
+      }
+    />
   );
 }

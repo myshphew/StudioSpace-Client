@@ -4,12 +4,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 ease-[var(--ease-standard)] disabled:pointer-events-none disabled:opacity-55 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-200 ease-[var(--ease-standard)] disabled:pointer-events-none disabled:opacity-55",
   {
     variants: {
       variant: {
         primary: "bg-brand-orange text-brand-charcoal hover:bg-[#f25d27] active:bg-[#e65521]",
-        secondary: "border border-edge bg-transparent text-ink hover:bg-quiet hover:border-muted",
+        secondary: "border border-field bg-transparent text-ink hover:border-ink hover:bg-quiet",
         dark: "bg-strong text-on-strong hover:bg-strong/85",
         ghost: "bg-transparent text-ink hover:bg-quiet active:bg-line",
         /* These two sit on a background that never changes, so they don't either. */
@@ -18,10 +18,10 @@ const buttonVariants = cva(
         link: "text-ink underline-offset-4 hover:underline !px-0 !h-auto",
       },
       size: {
-        sm: "h-10 px-4 text-[13px]",
+        sm: "h-11 px-4 text-sm",
         md: "h-12 px-6",
-        lg: "h-13 px-7",
-        icon: "size-10 p-0",
+        lg: "h-[54px] px-7",
+        icon: "size-11 p-0",
       },
     },
     defaultVariants: {

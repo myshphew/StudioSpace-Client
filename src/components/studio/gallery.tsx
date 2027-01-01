@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -14,9 +14,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { StudioImage } from "@/components/studio/studio-image";
-import { cn } from "@/lib/utils";
 
-/** The large photo with previous and next, small photos beside it, and all of them in a dialog. */
+/** The large photo with previous and next, the next two beside it, and all of them in a dialog. */
 export function Gallery({ images, studioName }: { images: string[]; studioName: string }) {
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [active, setActive] = useState(0);
@@ -34,7 +33,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
 
   if (!hasMany) {
     return (
-      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-quiet lg:aspect-[21/9]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-quiet lg:aspect-[21/9]">
         <StudioImage
           src={images[0]}
           alt={`${studioName}, photo`}
@@ -47,22 +46,26 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
   }
 
   return (
-    <div className="grid gap-3 lg:grid-cols-[5fr_4fr]">
+    <div className="grid gap-3 lg:h-[clamp(400px,38vw,560px)] lg:grid-cols-[2fr_1fr]">
       <section
         aria-roledescription="carousel"
         aria-label={`Photos of ${studioName}`}
         onKeyDown={onKeyDown}
-        className="relative min-w-0 overflow-hidden rounded-lg border border-line bg-quiet"
+        className="relative min-h-0 min-w-0 overflow-hidden rounded-md bg-quiet"
       >
-        <Swiper onSwiper={setSwiper} onSlideChange={(instance) => setActive(instance.activeIndex)}>
+        <Swiper
+          onSwiper={setSwiper}
+          onSlideChange={(instance) => setActive(instance.activeIndex)}
+          className="h-full"
+        >
           {images.map((src, i) => (
             <SwiperSlide key={`${src}-${i}`} aria-hidden={i !== active}>
-              <div className="relative aspect-[16/10]">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full">
                 <StudioImage
                   src={src}
                   alt={describe(i)}
                   priority={i === 0}
-                  sizes="(min-width: 1024px) 55vw, 92vw"
+                  sizes="(min-width: 1024px) 62vw, 92vw"
                   className="object-cover"
                 />
               </div>
@@ -70,39 +73,38 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
           ))}
         </Swiper>
 
-        <div className="absolute bottom-3 right-3 z-10 flex items-center rounded-full bg-surface/90 p-1 backdrop-blur sm:bottom-4 sm:right-4">
-          <StepButton label="Previous photo" onClick={() => show(active - 1)}>
-            <ChevronLeft className="size-5" aria-hidden />
-          </StepButton>
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-center justify-between sm:inset-x-5 sm:bottom-5">
           <span
             aria-live="polite"
-            className="min-w-12 text-center text-xs font-semibold tabular-nums text-ink"
+            className="rounded-sm bg-brand-charcoal px-3.5 py-2 text-[15px] font-semibold tabular-nums text-brand-canvas"
           >
             {active + 1} of {images.length}
           </span>
-          <StepButton label="Next photo" onClick={() => show(active + 1)}>
-            <ChevronRight className="size-5" aria-hidden />
-          </StepButton>
+          <span className="pointer-events-auto flex gap-2">
+            <StepButton label="Previous photo" onClick={() => show(active - 1)}>
+              <ChevronLeft className="size-5" aria-hidden />
+            </StepButton>
+            <StepButton label="Next photo" onClick={() => show(active + 1)}>
+              <ChevronRight className="size-5" aria-hidden />
+            </StepButton>
+          </span>
         </div>
       </section>
 
-      <div className="relative grid grid-cols-2 gap-3 lg:grid-rows-2">
-        {images.slice(0, 4).map((src, i) => (
+      <div className="relative grid min-h-0 auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-1">
+        {images.slice(1, 3).map((src, i) => (
           <button
             key={`${src}-${i}`}
             type="button"
-            onClick={() => show(i)}
-            aria-label={`Show photo ${i + 1}`}
-            aria-pressed={active === i}
-            className={cn(
-              "relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-quiet outline-offset-2 outline-ink lg:aspect-auto",
-              active === i && "ring-2 ring-ink",
-            )}
+            onClick={() => show(i + 1)}
+            aria-label={`Show photo ${i + 2}`}
+            aria-pressed={active === i + 1}
+            className="relative aspect-[4/3] min-h-0 overflow-hidden rounded-md bg-quiet outline-offset-2 lg:aspect-auto"
           >
             <StudioImage
               src={src}
               alt=""
-              sizes="(min-width: 1024px) 22vw, 45vw"
+              sizes="(min-width: 1024px) 31vw, 45vw"
               className="object-cover transition-opacity duration-200 hover:opacity-85"
             />
           </button>
@@ -110,12 +112,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
 
         <Dialog>
           <DialogTrigger asChild>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="absolute bottom-3 right-3 bg-surface"
-            >
-              <Expand className="size-4" aria-hidden />
+            <Button variant="onDark" size="sm" className="absolute bottom-3 right-3">
               View All Photos
             </Button>
           </DialogTrigger>
@@ -159,7 +156,7 @@ function StepButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-quiet focus-visible:outline-2 focus-visible:outline-ink"
+      className="flex size-12 items-center justify-center rounded-full bg-brand-canvas text-brand-charcoal transition-colors hover:bg-white"
     >
       {children}
     </button>

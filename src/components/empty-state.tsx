@@ -1,38 +1,32 @@
+import { Lamp } from "@/components/lamp";
 import { cn } from "@/lib/utils";
 
-interface EmptyStateProps {
-  title: string;
-  description: string;
-  action?: React.ReactNode;
-  className?: string;
-  icon?: React.ReactNode;
-}
-
-/** Shared empty state panel per the content guide. */
+/** Shown where there is nothing yet: a quiet room with the lamp off. */
 export function EmptyState({
   title,
   description,
   action,
   className,
-  icon,
-}: EmptyStateProps) {
+  role,
+}: {
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+  className?: string;
+  role?: "alert";
+}) {
   return (
     <div
+      role={role}
       className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-16 text-center",
+        "flex flex-col items-center rounded-lg bg-quiet px-6 pb-14 text-center sm:px-8",
         className,
       )}
     >
-      {icon ? (
-        <div className="mb-1 flex size-12 items-center justify-center rounded-full bg-surface text-muted shadow-card">
-          {icon}
-        </div>
-      ) : null}
-      <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-        {title}
-      </p>
-      <p className="max-w-md text-sm leading-relaxed text-muted">{description}</p>
-      {action ? <div className="mt-2">{action}</div> : null}
+      <Lamp cord={14} className="w-20" />
+      <p className="type-block mt-8 text-ink">{title}</p>
+      <p className="mt-3 max-w-md leading-relaxed text-body">{description}</p>
+      {action ? <div className="mt-6">{action}</div> : null}
     </div>
   );
 }

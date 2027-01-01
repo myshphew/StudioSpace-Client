@@ -43,17 +43,17 @@ export function PhotoPicker({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <p className="text-[13px] font-medium text-body">
+        <p className="text-[15px] font-semibold text-ink">
           Photos{" "}
           <span className="text-muted">
             ({value.length} of {MAX_PHOTOS})
           </span>
         </p>
-        <p className="text-[13px] leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-muted">
           Show the room first, then the details. The first photo is the cover.
         </p>
         {error ? (
-          <p className="text-[13px] text-error" role="alert">
+          <p className="text-sm text-error" role="alert">
             {error}
           </p>
         ) : null}
@@ -83,12 +83,12 @@ export function PhotoPicker({
                 </button>
               </div>
               {i === 0 ? (
-                <p className="py-1 text-[13px] font-semibold text-ink">Cover</p>
+                <p className="py-1 text-sm font-semibold text-ink">Cover</p>
               ) : (
                 <button
                   type="button"
                   onClick={() => onChange([url, ...value.filter((v) => v !== url)])}
-                  className="self-start py-1 text-[13px] text-body underline underline-offset-4 hover:text-ink"
+                  className="self-start py-1 text-sm text-body underline underline-offset-4 hover:text-ink"
                 >
                   Make cover
                 </button>
@@ -140,7 +140,7 @@ export function PhotoPicker({
 
       {samples.length > 0 ? (
         <details className="group rounded-md border border-line bg-surface p-4">
-          <summary className="cursor-pointer text-[13px] font-medium text-body">
+          <summary className="cursor-pointer text-[15px] font-semibold text-ink">
             Or use a sample photo
           </summary>
           <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">

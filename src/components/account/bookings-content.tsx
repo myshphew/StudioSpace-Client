@@ -53,7 +53,7 @@ export function BookingsContent() {
         {TABS.map((t) => (
           <TabsTrigger key={t.value} value={t.value}>
             {t.label}
-            <span className="ml-1.5 text-xs text-muted">{inTab(t.statuses).length}</span>
+            <span className="ml-1.5 font-sans text-sm font-medium tracking-normal text-muted">{inTab(t.statuses).length}</span>
           </TabsTrigger>
         ))}
       </TabsList>
@@ -121,17 +121,17 @@ function BookingRow({ booking }: { booking: Booking }) {
           </Link>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="text-sm text-body">
+        <p className="text-[15px] text-body">
           {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         {booking.hostName ? (
-          <p className="flex items-start gap-2 text-sm text-body">
+          <p className="flex items-start gap-2 text-[15px] text-body">
             <MapPin className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             {booking.address || booking.studioArea}
           </p>
         ) : null}
         {booking.hostEmail ? (
-          <p className="flex items-start gap-2 text-sm text-body">
+          <p className="flex items-start gap-2 text-[15px] text-body">
             <Mail className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <span className="min-w-0 break-words">
               {booking.hostName},{" "}
@@ -142,14 +142,14 @@ function BookingRow({ booking }: { booking: Booking }) {
           </p>
         ) : null}
         {booking.closedReason ? (
-          <p className="text-sm text-body">{booking.closedReason}</p>
+          <p className="text-[15px] text-body">{booking.closedReason}</p>
         ) : null}
         {booking.message ? (
-          <p className="max-w-xl truncate text-sm text-muted" title={booking.message}>
+          <p className="max-w-xl truncate text-[15px] text-muted" title={booking.message}>
             “{booking.message}”
           </p>
         ) : null}
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           {booking.reference} · {formatMoney(booking.total)}
           {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
           paid directly to the host
@@ -224,7 +224,7 @@ function CancelDialog({
           </DialogDescription>
         </DialogHeader>
         {problem ? (
-          <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+          <p className="rounded-sm bg-error-soft px-4 py-3 text-[15px] text-error" role="alert">
             {problem}
           </p>
         ) : null}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Eyebrow, PageHeader, SectionHeading } from "@/components/section";
+import { PageHeader, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/photos";
@@ -14,9 +14,8 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="container-page">
+    <div className="container-page pb-24">
       <PageHeader
-        eyebrow="About us"
         title="Built on the idea that great work needs a place to happen."
         description="StudioSpace is a marketplace where creators find inspiring, bookable production spaces — and studio owners turn their space into an opportunity."
       />
@@ -30,7 +29,7 @@ export default function AboutPage() {
             sizes="(min-width: 1280px) 72vw, 92vw"
             className="object-cover"
           />
-          <figcaption className="m-5 rounded-sm bg-surface/90 px-3 py-2 text-xs backdrop-blur sm:m-8">
+          <figcaption className="m-5 rounded-sm bg-surface px-3.5 py-2.5 text-sm font-medium sm:m-8">
             Every project starts somewhere.
           </figcaption>
         </figure>
@@ -38,7 +37,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <Reveal as="section" className="mt-24 grid gap-10 lg:grid-cols-3 lg:gap-16">
-        <Eyebrow className="pt-1">Our story</Eyebrow>
+        <h2 className="type-block text-ink">Our story</h2>
         <div className="max-w-2xl flex flex-col gap-5 text-lg leading-relaxed text-body lg:col-span-2">
           <p>
             StudioSpace started from an obvious frustration: the creative work in
@@ -64,42 +63,36 @@ export default function AboutPage() {
       {/* Values */}
       <Reveal className="mt-24">
         <SectionHeading
-          eyebrow="What we believe"
           title="Four things we refuse to compromise."
         />
       </Reveal>
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
-        {VALUES.map((v, i) => (
-          <Reveal key={v.title} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-3 bg-surface p-8 sm:p-10">
-              <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
-              <dt className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                {v.title}
-              </dt>
-              <dd className="max-w-md text-sm leading-relaxed text-body">
-                {v.copy}
-              </dd>
+      <div className="mt-12 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+        {VALUES.map((v) => (
+          <Reveal key={v.title} className="h-full">
+            <div className="flex h-full flex-col gap-3">
+              <h3 className="type-card text-ink">{v.title}</h3>
+              <p className="max-w-md leading-relaxed text-body">{v.copy}</p>
             </div>
           </Reveal>
         ))}
-      </dl>
+      </div>
 
       {/* Numbers band */}
       <Reveal as="section" className="mt-24">
         <div className="dark-section rounded-xl px-8 py-14 sm:px-12">
-          <Eyebrow className="!text-muted">Where we are today</Eyebrow>
+          <h2 className="type-block">Where we are today</h2>
           <dl className="mt-10 grid gap-10 sm:grid-cols-3">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col gap-2">
-                <dt className="text-sm text-muted">{s.label}</dt>
-                <dd className="font-display text-6xl font-black tracking-[-0.05em] sm:text-7xl">
+                <dt className="text-[15px] font-semibold">{s.label}</dt>
+                <dd className="font-display text-6xl font-bold tracking-[-0.05em] sm:text-7xl">
                   {s.value}
                 </dd>
-                <span className="text-sm max-w-xs text-muted">{s.note}</span>
+                <dd className="max-w-xs text-[15px] text-muted">{s.note}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-10 max-w-xl text-sm leading-relaxed text-muted">
+          <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted">
             We are just getting started. The studios, hosts and reviews you see
             first are samples that show how StudioSpace works.
           </p>
@@ -108,7 +101,7 @@ export default function AboutPage() {
 
       {/* Markets */}
       <Reveal as="section" className="mt-24 grid gap-10 lg:grid-cols-3 lg:gap-16">
-        <Eyebrow className="pt-1">The deliberate part</Eyebrow>
+        <h2 className="type-block text-ink">Why one city</h2>
         <div className="max-w-2xl flex flex-col gap-5 text-base leading-relaxed text-body lg:col-span-2">
           <p>
             We&rsquo;d rather go deep than wide. One city, every neighbourhood in
@@ -126,7 +119,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <Reveal as="section" className="mt-24 flex flex-col items-center gap-5 border-y border-line py-20 text-center sm:py-24">
-        <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-6xl">
+        <h2 className="type-section max-w-2xl text-ink">
           Come make something with us.
         </h2>
         <p className="max-w-md text-base text-body">

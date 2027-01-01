@@ -26,13 +26,13 @@ export function WeeklyHoursEditor({
         <caption className="sr-only">Weekly opening hours</caption>
         <thead>
           <tr className="border-b border-line text-left">
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            <th scope="col" className="px-4 py-2.5 text-sm font-medium text-muted">
               Day
             </th>
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            <th scope="col" className="px-4 py-2.5 text-sm font-medium text-muted">
               Open
             </th>
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            <th scope="col" className="px-4 py-2.5 text-sm font-medium text-muted">
               Hours
             </th>
           </tr>
@@ -79,7 +79,7 @@ export function WeeklyHoursEditor({
           })}
         </tbody>
       </table>
-      <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-muted">
+      <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-muted">
         Bookable times follow these hours exactly — the calendar shown to
         creators mirrors what you set here.
       </p>

@@ -7,6 +7,7 @@ import type { StudioSummary } from "@/lib/types";
 import { useRequests } from "@/lib/bookings";
 import { formatMoney } from "@/lib/format";
 import { ListSkeleton } from "@/components/account/bookings-content";
+import { EmptyState } from "@/components/empty-state";
 import { RequestList } from "@/components/host/request-list";
 import { LoadError } from "@/components/load-error";
 import { ListingStatusBadge } from "@/components/status";
@@ -36,7 +37,7 @@ export function StudioBookingsContent() {
           <ListingStatusBadge status={studio.status} />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-sm text-muted">{formatMoney(studio.hourlyRate)} / hr</span>
+          <span className="text-[15px] text-muted">{formatMoney(studio.hourlyRate)} / hr</span>
           <Button asChild variant="ghost" size="sm">
             <Link href={`/studios/edit/${studio.id}`}>Update Studio</Link>
           </Button>
@@ -58,19 +59,14 @@ export function StudioBookingsContent() {
 
 function NoPermission() {
   return (
-    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-14">
-      <div>
-        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-          You can&rsquo;t see this studio&rsquo;s bookings.
-        </p>
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
-          Only its host can, and only while the studio exists. If it&rsquo;s yours, log in
-          with the account that added it.
-        </p>
-      </div>
-      <Button asChild variant="secondary">
-        <Link href="/my-listings">Back to My Studio Listings</Link>
-      </Button>
-    </div>
+    <EmptyState
+      title="You can't see this studio's bookings."
+      description="Only its host can, and only while the studio exists. If it's yours, log in with the account that added it."
+      action={
+        <Button asChild variant="secondary">
+          <Link href="/my-listings">Back to My Studio Listings</Link>
+        </Button>
+      }
+    />
   );
 }

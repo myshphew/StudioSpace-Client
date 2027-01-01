@@ -36,7 +36,7 @@ export function UnavailableDatesEditor({
     <div className="rounded-md border border-line bg-surface p-4">
       <div className="flex items-end gap-3">
         <div className="max-w-52 flex-1">
-          <label htmlFor="unavailable-date" className="mb-2 block text-[13px] font-medium text-body">
+          <label htmlFor="unavailable-date" className="mb-2 block text-[15px] font-semibold text-ink">
             Add a blocked date
           </label>
           <input
@@ -68,7 +68,7 @@ export function UnavailableDatesEditor({
               <button
                 type="button"
                 onClick={() => remove(iso)}
-                className="flex items-center gap-2 rounded-full border border-edge bg-surface py-1.5 pl-3.5 pr-2 text-[13px] text-ink transition-colors hover:border-error hover:text-error"
+                className="flex items-center gap-2 rounded-full border border-edge bg-surface py-1.5 pl-3.5 pr-2 text-sm text-ink transition-colors hover:border-error hover:text-error"
                 aria-label={`Unblock ${formatDate(iso)}`}
               >
                 {formatDate(iso)}

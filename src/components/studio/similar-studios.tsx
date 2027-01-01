@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import useSWR from "swr";
 import type { Studio, StudioList } from "@/lib/types";
 import { StudioGrid } from "@/components/studio/studio-grid";
 import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section";
+import { Button } from "@/components/ui/button";
 
 /** Three other studios, from the same category when there are enough. */
 export function SimilarStudios({ studio }: { studio: Studio }) {
@@ -25,27 +26,17 @@ export function SimilarStudios({ studio }: { studio: Studio }) {
 
   return (
     <section aria-labelledby="similar-heading" className="container-page">
-      <Reveal className="mb-8 flex flex-col gap-3">
-        <h2
+      <Reveal className="mb-10 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeading
           id="similar-heading"
-          className="font-display text-3xl font-bold leading-tight tracking-[-0.04em] text-ink sm:text-4xl"
-        >
-          A few more spaces to explore.
-        </h2>
-        <p className="max-w-md text-body">
-          If this space caught your eye, these might too.
-        </p>
+          title="A few more spaces to explore."
+          description="If this space caught your eye, these might too."
+        />
+        <Button asChild variant="secondary">
+          <Link href="/studios">Explore More Studios</Link>
+        </Button>
       </Reveal>
       <StudioGrid studios={similar} />
-      <div className="mt-8 flex justify-center">
-        <Link
-          href="/studios"
-          className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
-        >
-          Explore More Studios
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      </div>
     </section>
   );
 }

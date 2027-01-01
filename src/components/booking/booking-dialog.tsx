@@ -123,7 +123,7 @@ function BookingForm({
       <div className="flex flex-col gap-5">
         {hasTime && !isChoosing ? (
           <div className="flex items-center justify-between gap-4 rounded-sm border border-line bg-quiet p-4">
-            <dl className="grid min-w-0 flex-1 gap-3 text-sm sm:grid-cols-2">
+            <dl className="grid min-w-0 flex-1 gap-3 text-[15px] sm:grid-cols-2">
               <Detail label="Date">{formatShortDate(date)}</Detail>
               <Detail label="Time">{formatRange({ startMin, endMin })}</Detail>
             </dl>
@@ -135,7 +135,7 @@ function BookingForm({
           <BookingPicker studio={studio} choice={choice} />
         )}
 
-        <PriceSummary studio={studio} hours={hours} total={choice.total} />
+        <PriceSummary studio={studio} choice={choice} />
 
         <Field
           label="Message to the host (optional)"
@@ -178,7 +178,7 @@ function BookingForm({
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[11px] uppercase tracking-[0.08em] text-muted">{label}</dt>
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="font-medium text-ink">{children}</dd>
     </div>
   );

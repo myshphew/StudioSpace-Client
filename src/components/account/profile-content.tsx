@@ -28,8 +28,8 @@ export function ProfileContent() {
       <ProfileForm key={user.id} user={user} />
 
       <aside className="flex h-fit flex-col gap-6 rounded-lg border border-line bg-surface p-6">
-        <p className="eyebrow">At a glance</p>
-        <dl className="flex flex-col gap-4 text-sm">
+        <h2 className="type-card text-ink">At a glance</h2>
+        <dl className="flex flex-col gap-4 text-[15px]">
           <Stat label="Studios" value={mine.data ? String(mine.data.studios.length) : "–"} />
           <Stat label="Bookings" value={bookings ? String(bookings.length) : "–"} />
           <Stat label="Favorites" value={favorites ? String(favorites.length) : "–"} />
@@ -128,7 +128,7 @@ function ProfileForm({ user }: { user: User }) {
       </Field>
 
       <div className="flex flex-col gap-2">
-        <p className="text-[13px] font-medium text-body">Profile photo</p>
+        <p className="text-[15px] font-semibold text-ink">Profile photo</p>
         <PhotoUpload
           id="profile-upload"
           onUploaded={(image) => {

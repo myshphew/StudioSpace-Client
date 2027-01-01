@@ -91,7 +91,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
       {formError ? (
-        <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+        <p className="rounded-sm bg-error-soft px-4 py-3 text-[15px] text-error" role="alert">
           {formError}
         </p>
       ) : null}
@@ -156,7 +156,7 @@ export function RegisterForm() {
             aria-describedby="password-rules"
           />
         </Field>
-        <ul id="password-rules" className="flex flex-col gap-1.5 text-[13px]">
+        <ul id="password-rules" className="flex flex-col gap-1.5 text-sm">
           {PASSWORD_RULES.map((rule) => {
             const met = rule.test(form.password);
             const Icon = met ? Check : Circle;
@@ -181,7 +181,7 @@ export function RegisterForm() {
       <OrDivider />
       <GoogleButton />
 
-      <p className="text-xs leading-relaxed text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         By creating an account you agree to our{" "}
         <a href="/terms" className="underline underline-offset-2 hover:text-ink">
           Terms

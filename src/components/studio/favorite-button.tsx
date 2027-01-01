@@ -14,12 +14,10 @@ export function FavoriteButton({
   studioId,
   studioName,
   className,
-  size = "md",
 }: {
   studioId: string;
   studioName: string;
   className?: string;
-  size?: "sm" | "md";
 }) {
   const { user, ready } = useSession();
   const router = useRouter();
@@ -57,16 +55,14 @@ export function FavoriteButton({
       aria-label={active ? `Remove ${studioName} from favorites` : `Save ${studioName}`}
       aria-pressed={active}
       className={cn(
-        "flex items-center justify-center rounded-full border border-line bg-surface/90 backdrop-blur transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-        size === "md" ? "size-10" : "size-9",
+        "flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-quiet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
         className,
       )}
     >
       <Heart
         className={cn(
-          size === "md" ? "size-[18px]" : "size-4",
-          "transition-colors",
-          active ? "fill-error text-error" : "text-body",
+          "size-5 transition-colors",
+          active && "fill-error text-error",
         )}
         aria-hidden
       />

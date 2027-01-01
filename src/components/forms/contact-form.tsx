@@ -161,7 +161,7 @@ export function ContactForm() {
       </Field>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-muted">We answer by email.</p>
+        <p className="text-sm text-muted">We answer by email.</p>
         <Button type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Send Message"}
         </Button>

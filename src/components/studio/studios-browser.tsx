@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
@@ -120,6 +120,15 @@ export function StudiosBrowser() {
   // A shared link may contain something that is no longer in the list.
   const tags = [...new Set([...(lists.tags ?? []), ...filters.amenities])];
   const [panelOpen, setPanelOpen] = useState(false);
+  const categoryRow = useRef<HTMLDivElement>(null);
+  const hasCategories = Boolean(lists.categories);
+
+  // On a phone the row is wider than the screen, so bring the chosen one into view.
+  useEffect(() => {
+    const chosen = categoryRow.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (chosen) categoryRow.current!.scrollLeft = chosen.offsetLeft - 20;
+  }, [filters.category, hasCategories]);
+
   const [search, setSearch] = useDraft(filters.search, (v) => patch({ search: v }));
   const [location, setLocation] = useDraft(filters.location, (v) => patch({ location: v }));
   const [maxPrice, setMaxPrice] = useDraft(filters.maxPrice, (v) => patch({ maxPrice: v }));
@@ -143,8 +152,8 @@ export function StudiosBrowser() {
   const total = data?.at(-1)?.total ?? 0;
   const loadingMore = Boolean(data) && size > (data?.length ?? 0);
 
+  // The category has its own row, so it isn't counted here.
   const filterCount = [
-    filters.category !== "all",
     filters.location,
     filters.amenities.length > 0,
     filters.minCapacity,
@@ -152,14 +161,14 @@ export function StudiosBrowser() {
     filters.maxPrice < ANY_PRICE,
     filters.date,
   ].filter(Boolean).length;
-  const onlyCategory = filters.category !== "all" && filterCount === 1 && !filters.search;
+  const onlyCategory = filters.category !== "all" && filterCount === 0 && !filters.search;
 
   return (
-    <div className="flex flex-col gap-10 py-12 sm:py-14">
+    <div className="flex flex-col gap-8 pb-24 pt-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Search
-            className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted"
+            className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted"
             aria-hidden
           />
           <Input
@@ -167,28 +176,26 @@ export function StudiosBrowser() {
             value={search}
             maxLength={100}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search studios, locations or keywords..."
-            className="pl-11"
+            placeholder="Studio, area or equipment"
+            className="h-[54px] pl-12"
             aria-label="Search studios, locations or keywords"
           />
         </div>
         <div className="flex items-center gap-3">
           <Button
             variant={panelOpen || filterCount > 0 ? "dark" : "secondary"}
+            size="lg"
+            className="px-5"
             onClick={() => setPanelOpen((open) => !open)}
             aria-expanded={panelOpen}
           >
             <SlidersHorizontal className="size-4" aria-hidden />
             Filters
-            {filterCount > 0 ? (
-              <span className="rounded-xs bg-brand-orange px-1.5 font-semibold text-brand-charcoal">
-                {filterCount}
-              </span>
-            ) : null}
+            {filterCount > 0 ? ` (${filterCount})` : null}
           </Button>
           <Select value={filters.sort} onValueChange={(v) => patch({ sort: v as SortValue })}>
             <SelectTrigger
-              className="min-w-0 flex-1 lg:w-52 lg:flex-none"
+              className="h-[54px] min-w-0 flex-1 lg:w-52 lg:flex-none"
               aria-label="Sort results"
             >
               <SelectValue placeholder="Sort" />
@@ -205,7 +212,7 @@ export function StudiosBrowser() {
       </div>
 
       {panelOpen ? (
-        <div className="grid gap-5 rounded-md border border-line bg-surface p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+        <div className="grid gap-5 rounded-lg border border-line bg-surface p-5 sm:grid-cols-2 sm:p-7">
           <div className="flex flex-col gap-2">
             <Label htmlFor="filter-location">Location</Label>
             <Input
@@ -215,26 +222,6 @@ export function StudiosBrowser() {
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Gulshan, Banani, Dhanmondi..."
             />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-category">Studio category</Label>
-            <Select value={filters.category} onValueChange={(v) => patch({ category: v })}>
-              <SelectTrigger id="filter-category" aria-label="Studio category">
-                {filters.category === "all"
-                  ? "All categories"
-                  : lists.labelOf(filters.category) ||
-                    (lists.categories ? "Choose a category" : "Loading...")}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All categories</SelectItem>
-                {lists.categories?.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
-                    {c.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
 
           <div className="flex flex-col gap-2">
@@ -271,7 +258,7 @@ export function StudiosBrowser() {
                 aria-valuetext={maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
                 className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-ink"
               />
-              <span className="w-20 text-right text-sm font-semibold text-ink">
+              <span className="w-20 text-right text-[15px] font-semibold text-ink">
                 {maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
               </span>
             </div>
@@ -309,8 +296,8 @@ export function StudiosBrowser() {
           </div>
 
           {tags.length > 0 ? (
-            <div className="sm:col-span-2 lg:col-span-3">
-              <p className="text-[13px] font-medium text-body">Amenities and equipment</p>
+            <div className="sm:col-span-2">
+              <p className="text-[15px] font-semibold text-ink">Amenities and equipment</p>
               <div
                 className="mt-2 flex flex-wrap gap-2"
                 role="group"
@@ -331,10 +318,10 @@ export function StudiosBrowser() {
                         })
                       }
                       className={cn(
-                        "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
+                        "min-h-10 rounded-full border px-4 text-[15px] transition-colors",
                         active
                           ? "border-ink bg-strong text-on-strong"
-                          : "border-edge bg-transparent text-body hover:border-muted",
+                          : "border-field text-ink hover:border-ink hover:bg-quiet",
                       )}
                     >
                       {tag}
@@ -345,7 +332,7 @@ export function StudiosBrowser() {
             </div>
           ) : null}
 
-          <div className="flex items-center justify-end sm:col-span-2 lg:col-span-3">
+          <div className="flex items-center justify-end sm:col-span-2">
             <Button variant="ghost" onClick={reset} disabled={!query}>
               Reset Filters
             </Button>
@@ -353,8 +340,38 @@ export function StudiosBrowser() {
         </div>
       ) : null}
 
+      <div
+        ref={categoryRow}
+        role="group"
+        aria-label="Studio category"
+        className="relative -mx-5 flex gap-7 overflow-x-auto px-5 pb-2.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:gap-y-1 sm:px-0"
+      >
+        {[{ id: "all", label: "All spaces" }, ...(lists.categories ?? [])].map((tab) => {
+          const isActive = filters.category === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => patch({ category: tab.id })}
+              className={cn(
+                "relative h-11 shrink-0 whitespace-nowrap font-display text-xl font-bold tracking-[-0.02em] transition-colors focus-visible:-outline-offset-2",
+                isActive ? "glow-mark text-ink" : "text-muted hover:text-ink",
+              )}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+        {lists.categories || lists.error
+          ? null
+          : Array.from({ length: 5 }, (_, i) => (
+              <span key={i} className="skeleton my-2 h-7 w-32 shrink-0" aria-hidden />
+            ))}
+      </div>
+
       {data ? (
-        <p className="text-sm font-medium text-muted" role="status">
+        <p className="-mt-2 text-muted" role="status">
           {pluralize(total, "space")} to explore
           {filters.date ? `, free on ${formatDate(filters.date)}` : ""}
         </p>

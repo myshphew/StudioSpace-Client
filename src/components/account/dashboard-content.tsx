@@ -71,7 +71,7 @@ export function DashboardContent() {
       <section aria-labelledby="coming-up" className="flex flex-col gap-6">
         <h2
           id="coming-up"
-          className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
+          className="type-block text-ink"
         >
           Coming up
         </h2>
@@ -124,11 +124,11 @@ function NumberBox({
       <p className="font-display text-5xl font-bold leading-none tracking-[-0.05em] text-ink">
         {value}
       </p>
-      <p className="mt-3 text-sm font-semibold text-ink">{label}</p>
-      <p className="mt-1 text-sm text-muted">{note}</p>
+      <p className="mt-3 font-semibold text-ink">{label}</p>
+      <p className="mt-1 text-[15px] text-muted">{note}</p>
       <Link
         href={href}
-        className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-ink underline underline-offset-4 after:absolute after:inset-0 after:rounded-md group-hover:no-underline"
+        className="mt-6 flex items-center gap-1.5 text-[15px] font-semibold text-ink underline underline-offset-4 after:absolute after:inset-0 after:rounded-md group-hover:no-underline"
       >
         {link}
         <ArrowRight className="size-4" aria-hidden />
@@ -144,7 +144,7 @@ function UpcomingRow({ booking, isHost }: { booking: Booking; isHost: boolean })
         <StudioImage src={booking.studioImage} alt="" sizes="80px" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-sm font-medium text-ink">
+        <p className="text-[15px] font-medium text-ink">
           {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         <Link
@@ -153,7 +153,7 @@ function UpcomingRow({ booking, isHost }: { booking: Booking; isHost: boolean })
         >
           {booking.studioName}
         </Link>
-        <p className="min-w-0 break-words text-sm text-muted">
+        <p className="min-w-0 break-words text-[15px] text-muted">
           {isHost ? `Booked by ${booking.creatorName}` : `Your booking in ${booking.studioArea}`}
         </p>
       </div>

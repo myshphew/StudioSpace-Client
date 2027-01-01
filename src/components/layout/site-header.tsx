@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronsUpDown, LogOut, Plus } from "lucide-react";
+import { ChevronsUpDown, LogOut } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -71,8 +71,8 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm text-body underline-offset-8 transition-colors hover:text-ink hover:underline",
-                  active && "font-semibold text-ink",
+                  "relative inline-flex h-11 items-center whitespace-nowrap text-[15px] text-body transition-colors hover:text-ink",
+                  active && "glow-mark font-semibold text-ink",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -82,13 +82,10 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <Link href="/add-studio" className="hidden min-[1360px]:block">
-            <Button variant="secondary" size="sm">
-              <Plus className="size-4" aria-hidden />
-              List your space
-            </Button>
-          </Link>
+        <div className="flex items-center gap-1">
+          <Button asChild variant="ghost" size="sm" className="hidden text-[15px] min-[1360px]:inline-flex">
+            <Link href="/add-studio">List your space</Link>
+          </Button>
           <ThemeButton className="hidden lg:flex" />
           {user ? (
             <ProfileMenu />
@@ -97,14 +94,12 @@ export function SiteHeader() {
             <span className="skeleton size-9 rounded-full" aria-hidden />
           ) : (
             <>
-              <Link href="/login" className="hidden lg:block">
-                <Button variant="ghost" size="sm">
-                  Log in
-                </Button>
-              </Link>
-              <Link href="/register" className="hidden lg:block">
-                <Button size="sm">Register</Button>
-              </Link>
+              <Button asChild variant="ghost" size="sm" className="hidden text-[15px] lg:inline-flex">
+                <Link href="/login">Log in</Link>
+              </Button>
+              <Button asChild variant="dark" size="sm" className="hidden px-5 text-[15px] lg:inline-flex">
+                <Link href="/register">Register</Link>
+              </Button>
             </>
           )}
           <MobileNav />
@@ -123,7 +118,7 @@ function ProfileMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="flex items-center gap-2.5 rounded-full outline-offset-2 outline-ink transition-opacity hover:opacity-80 focus-visible:outline-2"
+          className="flex min-h-11 items-center gap-2.5 rounded-full outline-offset-2 outline-ink transition-opacity hover:opacity-80 focus-visible:outline-2"
           aria-label="Open account menu"
         >
           <Avatar name={user.name} image={user.image} />
@@ -136,7 +131,7 @@ function ProfileMenu() {
           <Avatar name={user.name} image={user.image} className="size-11 text-base" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
-            <p className="truncate text-[13px] text-muted">{user.email}</p>
+            <p className="truncate text-sm text-muted">{user.email}</p>
           </div>
         </div>
         {[MAIN_LINKS, MORE_LINKS].map((links) => (

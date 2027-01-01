@@ -11,30 +11,21 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <GuestOnly>
-      <div className="container-page flex flex-1 flex-col pb-10 sm:pb-14">
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
-          <header className="flex flex-col gap-4">
-            <p className="eyebrow">Welcome back</p>
-            <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink">
-              Log in.
-            </h1>
-            <p className="text-base leading-relaxed text-body">
-              Your next session, your listings and your requests are waiting.
-            </p>
-          </header>
-          <div className="mt-10">
-            <Suspense fallback={<FormSkeleton />}>
-              <LoginForm />
-            </Suspense>
-          </div>
-          <p className="mt-10 text-sm text-body">
-            New here?{" "}
-            <Suspense fallback={<AuthLinkLook href="/register">Create an account</AuthLinkLook>}>
-              <AuthLink page="/register">Create an account</AuthLink>
-            </Suspense>
-          </p>
-        </div>
+      <h1 className="type-section text-ink">Log in.</h1>
+      <p className="mt-2 text-pretty leading-relaxed text-body">
+        Your next session, your listings and your requests are waiting.
+      </p>
+      <div className="mt-6">
+        <Suspense fallback={<FormSkeleton />}>
+          <LoginForm />
+        </Suspense>
       </div>
+      <p className="mt-5 text-center text-body">
+        New here?{" "}
+        <Suspense fallback={<AuthLinkLook href="/register">Create an account</AuthLinkLook>}>
+          <AuthLink page="/register">Create an account</AuthLink>
+        </Suspense>
+      </p>
     </GuestOnly>
   );
 }

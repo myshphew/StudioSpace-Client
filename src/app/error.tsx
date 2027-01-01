@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { DarkRoom } from "@/components/dark-room";
 import { Button } from "@/components/ui/button";
 
 export default function GlobalError({
@@ -17,22 +17,21 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="container-page flex min-h-dvh flex-col items-center justify-center text-center">
-      <Logo className="text-4xl sm:text-5xl" />
-      <p className="eyebrow mt-12 text-error">Something went wrong</p>
-      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl">
-        Let&rsquo;s try that again.
-      </h1>
-      <p className="mt-5 max-w-md text-base leading-relaxed text-body">
-        An unexpected error interrupted the page. Trying again usually helps,
-        and everything you saved is still there.
-      </p>
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Button onClick={reset}>Try again</Button>
-        <Button asChild variant="secondary">
-          <Link href="/">Back to Home</Link>
-        </Button>
-      </div>
-    </div>
+    <main id="main" className="min-h-dvh">
+      <DarkRoom
+        title="Something went wrong."
+        action={
+          <>
+            <Button onClick={reset}>Try again</Button>
+            <Button asChild variant="secondary">
+              <Link href="/">Return to Home</Link>
+            </Button>
+          </>
+        }
+      >
+        An unexpected error interrupted the page. Trying again usually helps, and everything you
+        saved is still there.
+      </DarkRoom>
+    </main>
   );
 }

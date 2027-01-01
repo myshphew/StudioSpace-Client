@@ -10,7 +10,7 @@ export function StudioImage({
   alt,
   className,
   priority,
-  sizes = "(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 92vw",
+  sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw",
 }: {
   src: string | null | undefined;
   alt: string;

@@ -1,7 +1,8 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BOOKING_STATUS_META, LISTING_STATUS_META } from "@/lib/constants";
+import { BOOKING_STATUS_META, LISTING_STATUS_META, type StatusMeta } from "@/lib/constants";
 import type { BookingStatus, ListingStatus } from "@/lib/types";
+import { Lamp } from "@/components/lamp";
 import { Badge } from "@/components/ui/badge";
 
 export function StarRating({
@@ -17,7 +18,7 @@ export function StarRating({
 }) {
   if (rating <= 0) return null;
   return (
-    <p className={cn("flex items-center gap-1 text-sm", className)}>
+    <p className={cn("flex items-center gap-1 text-[15px]", className)}>
       <Star className="size-4 fill-brand-sunshine text-brand-sunshine" aria-hidden />
       <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
       {showCount && reviewCount !== undefined ? (
@@ -29,12 +30,12 @@ export function StarRating({
 
 export function StarRow({ value, className }: { value: number; className?: string }) {
   return (
-    <p className={cn("flex items-center gap-0.5", className)} aria-label={`Rated ${value} out of 5`}>
+    <p className={cn("flex items-center gap-0.5", className)} role="img" aria-label={`Rated ${value} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
           className={cn(
-            "size-3.5",
+            "size-4",
             i <= value ? "fill-brand-sunshine text-brand-sunshine" : "text-edge",
           )}
           aria-hidden
@@ -44,32 +45,20 @@ export function StarRow({ value, className }: { value: number; className?: strin
   );
 }
 
-type MetaTone = "success" | "warning" | "muted" | "error" | "info";
-type BadgeTone = "success" | "warning" | "error" | "info" | "neutral" | "orange" | "dark" | "outline";
-
-const TONE_MAP: Record<MetaTone, BadgeTone> = {
-  success: "success",
-  warning: "warning",
-  error: "error",
-  muted: "neutral",
-  info: "info",
-};
-
-/** Booking status badge — never color-only; the label text carries the state. */
+/** Always says the status in words. The lamp only repeats it: lit is yes, unlit is not now. */
 export function BookingStatusBadge({ status }: { status: BookingStatus }) {
-  const meta = BOOKING_STATUS_META[status];
-  return (
-    <Badge tone={TONE_MAP[meta.tone] ?? "neutral"} title={meta.description}>
-      {meta.label}
-    </Badge>
-  );
+  return <StatusBadge {...BOOKING_STATUS_META[status]} />;
 }
 
 export function ListingStatusBadge({ status }: { status: ListingStatus }) {
-  const meta = LISTING_STATUS_META[status];
+  return <StatusBadge {...LISTING_STATUS_META[status]} />;
+}
+
+function StatusBadge({ label, description, lamp, isProblem }: StatusMeta) {
   return (
-    <Badge tone={TONE_MAP[meta.tone] ?? "neutral"} title={meta.description}>
-      {meta.label}
+    <Badge tone={isProblem ? "error" : lamp ? "lamp" : "neutral"} title={description}>
+      {lamp ? <Lamp lit={lamp === "lit"} className="-my-0.5 w-3.5" /> : null}
+      {label}
     </Badge>
   );
 }

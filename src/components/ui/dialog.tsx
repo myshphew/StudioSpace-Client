@@ -48,7 +48,7 @@ function DialogContent({
         {children}
         {showClose ? (
           <DialogPrimitive.Close
-            className="absolute right-4 top-4 inline-flex size-8 items-center justify-center rounded-xs text-muted transition-colors hover:bg-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+            className="absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-xs text-muted transition-colors hover:bg-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
             aria-label="Close"
           >
             <X className="size-4" />
@@ -60,14 +60,14 @@ function DialogContent({
 }
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("mb-5 flex flex-col gap-1.5 pr-8", className)} {...props} />;
+  return <div className={cn("mb-5 flex flex-col gap-1.5 pr-10", className)} {...props} />;
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
       className={cn(
-        "font-display text-xl font-bold tracking-[-0.025em] text-ink",
+        "font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-ink",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn("text-sm leading-relaxed text-body", className)}
+      className={cn("text-[15px] leading-relaxed text-body", className)}
       {...props}
     />
   );

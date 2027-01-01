@@ -12,7 +12,6 @@ export default function AddStudioPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Have a creative space?"
         title="Add a studio."
         description="Five short steps and your room is in front of creators looking for exactly this. You can publish when it feels ready or keep it as a draft."
         className="max-w-3xl"

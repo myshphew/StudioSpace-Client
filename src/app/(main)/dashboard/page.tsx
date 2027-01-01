@@ -11,7 +11,6 @@ export default function DashboardPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Your account"
         title="Dashboard."
         description="What you host, what needs an answer and what's coming up."
       />

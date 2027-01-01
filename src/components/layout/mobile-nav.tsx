@@ -42,7 +42,7 @@ export function MobileNav() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button
-          className="flex size-10 items-center justify-center rounded-xs text-ink lg:hidden"
+          className="-mr-2 flex size-11 items-center justify-center rounded-xs text-ink lg:hidden"
           aria-label="Open navigation"
         >
           <span className="flex flex-col gap-1.5" aria-hidden>
@@ -67,7 +67,7 @@ export function MobileNav() {
               <ThemeButton />
               <DialogClose asChild>
                 <button
-                  className="flex size-9 items-center justify-center rounded-xs text-body hover:bg-quiet"
+                  className="-mr-2 flex size-11 items-center justify-center rounded-xs text-body hover:bg-quiet"
                   aria-label="Close navigation"
                 >
                   <X className="size-5" />
@@ -77,18 +77,17 @@ export function MobileNav() {
           </div>
 
           <div className="flex flex-1 flex-col px-5 py-6">
-            <p className="eyebrow mb-2">Explore</p>
             <nav className="flex flex-col" aria-label="Mobile">
               {LINKS.map((link) => (
                 <DialogClose asChild key={link.href}>
                   <Link
                     href={link.href}
-                    className={cn(
-                      "border-b border-line py-3.5 font-display text-xl font-bold tracking-[-0.03em] text-ink",
-                      pathname === link.href && "text-link",
-                    )}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="border-b border-line py-3.5 font-display text-xl font-bold tracking-[-0.03em] text-ink"
                   >
-                    {link.label}
+                    <span className={cn("relative", pathname === link.href && "glow-mark")}>
+                      {link.label}
+                    </span>
                   </Link>
                 </DialogClose>
               ))}
@@ -100,7 +99,7 @@ export function MobileNav() {
                   <Avatar name={user.name} image={user.image} className="size-11 text-base" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
-                    <p className="truncate text-[13px] text-muted">{user.email}</p>
+                    <p className="truncate text-sm text-muted">{user.email}</p>
                   </div>
                 </div>
                 <nav className="mt-3 flex flex-col" aria-label="Account">
@@ -108,7 +107,7 @@ export function MobileNav() {
                     <DialogClose asChild key={href}>
                       <Link
                         href={href}
-                        className="flex items-center gap-3 border-b border-line py-3 text-sm font-medium text-body"
+                        className="flex items-center gap-3 border-b border-line py-3 text-[15px] font-medium text-ink"
                       >
                         <Icon className="size-4 text-muted" aria-hidden />
                         {label}

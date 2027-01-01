@@ -19,13 +19,14 @@
   --color-line: #e8e3d9;
   --color-edge: #d8d4c9;
   --color-field: #8a8980;
+  --color-room: #f0ece4;
+  --color-beam: #fbfaf7;
 
   /* Text */
   --color-ink: #111111;
   --color-body: #55554e;
   --color-muted: #6b6b62;
   --color-faint: #96958c;
-  --color-link: #b8431a;
 
   /* Inverted: selected days, dark badges, avatars */
   --color-strong: #111111;
@@ -47,7 +48,6 @@
   /* Typography */
   --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-editorial: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   /* Radius */
   --radius-xs: 4px;
@@ -78,11 +78,12 @@
   --color-line: #3a3a34;
   --color-edge: #55554e;
   --color-field: #77776e;
+  --color-room: #0c0c0b;
+  --color-beam: #272723;
   --color-ink: #f7f4ee;
   --color-body: #d8d4c9;
   --color-muted: #b8b5aa;
   --color-faint: #77776e;
-  --color-link: #ff6b35;
   --color-strong: #f7f4ee;
   --color-on-strong: #111111;
   --color-success: #7fc79c;
@@ -164,24 +165,74 @@
   }
 }
 
-/* Editorial helpers */
-@utility text-display {
+/* Headings. Use one of these instead of setting sizes by hand. */
+@utility type-hero {
   font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
   font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.98;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
-@utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+@utility type-page {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 3.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@utility type-block {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+@utility type-card {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* The lamp's glow, used as the mark for "you are here". The element needs
+   `relative`, and a little room underneath. */
+@utility glow-mark {
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 18px;
+    height: 9px;
+    margin-left: -9px;
+    border-radius: 0 0 9px 9px;
+    background-color: var(--color-brand-orange);
+  }
+}
+
+/* The light under a hanging lamp. `--top` is where it leaves the lamp, `--half`
+   is half its width there and `--spread` is half its width at the bottom. */
+@utility beam {
+  clip-path: polygon(
+    calc(50% - var(--half)) var(--top),
+    calc(50% + var(--half)) var(--top),
+    calc(50% + var(--spread)) 100%,
+    calc(50% - var(--spread)) 100%
+  );
 }
 
 @utility link-underline {
@@ -211,6 +262,39 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* The lamp switches on once, when the page opens or when it scrolls into view. */
+@keyframes lamp-on {
+  from {
+    fill: var(--color-edge);
+  }
+}
+@keyframes light-on {
+  from {
+    opacity: 0;
+  }
+}
+.lamp-on {
+  animation: lamp-on 220ms var(--ease-standard) 380ms backwards;
+}
+.light-on {
+  animation: light-on 320ms var(--ease-standard) 380ms backwards;
+}
+.lamp-waits {
+  transition: fill 260ms var(--ease-standard) 420ms;
+}
+.reveal:not(.is-inview) .lamp-waits {
+  fill: var(--color-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-on,
+  .light-on {
+    animation: none;
+  }
+  .lamp-waits {
+    transition: none;
   }
 }
 

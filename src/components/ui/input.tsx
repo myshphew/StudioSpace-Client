@@ -9,7 +9,7 @@ function Input({
     <input
       data-slot="input"
       className={cn(
-        "h-12 w-full rounded-sm border border-field bg-surface px-4 text-sm text-ink placeholder:text-muted transition-colors duration-150 outline-none",
+        "h-12 w-full rounded-sm border border-field bg-surface px-4 text-base text-ink sm:text-[15px] placeholder:text-muted transition-colors duration-150 outline-none",
         "hover:border-muted",
         "focus:border-ink focus-visible:outline-none",
         "disabled:cursor-not-allowed disabled:bg-quiet disabled:text-muted",
@@ -29,7 +29,7 @@ function Textarea({
     <textarea
       data-slot="textarea"
       className={cn(
-        "min-h-28 w-full rounded-sm border border-field bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors duration-150 outline-none",
+        "min-h-28 w-full rounded-sm border border-field bg-surface px-4 py-3 text-base text-ink sm:text-[15px] placeholder:text-muted transition-colors duration-150 outline-none",
         "hover:border-muted",
         "focus:border-ink focus-visible:outline-none",
         "aria-invalid:border-error aria-invalid:bg-error-soft",
@@ -50,14 +50,14 @@ function Label({
     <label
       data-slot="label"
       className={cn(
-        "block text-[13px] font-medium text-body",
+        "block text-[15px] font-semibold text-ink",
         className,
       )}
       {...props}
     >
       {children}
       {required ? (
-        <span aria-hidden="true" className="ml-0.5 text-link">
+        <span aria-hidden="true" className="ml-0.5 text-error">
           *
         </span>
       ) : null}
@@ -94,11 +94,11 @@ function Field({
       ) : null}
       {children}
       {error ? (
-        <p className="text-[13px] text-error" aria-live="polite">
+        <p className="text-sm text-error" aria-live="polite">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[13px] leading-relaxed text-muted">{hint}</p>
+        <p className="text-sm leading-relaxed text-muted">{hint}</p>
       ) : null}
     </div>
   );

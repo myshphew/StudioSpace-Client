@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, CalendarDays, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -36,27 +36,22 @@ export function SearchBar() {
   return (
     <form
       onSubmit={submit}
-      className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3 lg:grid-cols-[1.4fr_1.3fr_1.2fr_auto]"
       aria-label="Find spaces"
+      className="grid overflow-hidden rounded-lg border border-line bg-surface shadow-dropdown sm:grid-cols-3 lg:grid-cols-[1.2fr_1.2fr_1fr_auto]"
     >
-      <SearchField icon={<MapPin className="size-4 text-muted" aria-hidden />} label="Location">
-        <div className="relative">
-          <Input
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Search city or area"
-            className="rounded-none border-0 bg-surface pr-4 focus:shadow-[inset_0_0_0_2px_var(--color-ink)]"
-            aria-label="Where are you creating?"
-          />
-        </div>
+      <SearchField label="Location" htmlFor="search-location">
+        <Input
+          id="search-location"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          placeholder="City or area"
+          className={CONTROL}
+        />
       </SearchField>
 
-      <SearchField icon={<Search className="size-4 text-muted" aria-hidden />} label="Studio type">
+      <SearchField label="Studio type" htmlFor="search-type">
         <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger
-            className="rounded-none border-0 bg-surface focus:shadow-[inset_0_0_0_2px_var(--color-ink)]"
-            aria-label="What kind of space do you need?"
-          >
+          <SelectTrigger id="search-type" className={CONTROL}>
             <SelectValue placeholder="All creative spaces" />
           </SelectTrigger>
           <SelectContent>
@@ -70,21 +65,20 @@ export function SearchBar() {
         </Select>
       </SearchField>
 
-      <SearchField icon={<CalendarDays className="size-4 text-muted" aria-hidden />} label="Date">
+      <SearchField label="Date" htmlFor="search-date">
         <Input
+          id="search-date"
           type="date"
           value={date}
           min={today || undefined}
           onChange={(e) => setDate(e.target.value)}
-          placeholder="Choose a date"
-          className="rounded-none border-0 bg-surface focus:shadow-[inset_0_0_0_2px_var(--color-ink)]"
-          aria-label="When do you need it?"
+          className={CONTROL}
         />
       </SearchField>
 
-      <div className="flex items-center bg-surface p-1.5 lg:pl-0">
-        <Button type="submit" className="h-full w-full lg:w-auto">
-          <Search className="size-4" aria-hidden />
+      <div className="flex items-center p-3 sm:col-span-3 lg:col-span-1">
+        <Button type="submit" size="lg" className="w-full lg:h-full lg:w-auto">
+          <Search className="size-[18px]" aria-hidden />
           Find Spaces
         </Button>
       </div>
@@ -92,21 +86,23 @@ export function SearchBar() {
   );
 }
 
+// The whole box shows the focus outline, so the control itself stays bare.
+const CONTROL = "h-11 rounded-none border-0 bg-transparent px-5 pb-3 pt-0 sm:text-base";
+
 function SearchField({
-  icon,
   label,
+  htmlFor,
   children,
 }: {
-  icon: React.ReactNode;
   label: string;
+  htmlFor: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-full flex-col justify-center gap-1 bg-surface p-4">
-      <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-        {icon}
+    <div className="min-w-0 border-b border-line pt-3.5 focus-within:shadow-[inset_0_0_0_2px_var(--color-ink)] sm:border-r lg:border-b-0">
+      <label htmlFor={htmlFor} className="block px-5 text-sm font-semibold text-ink">
         {label}
-      </span>
+      </label>
       {children}
     </div>
   );

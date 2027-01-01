@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Eye, MoreHorizontal, Pencil, Send, Trash2 } from "lucide-react";
+import { CalendarCheck, Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import useSWR from "swr";
 import type { StudioSummary } from "@/lib/types";
 import { formatMoney, pluralize } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
+import { Lamp } from "@/components/lamp";
 import { LoadError } from "@/components/load-error";
 import { DeleteStudioDialog, useStatusChange } from "@/components/host/studio-actions";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,24 +51,24 @@ export function MyListingsContent() {
           href="/my-listings/requests"
           className="group flex flex-wrap items-center gap-4 rounded-md border border-line bg-surface px-5 py-4 transition-colors hover:border-ink"
         >
-          <Send className="size-4 text-link" aria-hidden />
-          <span className="text-sm text-body">
+          <Lamp className="w-6" />
+          <span className="text-[15px] text-body">
             <strong className="font-semibold text-ink">{waiting}</strong> booking{" "}
             {waiting === 1 ? "request is" : "requests are"} waiting for your answer
           </span>
-          <span className="text-sm font-semibold text-ink underline underline-offset-4 group-hover:no-underline">
+          <span className="text-[15px] font-semibold text-ink underline underline-offset-4 group-hover:no-underline">
             Review requests
           </span>
         </Link>
       ) : null}
 
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <Tabs className="min-w-0" value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
-          <TabsList>
+      <Tabs value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <TabsList className="min-w-0">
             {FILTERS.map((f) => (
               <TabsTrigger key={f.value} value={f.value}>
                 {f.label}
-                <span className="ml-1.5 text-xs text-muted">
+                <span className="ml-1.5 font-sans text-sm font-medium tracking-normal text-muted">
                   {f.value === "all"
                     ? studios.length
                     : studios.filter((s) => s.status === f.value).length}
@@ -75,39 +76,41 @@ export function MyListingsContent() {
               </TabsTrigger>
             ))}
           </TabsList>
-        </Tabs>
-        <Button asChild size="sm" className="self-start sm:hidden">
-          <Link href="/add-studio">Add New Studio</Link>
-        </Button>
-      </div>
+          <Button asChild size="sm" className="self-start sm:hidden">
+            <Link href="/add-studio">Add New Studio</Link>
+          </Button>
+        </div>
 
-      {studios.length === 0 ? (
-        <EmptyState
-          title="No studios yet."
-          description="Your first studio starts with five short steps. Add it, review it, then publish when it feels right."
-          action={
-            <Button asChild>
-              <Link href="/add-studio">Add New Studio</Link>
-            </Button>
-          }
-        />
-      ) : visible.length === 0 ? (
-        <EmptyState
-          title="Nothing in this state."
-          description="None of your studios match this filter right now."
-          action={
-            <Button variant="secondary" onClick={() => setFilter("all")}>
-              Show All
-            </Button>
-          }
-        />
-      ) : (
-        <ul className="flex flex-col gap-4">
-          {visible.map((studio) => (
-            <ListingRow key={studio.id} studio={studio} refresh={() => mutate()} />
-          ))}
-        </ul>
-      )}
+        <TabsContent value={filter} forceMount>
+          {studios.length === 0 ? (
+            <EmptyState
+              title="No studios yet."
+              description="Your first studio starts with five short steps. Add it, review it, then publish when it feels right."
+              action={
+                <Button asChild>
+                  <Link href="/add-studio">Add New Studio</Link>
+                </Button>
+              }
+            />
+          ) : visible.length === 0 ? (
+            <EmptyState
+              title="Nothing in this state."
+              description="None of your studios match this filter right now."
+              action={
+                <Button variant="secondary" onClick={() => setFilter("all")}>
+                  Show All
+                </Button>
+              }
+            />
+          ) : (
+            <ul className="flex flex-col gap-4">
+              {visible.map((studio) => (
+                <ListingRow key={studio.id} studio={studio} refresh={() => mutate()} />
+              ))}
+            </ul>
+          )}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
@@ -153,17 +156,17 @@ function ListingRow({
             {studio.waiting ? (
               <Link
                 href={`/my-listings/${id}/bookings`}
-                className="text-[13px] font-medium text-ink underline underline-offset-4"
+                className="text-sm font-medium text-ink underline underline-offset-4"
               >
                 {pluralize(studio.waiting, "request")} waiting
               </Link>
             ) : null}
           </div>
-          <p className="text-sm text-body">
+          <p className="text-[15px] text-body">
             {[studio.area, studio.city].filter(Boolean).join(", ")} ·{" "}
             {pluralize(studio.capacity, "person", "people")}
           </p>
-          <p className="text-xs text-muted">
+          <p className="text-sm text-muted">
             {formatMoney(studio.hourlyRate)} / hr
             {studio.securityDeposit > 0 ? ` · deposit ${formatMoney(studio.securityDeposit)}` : ""}
           </p>
@@ -172,7 +175,7 @@ function ListingRow({
 
       <div className="flex shrink-0 flex-wrap items-center gap-2.5">
         {publishLabel ? (
-          <Button size="sm" disabled={busy} onClick={() => change(studio, "active")}>
+          <Button variant="dark" size="sm" disabled={busy} onClick={() => change(studio, "active")}>
             {publishLabel}
           </Button>
         ) : null}

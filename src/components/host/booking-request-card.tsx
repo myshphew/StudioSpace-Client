@@ -46,13 +46,13 @@ export function BookingRequestCard({
           </p>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="min-w-0 break-words text-[13px] text-muted">
+        <p className="min-w-0 break-words text-sm text-muted">
           <a href={`mailto:${booking.creatorEmail}`} className="underline underline-offset-4">
             {booking.creatorEmail}
           </a>
         </p>
         {showStudio ? (
-          <p className="text-sm text-body">
+          <p className="text-[15px] text-body">
             for{" "}
             <Link
               href={`/studios/${booking.studioId}`}
@@ -62,23 +62,23 @@ export function BookingRequestCard({
             </Link>
           </p>
         ) : null}
-        <p className="text-sm font-medium text-ink">
+        <p className="text-[15px] font-medium text-ink">
           {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         {booking.message ? (
-          <blockquote className="max-w-xl whitespace-pre-line break-words rounded-sm bg-quiet px-3.5 py-2.5 text-sm leading-relaxed text-body">
+          <blockquote className="max-w-xl whitespace-pre-line break-words rounded-sm bg-quiet px-3.5 py-2.5 text-[15px] leading-relaxed text-body">
             “{booking.message}”
           </blockquote>
         ) : null}
         {booking.closedReason ? (
-          <p className="text-sm text-body">{booking.closedReason}</p>
+          <p className="text-[15px] text-body">{booking.closedReason}</p>
         ) : null}
         {taken ? (
-          <p className="text-sm text-warning">
+          <p className="text-[15px] text-warning">
             You already confirmed another booking for this time, so only one of them can go ahead.
           </p>
         ) : null}
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           {booking.reference} · {formatMoney(booking.total)}
           {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
           paid directly to you
@@ -87,7 +87,7 @@ export function BookingRequestCard({
 
       {booking.status === "pending" ? (
         <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col sm:items-stretch">
-          <Button size="sm" disabled={taken} onClick={() => setAsking("confirm")}>
+          <Button variant="dark" size="sm" disabled={taken} onClick={() => setAsking("confirm")}>
             Confirm
           </Button>
           <Button size="sm" variant="secondary" onClick={() => setAsking("decline")}>
@@ -170,7 +170,7 @@ function AnswerDialog({
           </DialogDescription>
         </DialogHeader>
         {problem ? (
-          <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+          <p className="rounded-sm bg-error-soft px-4 py-3 text-[15px] text-error" role="alert">
             {problem}
           </p>
         ) : null}
