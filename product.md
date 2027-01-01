@@ -10,7 +10,7 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 Everything in the brief is built. Accounts, studios, bookings, saved studios, messages and invoices are all on the server, which has its own project in the `server` folder next to this one.
 
-Three things only work once their keys or addresses are in: Google login, photo upload and the live site itself. Until then, the site says that they are off.
+Google login and photo upload switch on when the server has their keys. Without keys, the site says they are off. The one thing missing is the live site.
 
 ## What StudioSpace is
 
@@ -94,7 +94,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Login with email and password, with errors shown | Built | |
 | "Forgot Password" on the login form | Built | Says that reset isn't available yet. See decision 8 |
 | After login, go to the page the user wanted, or Home | Built | Only pages on this site are accepted |
-| Google login | Partly | Built on both sides. The button turns itself on once the server has its Google keys, and says it is off until then. Not tried with real Google keys yet |
+| Google login | Built | The button turns itself on once the server has its Google keys, and says it is off until then. With real keys, Google's sign-in page opens and accepts them. Nobody has finished a whole login with a Google account yet |
 | Register with name, email, photo URL and password | Built | The photo is optional and must come from an [approved website](src/lib/images.ts) |
 | Password: uppercase, lowercase, at least 6 characters | Built | The form shows the rules as you type. The server checks them too |
 | After registering, go to Login | Built | |
@@ -105,7 +105,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Add studio at `/add-studio`, then a toast and `/my-listings` | Built | A 5-step form. It can also save an unfinished draft |
-| Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; until then the site says it is off and accepts photo links. Not tried with a real key yet |
+| Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; without it, the site says it is off and accepts photo links. Tried with a real key |
 | Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Built | The gallery has previous and next, a counter, arrow keys, swiping and "View All Photos" |
 | "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |

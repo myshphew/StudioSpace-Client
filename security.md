@@ -325,7 +325,7 @@ All of these passed on 1 January 2027, except Safari, which still has to be trie
 | Log in and reload private pages in Safari | Still signed in |
 | Search the built site for your secret values | Nothing found |
 
-On the live site, also check `TRUST_PROXY` as the server's README explains, and try Google login and a photo upload once their keys are in.
+On the live site, also check `TRUST_PROXY` as the server's README explains, and try Google login and a photo upload. The live server needs its own copy of their keys.
 
 ## Keeping it safe
 
