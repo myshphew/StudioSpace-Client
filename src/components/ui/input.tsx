@@ -9,10 +9,10 @@ function Input({
     <input
       data-slot="input"
       className={cn(
-        "h-12 w-full rounded-sm border border-neutral-300 bg-neutral-50 px-4 text-sm text-neutral-950 placeholder:text-neutral-500 transition-colors duration-150 outline-none",
-        "hover:border-neutral-400",
-        "focus:border-neutral-950 focus-visible:outline-none",
-        "disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-600",
+        "h-12 w-full rounded-sm border border-field bg-surface px-4 text-sm text-ink placeholder:text-muted transition-colors duration-150 outline-none",
+        "hover:border-muted",
+        "focus:border-ink focus-visible:outline-none",
+        "disabled:cursor-not-allowed disabled:bg-quiet disabled:text-muted",
         "aria-invalid:border-error aria-invalid:bg-error-soft",
         className,
       )}
@@ -29,9 +29,9 @@ function Textarea({
     <textarea
       data-slot="textarea"
       className={cn(
-        "min-h-28 w-full rounded-sm border border-neutral-300 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 placeholder:text-neutral-500 transition-colors duration-150 outline-none",
-        "hover:border-neutral-400",
-        "focus:border-neutral-950 focus-visible:outline-none",
+        "min-h-28 w-full rounded-sm border border-field bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors duration-150 outline-none",
+        "hover:border-muted",
+        "focus:border-ink focus-visible:outline-none",
         "aria-invalid:border-error aria-invalid:bg-error-soft",
         className,
       )}
@@ -50,14 +50,14 @@ function Label({
     <label
       data-slot="label"
       className={cn(
-        "block text-[13px] font-medium text-neutral-800",
+        "block text-[13px] font-medium text-body",
         className,
       )}
       {...props}
     >
       {children}
       {required ? (
-        <span aria-hidden="true" className="ml-0.5 text-brand-orange">
+        <span aria-hidden="true" className="ml-0.5 text-link">
           *
         </span>
       ) : null}
@@ -98,7 +98,7 @@ function Field({
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[13px] leading-relaxed text-neutral-600">{hint}</p>
+        <p className="text-[13px] leading-relaxed text-muted">{hint}</p>
       ) : null}
     </div>
   );

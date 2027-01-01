@@ -28,11 +28,11 @@ export function SimilarStudios({ studio }: { studio: Studio }) {
       <Reveal className="mb-8 flex flex-col gap-3">
         <h2
           id="similar-heading"
-          className="font-display text-3xl font-bold leading-tight tracking-[-0.04em] text-neutral-950 sm:text-4xl"
+          className="font-display text-3xl font-bold leading-tight tracking-[-0.04em] text-ink sm:text-4xl"
         >
           A few more spaces to explore.
         </h2>
-        <p className="max-w-md text-neutral-700">
+        <p className="max-w-md text-body">
           If this space caught your eye, these might too.
         </p>
       </Reveal>
@@ -40,7 +40,7 @@ export function SimilarStudios({ studio }: { studio: Studio }) {
       <div className="mt-8 flex justify-center">
         <Link
           href="/studios"
-          className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-neutral-950 hover:underline"
+          className="link-underline inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
         >
           Explore More Studios
           <ArrowRight className="size-4" aria-hidden />

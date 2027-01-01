@@ -28,15 +28,15 @@ export function StudioBookingsContent() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-neutral-200 bg-neutral-50 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-line bg-surface px-5 py-4">
         <div className="flex min-w-0 flex-wrap items-center gap-4">
-          <p className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-neutral-950">
+          <p className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-ink">
             {studio.name}
           </p>
           <ListingStatusBadge status={studio.status} />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-sm text-neutral-600">{formatMoney(studio.hourlyRate)} / hr</span>
+          <span className="text-sm text-muted">{formatMoney(studio.hourlyRate)} / hr</span>
           <Button asChild variant="ghost" size="sm">
             <Link href={`/studios/edit/${studio.id}`}>Update Studio</Link>
           </Button>
@@ -58,12 +58,12 @@ export function StudioBookingsContent() {
 
 function NoPermission() {
   return (
-    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-neutral-300 bg-neutral-100/60 px-8 py-14">
+    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-14">
       <div>
-        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
           You can&rsquo;t see this studio&rsquo;s bookings.
         </p>
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600">
+        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
           Only its host can, and only while the studio exists. If it&rsquo;s yours, log in
           with the account that added it.
         </p>

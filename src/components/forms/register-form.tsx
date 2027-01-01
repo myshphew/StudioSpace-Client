@@ -163,7 +163,7 @@ export function RegisterForm() {
             return (
               <li
                 key={rule.label}
-                className={cn("flex items-center gap-2", met ? "text-success" : "text-neutral-600")}
+                className={cn("flex items-center gap-2", met ? "text-success" : "text-muted")}
               >
                 <Icon className="size-3.5 shrink-0" aria-hidden />
                 {rule.label}
@@ -181,13 +181,13 @@ export function RegisterForm() {
       <OrDivider />
       <GoogleButton />
 
-      <p className="text-xs leading-relaxed text-neutral-600">
+      <p className="text-xs leading-relaxed text-muted">
         By creating an account you agree to our{" "}
-        <a href="/terms" className="underline underline-offset-2 hover:text-neutral-950">
+        <a href="/terms" className="underline underline-offset-2 hover:text-ink">
           Terms
         </a>{" "}
         and{" "}
-        <a href="/privacy" className="underline underline-offset-2 hover:text-neutral-950">
+        <a href="/privacy" className="underline underline-offset-2 hover:text-ink">
           Privacy Policy
         </a>
         .

@@ -37,10 +37,10 @@ function StudioNotFound() {
     <div className="container-page flex flex-col items-center pb-32 pt-24 text-center">
       <Logo className="text-4xl sm:text-5xl" />
       <p className="eyebrow mt-10">Lost your way?</p>
-      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-neutral-950 sm:text-6xl">
+      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl">
         We can&rsquo;t find this studio.
       </h1>
-      <p className="mt-5 max-w-md text-lg leading-relaxed text-neutral-700">
+      <p className="mt-5 max-w-md text-lg leading-relaxed text-body">
         The host may have taken it down, or the link may be wrong. If it&rsquo;s your own draft,
         log in to see it.
       </p>

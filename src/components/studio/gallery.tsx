@@ -34,7 +34,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
 
   if (!hasMany) {
     return (
-      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 lg:aspect-[21/9]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-quiet lg:aspect-[21/9]">
         <StudioImage
           src={images[0]}
           alt={`${studioName}, photo`}
@@ -52,7 +52,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
         aria-roledescription="carousel"
         aria-label={`Photos of ${studioName}`}
         onKeyDown={onKeyDown}
-        className="relative min-w-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100"
+        className="relative min-w-0 overflow-hidden rounded-lg border border-line bg-quiet"
       >
         <Swiper onSwiper={setSwiper} onSlideChange={(instance) => setActive(instance.activeIndex)}>
           {images.map((src, i) => (
@@ -70,13 +70,13 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
           ))}
         </Swiper>
 
-        <div className="absolute bottom-3 right-3 z-10 flex items-center rounded-full bg-neutral-50/90 p-1 backdrop-blur sm:bottom-4 sm:right-4">
+        <div className="absolute bottom-3 right-3 z-10 flex items-center rounded-full bg-surface/90 p-1 backdrop-blur sm:bottom-4 sm:right-4">
           <StepButton label="Previous photo" onClick={() => show(active - 1)}>
             <ChevronLeft className="size-5" aria-hidden />
           </StepButton>
           <span
             aria-live="polite"
-            className="min-w-12 text-center text-xs font-semibold tabular-nums text-neutral-950"
+            className="min-w-12 text-center text-xs font-semibold tabular-nums text-ink"
           >
             {active + 1} of {images.length}
           </span>
@@ -95,8 +95,8 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
             aria-label={`Show photo ${i + 1}`}
             aria-pressed={active === i}
             className={cn(
-              "relative aspect-[4/3] overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 outline-offset-2 outline-neutral-950 lg:aspect-auto",
-              active === i && "ring-2 ring-neutral-950",
+              "relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-quiet outline-offset-2 outline-ink lg:aspect-auto",
+              active === i && "ring-2 ring-ink",
             )}
           >
             <StudioImage
@@ -113,7 +113,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
             <Button
               variant="secondary"
               size="sm"
-              className="absolute bottom-3 right-3 bg-neutral-50"
+              className="absolute bottom-3 right-3 bg-surface"
             >
               <Expand className="size-4" aria-hidden />
               View All Photos
@@ -127,7 +127,7 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
               {images.map((src, i) => (
                 <div
                   key={`${src}-${i}`}
-                  className="relative aspect-[16/10] overflow-hidden rounded-md bg-neutral-100"
+                  className="relative aspect-[16/10] overflow-hidden rounded-md bg-quiet"
                 >
                   <StudioImage
                     src={src}
@@ -159,7 +159,7 @@ function StepButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-10 items-center justify-center rounded-full text-neutral-950 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-neutral-950"
+      className="flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-quiet focus-visible:outline-2 focus-visible:outline-ink"
     >
       {children}
     </button>

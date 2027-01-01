@@ -6,14 +6,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
-  "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-not-allowed disabled:opacity-50",
+  "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       tone: {
         default:
-          "data-[state=checked]:bg-success data-[state=unchecked]:bg-neutral-300",
+          "data-[state=checked]:bg-success data-[state=unchecked]:bg-field",
         charcoal:
-          "data-[state=checked]:bg-neutral-950 data-[state=unchecked]:bg-neutral-300",
+          "data-[state=checked]:bg-strong data-[state=unchecked]:bg-field",
       },
     },
     defaultVariants: { tone: "default" },

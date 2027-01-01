@@ -98,7 +98,7 @@ export function LoginForm() {
             type="button"
             onClick={() => setShowResetNote(true)}
             aria-expanded={showResetNote}
-            className="-my-2 py-2 text-[13px] font-medium text-neutral-700 underline underline-offset-4 hover:text-neutral-950"
+            className="-my-2 py-2 text-[13px] font-medium text-body underline underline-offset-4 hover:text-ink"
           >
             Forgot password?
           </button>
@@ -129,13 +129,13 @@ export function LoginForm() {
       <OrDivider />
       <GoogleButton />
       {settings?.testLogin ? (
-        <p className="text-center text-sm text-neutral-700">
+        <p className="text-center text-sm text-body">
           Just looking around?{" "}
           <button
             type="button"
             onClick={logInToTestAccount}
             disabled={busy}
-            className="-my-2 py-2 font-semibold text-neutral-950 underline underline-offset-4 disabled:opacity-50"
+            className="-my-2 py-2 font-semibold text-ink underline underline-offset-4 disabled:opacity-50"
           >
             Use the test account
           </button>
@@ -148,9 +148,9 @@ export function LoginForm() {
 export function OrDivider() {
   return (
     <div className="flex items-center gap-4 py-1">
-      <span className="h-px flex-1 bg-neutral-200" aria-hidden />
-      <span className="text-xs text-neutral-600">or</span>
-      <span className="h-px flex-1 bg-neutral-200" aria-hidden />
+      <span className="h-px flex-1 bg-line" aria-hidden />
+      <span className="text-xs text-muted">or</span>
+      <span className="h-px flex-1 bg-line" aria-hidden />
     </div>
   );
 }

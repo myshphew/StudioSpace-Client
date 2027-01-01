@@ -38,16 +38,16 @@ export function HostGuarantee() {
         />
       </Reveal>
 
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {PROMISES.map(({ icon: Icon, title, copy }, i) => (
           <Reveal as="li" key={title} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-5 bg-neutral-50 p-6 sm:p-8">
-              <Icon className="size-7 text-neutral-950" strokeWidth={1.5} aria-hidden />
+            <div className="flex h-full flex-col gap-5 bg-surface p-6 sm:p-8">
+              <Icon className="size-7 text-ink" strokeWidth={1.5} aria-hidden />
               <div className="flex flex-col gap-2">
-                <h3 className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950">
+                <h3 className="font-display text-lg font-bold tracking-[-0.025em] text-ink">
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed text-neutral-700">{copy}</p>
+                <p className="text-sm leading-relaxed text-body">{copy}</p>
               </div>
             </div>
           </Reveal>
@@ -56,7 +56,7 @@ export function HostGuarantee() {
 
       <Link
         href="/terms#what-we-guarantee"
-        className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-950 hover:underline"
+        className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
       >
         What we promise, and what we don&rsquo;t
         <ArrowRight className="size-4" aria-hidden />

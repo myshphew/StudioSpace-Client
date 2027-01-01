@@ -4,26 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 ease-[var(--ease-standard)] disabled:pointer-events-none disabled:opacity-55 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 ease-[var(--ease-standard)] disabled:pointer-events-none disabled:opacity-55 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
   {
     variants: {
       variant: {
-        primary:
-          "bg-brand-orange text-brand-charcoal hover:bg-[#f25d27] active:bg-[#e65521]",
-        secondary:
-          "border border-neutral-300 bg-transparent text-neutral-950 hover:bg-neutral-100 hover:border-neutral-400",
-        dark: "bg-neutral-950 text-brand-canvas hover:bg-neutral-800",
-        outlineLight:
-          "border border-neutral-800 text-neutral-950 hover:border-neutral-950 hover:bg-neutral-950 hover:text-brand-canvas",
-        outlineDark:
-          "border border-neutral-700 bg-transparent text-neutral-100 hover:border-neutral-100 hover:bg-neutral-100/10",
-        ghost:
-          "bg-transparent text-neutral-950 hover:bg-neutral-100 active:bg-neutral-200",
-        onDark:
-          "bg-brand-canvas text-neutral-950 hover:bg-white",
-        onOrange:
-          "bg-neutral-950 text-brand-canvas hover:bg-neutral-800",
-        link: "text-neutral-950 underline-offset-4 hover:underline !px-0 !h-auto",
+        primary: "bg-brand-orange text-brand-charcoal hover:bg-[#f25d27] active:bg-[#e65521]",
+        secondary: "border border-edge bg-transparent text-ink hover:bg-quiet hover:border-muted",
+        dark: "bg-strong text-on-strong hover:bg-strong/85",
+        ghost: "bg-transparent text-ink hover:bg-quiet active:bg-line",
+        /* These two sit on a background that never changes, so they don't either. */
+        onDark: "bg-brand-canvas text-brand-charcoal hover:bg-white",
+        onOrange: "bg-brand-charcoal text-brand-canvas hover:bg-brand-charcoal/85",
+        link: "text-ink underline-offset-4 hover:underline !px-0 !h-auto",
       },
       size: {
         sm: "h-10 px-4 text-[13px]",
@@ -45,8 +37,7 @@ function Button({
   size,
   asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp

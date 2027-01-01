@@ -21,11 +21,11 @@ export function FeaturedStudios() {
           <Eyebrow>Top rated</Eyebrow>
           <h2
             id="featured-heading"
-            className="max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl"
+            className="max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
           >
             Spaces worth discovering.
           </h2>
-          <p className="max-w-md text-base text-neutral-700">
+          <p className="max-w-md text-base text-body">
             A few inspiring places to get your next project moving.
           </p>
         </div>

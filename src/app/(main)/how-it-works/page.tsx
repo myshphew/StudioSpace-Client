@@ -27,18 +27,18 @@ export default function HowItWorksPage() {
           description="Four steps between spotting a studio and walking through its door."
         />
       </Reveal>
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {CREATOR_STEPS.map((step, i) => (
           <Reveal key={step.title} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-6 bg-neutral-50 p-6 sm:p-8">
-              <p className="font-display text-6xl font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-neutral-300)]">
+            <div className="flex h-full flex-col gap-6 bg-surface p-6 sm:p-8">
+              <p className="font-display text-6xl font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-edge)]">
                 {step.n}
               </p>
               <div className="flex flex-col gap-2">
-                <p className="font-display text-xl font-bold tracking-[-0.025em] text-neutral-950">
+                <p className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
                   {step.title}
                 </p>
-                <p className="text-sm leading-relaxed text-neutral-700">{step.copy}</p>
+                <p className="text-sm leading-relaxed text-body">{step.copy}</p>
               </div>
             </div>
           </Reveal>
@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
       <Reveal className="mt-10">
         <div className="flex flex-col gap-4 rounded-md bg-warning-soft p-6 sm:flex-row sm:items-start sm:gap-6">
           <span className="eyebrow shrink-0 text-warning">Good to know</span>
-          <div className="max-w-3xl flex flex-col gap-3 text-sm leading-relaxed text-neutral-800">
+          <div className="max-w-3xl flex flex-col gap-3 text-sm leading-relaxed text-body">
             <p>
               <strong>A request is not a confirmation.</strong> Every booking starts as
               a request. The host reviews it and confirms — only then is your time
@@ -72,18 +72,18 @@ export default function HowItWorksPage() {
           description="Your studio stays yours — you decide who gets in and when."
         />
       </Reveal>
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {HOST_STEPS.map((step, i) => (
           <Reveal key={step.title} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-6 bg-neutral-50 p-6 sm:p-8">
-              <p className="font-display text-6xl font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-neutral-300)]">
+            <div className="flex h-full flex-col gap-6 bg-surface p-6 sm:p-8">
+              <p className="font-display text-6xl font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-edge)]">
                 {step.n}
               </p>
               <div className="flex flex-col gap-2">
-                <p className="font-display text-xl font-bold tracking-[-0.025em] text-neutral-950">
+                <p className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
                   {step.title}
                 </p>
-                <p className="text-sm leading-relaxed text-neutral-700">{step.copy}</p>
+                <p className="text-sm leading-relaxed text-body">{step.copy}</p>
               </div>
             </div>
           </Reveal>
@@ -92,13 +92,13 @@ export default function HowItWorksPage() {
 
       {/* What you always control */}
       <Reveal className="mt-24">
-        <div className="grid gap-10 rounded-xl border border-neutral-200 bg-neutral-50 p-8 sm:p-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="grid gap-10 rounded-xl border border-line bg-surface p-8 sm:p-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="flex flex-col gap-4">
             <Eyebrow>Always in your hands</Eyebrow>
-            <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950">
+            <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink">
               Confirm or decline. It&rsquo;s your call.
             </h2>
-            <p className="max-w-md text-sm leading-relaxed text-neutral-700">
+            <p className="max-w-md text-sm leading-relaxed text-body">
               Creators send requests with the details in plain sight. You see the
               date, the time, and the message before anything is confirmed.
             </p>
@@ -106,8 +106,8 @@ export default function HowItWorksPage() {
           <div className="flex flex-col gap-6">
             {CONTROL_POINTS.map(c => (
               <div key={c.title} className="flex flex-col gap-1.5 border-l-2 border-brand-orange pl-5">
-                <p className="text-sm font-semibold text-neutral-950">{c.title}</p>
-                <p className="text-sm leading-relaxed text-neutral-700">{c.copy}</p>
+                <p className="text-sm font-semibold text-ink">{c.title}</p>
+                <p className="text-sm leading-relaxed text-body">{c.copy}</p>
               </div>
             ))}
           </div>
@@ -115,12 +115,12 @@ export default function HowItWorksPage() {
       </Reveal>
 
       {/* Where to go next */}
-      <Reveal as="section" className="mt-24 flex flex-col items-start gap-6 border-y border-neutral-200 py-20">
+      <Reveal as="section" className="mt-24 flex flex-col items-start gap-6 border-y border-line py-20">
         <Eyebrow>Where to next</Eyebrow>
-        <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl">
+        <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">
           Take the tour, then book your first session.
         </h2>
-        <p className="max-w-md text-base text-neutral-700">
+        <p className="max-w-md text-base text-body">
           Browse the spaces that are open right now, or see what it takes to list
           your own.
         </p>

@@ -161,9 +161,9 @@ export function AddStudioWizard() {
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
-                  i < step && "border-neutral-950 bg-neutral-950 text-brand-canvas",
+                  i < step && "border-ink bg-strong text-on-strong",
                   i === step && "border-brand-orange bg-brand-orange text-brand-charcoal",
-                  i > step && "border-neutral-300 text-neutral-600",
+                  i > step && "border-edge text-muted",
                 )}
                 aria-hidden
               >
@@ -173,16 +173,16 @@ export function AddStudioWizard() {
                 <span
                   className={cn(
                     "text-[13px] font-semibold",
-                    i === step ? "text-neutral-950" : "text-neutral-600",
+                    i === step ? "text-ink" : "text-muted",
                   )}
                 >
                   {s.title}
                 </span>
-                <span className="hidden text-[11px] text-neutral-500 xl:block">{s.blurb}</span>
+                <span className="hidden text-[11px] text-muted xl:block">{s.blurb}</span>
               </span>
             </button>
             {i < LAST ? (
-              <span className="mt-4 hidden h-px flex-1 bg-neutral-200 sm:block" aria-hidden />
+              <span className="mt-4 hidden h-px flex-1 bg-line sm:block" aria-hidden />
             ) : null}
           </li>
         ))}
@@ -196,7 +196,7 @@ export function AddStudioWizard() {
 
       <Fields form={form} patch={patch} errors={errors} />
 
-      <div className="flex flex-col gap-4 border-t border-neutral-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Button variant="ghost" onClick={() => goTo(step - 1)} disabled={step === 0 || saving !== null}>
             <ArrowLeft className="size-4" aria-hidden />
@@ -242,7 +242,7 @@ function ReviewStep({ form }: FieldsProps) {
   return (
     <div className="grid gap-10 lg:grid-cols-[380px_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-4">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-neutral-200 bg-neutral-100">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-quiet">
           {form.images[0] ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -251,34 +251,34 @@ function ReviewStep({ form }: FieldsProps) {
               className="absolute inset-0 size-full object-cover"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center text-sm text-neutral-500">
+            <span className="absolute inset-0 flex items-center justify-center text-sm text-muted">
               No cover photo yet
             </span>
           )}
         </div>
-        <p className="break-words font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+        <p className="break-words font-display text-2xl font-bold tracking-[-0.03em] text-ink">
           {form.name.trim() || "No name yet"}
         </p>
-        <p className="break-words text-sm leading-relaxed text-neutral-700">
+        <p className="break-words text-sm leading-relaxed text-body">
           {form.tagline.trim() || "No tagline yet."}
         </p>
       </div>
 
       <div className="flex flex-col gap-4">
-        <dl className="grid gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
+        <dl className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
           {rows.map(([label, value]) => (
             <div
               key={label}
-              className="flex items-center justify-between gap-4 bg-neutral-50 px-5 py-3.5"
+              className="flex items-center justify-between gap-4 bg-surface px-5 py-3.5"
             >
-              <dt className="text-sm text-neutral-600">{label}</dt>
-              <dd className="min-w-0 break-words text-right text-sm font-semibold text-neutral-950">
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd className="min-w-0 break-words text-right text-sm font-semibold text-ink">
                 {value}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="text-sm text-neutral-700">
+        <p className="text-sm text-body">
           Publishing shows the studio to everyone and opens it for booking requests. You can
           change or pause it at any time.
         </p>

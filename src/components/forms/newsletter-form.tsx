@@ -32,7 +32,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={submit} noValidate className="flex w-full max-w-md flex-col gap-2">
-      <label htmlFor="newsletter-email" className="text-sm font-semibold text-brand-canvas">
+      <label htmlFor="newsletter-email" className="text-sm font-semibold text-ink">
         New studios and ideas, by email
       </label>
       <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -49,14 +49,14 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={Boolean(problem)}
           aria-describedby={problem ? "newsletter-problem" : undefined}
-          className="h-12 min-w-0 shrink-0 rounded-sm border border-neutral-600 bg-transparent px-4 text-base text-brand-canvas outline-none transition-colors placeholder:text-neutral-400 focus:border-brand-canvas aria-[invalid=true]:border-brand-orange min-[400px]:flex-1 min-[400px]:shrink sm:text-sm"
+          className="h-12 min-w-0 shrink-0 rounded-sm border border-field bg-transparent px-4 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-ink aria-[invalid=true]:border-link min-[400px]:flex-1 min-[400px]:shrink sm:text-sm"
         />
         <Button type="submit" disabled={busy}>
           {busy ? "Saving..." : "Subscribe"}
         </Button>
       </div>
       {problem ? (
-        <p id="newsletter-problem" role="alert" className="text-sm text-brand-orange">
+        <p id="newsletter-problem" role="alert" className="text-sm text-link">
           {problem}
         </p>
       ) : null}

@@ -48,14 +48,14 @@ export function MyListingsContent() {
       {waiting > 0 ? (
         <Link
           href="/my-listings/requests"
-          className="group flex flex-wrap items-center gap-4 rounded-md border border-neutral-200 bg-neutral-50 px-5 py-4 transition-colors hover:border-neutral-950"
+          className="group flex flex-wrap items-center gap-4 rounded-md border border-line bg-surface px-5 py-4 transition-colors hover:border-ink"
         >
-          <Send className="size-4 text-brand-orange" aria-hidden />
-          <span className="text-sm text-neutral-800">
-            <strong className="font-semibold text-neutral-950">{waiting}</strong> booking{" "}
+          <Send className="size-4 text-link" aria-hidden />
+          <span className="text-sm text-body">
+            <strong className="font-semibold text-ink">{waiting}</strong> booking{" "}
             {waiting === 1 ? "request is" : "requests are"} waiting for your answer
           </span>
-          <span className="text-sm font-semibold text-neutral-950 underline underline-offset-4 group-hover:no-underline">
+          <span className="text-sm font-semibold text-ink underline underline-offset-4 group-hover:no-underline">
             Review requests
           </span>
         </Link>
@@ -67,7 +67,7 @@ export function MyListingsContent() {
             {FILTERS.map((f) => (
               <TabsTrigger key={f.value} value={f.value}>
                 {f.label}
-                <span className="ml-1.5 text-xs text-neutral-500">
+                <span className="ml-1.5 text-xs text-muted">
                   {f.value === "all"
                     ? studios.length
                     : studios.filter((s) => s.status === f.value).length}
@@ -125,13 +125,13 @@ function ListingRow({
   const publishLabel = { draft: "Publish", paused: "Reopen", archived: "Restore", active: null }[status];
 
   return (
-    <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
+    <li className="flex flex-col gap-5 rounded-md border border-line bg-surface p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
       <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <Link
           href={`/studios/${id}`}
           tabIndex={-1}
           aria-hidden
-          className="relative aspect-[4/3] overflow-hidden rounded-sm bg-neutral-100 sm:aspect-auto sm:size-24 sm:shrink-0"
+          className="relative aspect-[4/3] overflow-hidden rounded-sm bg-quiet sm:aspect-auto sm:size-24 sm:shrink-0"
         >
           <StudioImage
             src={studio.image}
@@ -145,7 +145,7 @@ function ListingRow({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/studios/${id}`}
-              className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 underline-offset-4 hover:underline"
+              className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-ink underline-offset-4 hover:underline"
             >
               {name}
             </Link>
@@ -153,17 +153,17 @@ function ListingRow({
             {studio.waiting ? (
               <Link
                 href={`/my-listings/${id}/bookings`}
-                className="text-[13px] font-medium text-neutral-950 underline underline-offset-4"
+                className="text-[13px] font-medium text-ink underline underline-offset-4"
               >
                 {pluralize(studio.waiting, "request")} waiting
               </Link>
             ) : null}
           </div>
-          <p className="text-sm text-neutral-700">
+          <p className="text-sm text-body">
             {[studio.area, studio.city].filter(Boolean).join(", ")} ·{" "}
             {pluralize(studio.capacity, "person", "people")}
           </p>
-          <p className="text-xs text-neutral-600">
+          <p className="text-xs text-muted">
             {formatMoney(studio.hourlyRate)} / hr
             {studio.securityDeposit > 0 ? ` · deposit ${formatMoney(studio.securityDeposit)}` : ""}
           </p>
@@ -201,13 +201,13 @@ function ListingRow({
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild>
               <Link href={`/studios/${id}`}>
-                <Eye className="size-4 text-neutral-500" aria-hidden />
+                <Eye className="size-4 text-muted" aria-hidden />
                 View page
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link href={`/my-listings/${id}/bookings`}>
-                <CalendarCheck className="size-4 text-neutral-500" aria-hidden />
+                <CalendarCheck className="size-4 text-muted" aria-hidden />
                 Bookings
               </Link>
             </DropdownMenuItem>

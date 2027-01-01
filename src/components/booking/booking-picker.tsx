@@ -23,7 +23,7 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label icon={CalendarDays}>Select date</Label>
-        <div className="rounded-md border border-neutral-200 bg-neutral-50 p-3">
+        <div className="rounded-md border border-line bg-surface p-3">
           <MonthCalendar
             studio={studio}
             busy={choice.busy}
@@ -37,7 +37,7 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
       <div className="flex flex-col gap-2">
         <Label icon={Clock8}>Start time</Label>
         {free.length === 0 ? (
-          <p className="text-sm text-neutral-700">
+          <p className="text-sm text-body">
             {date
               ? "No free times on this day. Try another one."
               : "There are no free times right now."}
@@ -57,10 +57,10 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
                 className={cn(
                   "h-10 rounded-sm border text-sm transition-colors",
                   slot.isBooked
-                    ? "cursor-not-allowed border-dashed border-neutral-200 bg-transparent text-neutral-400 line-through"
+                    ? "cursor-not-allowed border-dashed border-line bg-transparent text-faint line-through"
                     : startMin === slot.startMin
-                      ? "border-neutral-950 bg-neutral-950 font-semibold text-brand-canvas"
-                      : "border-neutral-300 bg-transparent text-neutral-950 hover:border-neutral-500",
+                      ? "border-ink bg-strong font-semibold text-on-strong"
+                      : "border-edge bg-transparent text-ink hover:border-muted",
                 )}
               >
                 {formatMinutes(slot.startMin)}
@@ -84,7 +84,7 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
             </SelectContent>
           </Select>
         ) : (
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-muted">
             Choose a start time first. The shortest booking is {pluralize(studio.minHours, "hour")}.
           </p>
         )}
@@ -95,7 +95,7 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
 
 function Label({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
       <Icon className="size-3.5" aria-hidden />
       {children}
     </p>

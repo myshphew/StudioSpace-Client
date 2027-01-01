@@ -2,7 +2,6 @@
 
 How StudioSpace looks and behaves, so new screens match the ones already built.
 
-- **Parts marked "To build"** are in the brief but not on the site yet. Their designs here are proposals.
 - **Exact values** live in [globals.css](src/app/globals.css). If this document and that file disagree, the file is right.
 - **Related documents:** [product.md](product.md) lists what the site must do.
 
@@ -19,60 +18,72 @@ A calm, printed-magazine look: warm paper, black ink and one bright signal colou
 
 A hanging studio lamp, switched on, next to the name. It meets the brief's request for a studio spotlight icon on the left.
 
-- Use the [Logo component](src/components/logo.tsx). Set its size with a text class such as `text-3xl`, and add `dark` on dark backgrounds.
+- Use the [Logo component](src/components/logo.tsx). Set its size with a text class such as `text-3xl`. The letters follow the theme by themselves.
 - Keep it the same size in the header on every page.
 - Only the glow is orange. Don't recolour the lamp or the letters.
 - The full set (stamp, icons, PNG files) is in the `branding` folder next to this project.
 
 ## Colour
 
+Like the studio by day and after hours: warm paper in the light theme, warm near-black in the dark one, never blue-black.
+
 ### Brand
+
+These never change with the theme.
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Charcoal | `#111111` | Text, dark sections |
-| Canvas cream | `#F7F4EE` | Page background, text on dark sections |
+| Charcoal | `#111111` | Text on orange |
+| Canvas cream | `#F7F4EE` | Buttons on dark and orange backgrounds |
 | Signal orange | `#FF6B35` | Main buttons, small highlights |
 | Sunshine | `#FFC533` | Rating stars |
 
 Lavender `#7B61FF` and sage `#7E8B6E` are also defined. Keep them out of buttons and text.
 
-### Warm neutrals
+### Colours by job
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `neutral-50` | `#FBFAF7` | Cards, inputs, dialogs |
-| `neutral-100` | `#F0ECE4` | Quiet fills, image placeholders |
-| `neutral-200` | `#E8E3D9` | Card borders, dividers |
-| `neutral-300` | `#D8D4C9` | Input borders |
-| `neutral-500` | `#96958C` | Icons and decoration only. Too pale for text on cream |
-| `neutral-600` | `#77776E` | Secondary text (see the fix below) |
-| `neutral-700` | `#55554E` | Body text |
-| `neutral-950` | `#111111` | Headings, main text |
+Every other colour is named by its job, so `bg-surface` or `text-muted` is right in both themes. Never use a fixed grey.
+
+| Name | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `page` | `#F7F4EE` | `#141412` | Page background |
+| `surface` | `#FBFAF7` | `#1D1D1A` | Cards, inputs, dialogs |
+| `quiet` | `#F0ECE4` | `#272723` | Quiet fills, image placeholders |
+| `line` | `#E8E3D9` | `#3A3A34` | Card borders, dividers |
+| `edge` | `#D8D4C9` | `#55554E` | Borders of buttons and chips |
+| `field` | `#8A8980` | `#77776E` | Borders of inputs |
+| `ink` | `#111111` | `#F7F4EE` | Headings, main text |
+| `body` | `#55554E` | `#D8D4C9` | Body text |
+| `muted` | `#6B6B62` | `#B8B5AA` | Secondary text, hints, icons |
+| `faint` | `#96958C` | `#77776E` | Crossed-out days and times only |
+| `link` | `#B8431A` | `#FF6B35` | Orange text |
+| `strong`, `on-strong` | `#111111`, `#F7F4EE` | `#F7F4EE`, `#111111` | The selected day, dark buttons, initials |
+| `night` | `#111111` | `#0C0C0B` | Sections that are dark in both themes |
+
+Footer, "How booking works", the login side panel and the 404 page are dark in both themes. Give such a part the class `dark-section`, and everything inside it uses the dark values.
 
 ### Status
 
-| Status | Text | Background | Used for |
+| Status | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| Success | `#367A55` | `#E8F2E9` | Confirmed, Active, Available |
-| Warning | `#A66A17` | `#FBF0D9` | Pending, Paused, Limited |
-| Error | `#B84336` | `#F9E9E5` | Declined, Archived, form errors |
-| Info | `#426C8C` | `#E8F0F5` | Neutral notices |
-| Muted | `#55554E` | `#F0ECE4` | Completed, Cancelled, Expired, Draft |
+| Success | `#347652` on `#E8F2E9` | `#7FC79C` on `#1D3026` | Confirmed, Active, Available |
+| Warning | `#8A5612` on `#FBF0D9` | `#E6B15C` on `#35290F` | Pending, Paused, Limited |
+| Error | `#B84336` on `#F9E9E5` | `#F08A7C` on `#3A201B` | Declined, Archived, form errors |
+| Info | `#426C8C` on `#E8F0F5` | `#8DB8D8` on `#1B2A36` | Neutral notices |
+| Muted | `body` on `quiet` | `body` on `quiet` | Completed, Cancelled, Expired, Draft |
 
-### Contrast fixes needed
+### Contrast
 
-Normal text needs a contrast of at least 4.5 to 1, and input borders at least 3 to 1 (WCAG AA). Most of the palette passes. These don't:
+Normal text needs a contrast of at least 4.5 to 1, and large text and input borders at least 3 to 1 (WCAG AA). Every page passes in both themes.
 
-| Where | Now | Change to | After |
-| --- | --- | --- | --- |
-| Secondary text on cream | `#77776E`, 4.1 | `#6B6B62` | 4.9 |
-| Hints and small notes using `neutral-500` | `#96958C`, 2.7 | Use the new secondary text colour | 4.9 |
-| Orange text links on cream, such as the demo login link | `#FF6B35`, 2.6 | `#B8431A`, for text only | 5.0 |
-| Pending and Paused badges | `#A66A17`, 4.0 | `#8A5612` | 5.4 |
-| Input borders | `#D8D4C9`, 1.4 | `#8A8980` | 3.4 |
+Orange buttons use charcoal text, which is 6.7. Never put white text on orange, which is only 2.8.
 
-Orange buttons are fine as they are: charcoal on orange is 6.7. Never put white text on orange, which is only 2.8.
+### How the theme works
+
+- The site starts with the visitor's device setting. Once they press the sun or moon button, it remembers their choice.
+- `data-theme` on the `html` element decides the values, which are in [globals.css](src/app/globals.css).
+- A tiny script in the page's head sets it before anything is drawn, so the wrong theme never flashes ([theme.ts](src/lib/theme.ts)).
+- Check new parts in both themes, including their dialogs, menus and toasts.
 
 ## Type
 
@@ -131,6 +142,8 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Hero slider** ([hero.tsx](src/components/marketing/hero.tsx)): text on the left, photo on the right, and the previous, next and pause buttons on the photo. It doesn't move by itself when reduced motion is on.
 
+**Theme button** ([theme-button.tsx](src/components/theme-button.tsx)): a sun or moon in the header, in the phone menu and on the login pages.
+
 **Gallery** ([gallery.tsx](src/components/studio/gallery.tsx)): a large photo with previous, next and "2 of 5". Arrow keys and swiping work too.
 
 **Photo upload** ([photo-upload.tsx](src/components/photo-upload.tsx)): a dashed box for a click or a dropped file. It says the accepted types and size first.
@@ -150,41 +163,6 @@ Reuse these before making something new. They live in [src/components](src/compo
 - Sections fade up 16px over about half a second the first time they appear.
 - Photos grow very slightly when hovered. Dialogs open in 200ms.
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
-
-## To build
-
-**Theme button.** A sun and moon button in the header, and in the phone menu.
-
-### Dark theme
-
-Like the studio after hours: warm near-black, never blue-black. Orange stays the same.
-
-| Role | Light | Dark |
-| --- | --- | --- |
-| Page background | `#F7F4EE` | `#141412` |
-| Cards, inputs, dialogs | `#FBFAF7` | `#1D1D1A` |
-| Quiet fills | `#F0ECE4` | `#272723` |
-| Card borders | `#E8E3D9` | `#3A3A34` |
-| Input borders | `#8A8980` | `#77776E` |
-| Main text | `#111111` | `#F7F4EE` |
-| Body text | `#55554E` | `#D8D4C9` |
-| Secondary text | `#6B6B62` | `#B8B5AA` |
-| Orange text links | `#B8431A` | `#FF6B35` |
-| Success text and background | `#367A55` on `#E8F2E9` | `#7FC79C` on `#1D3026` |
-| Warning text and background | `#8A5612` on `#FBF0D9` | `#E6B15C` on `#35290F` |
-| Error text and background | `#B84336` on `#F9E9E5` | `#F08A7C` on `#3A201B` |
-| Info text and background | `#426C8C` on `#E8F0F5` | `#8DB8D8` on `#1B2A36` |
-
-Every dark text colour above has a contrast of at least 4.5 on its background.
-
-**How to build it**
-
-1. Name colours by role, such as `surface`, `text` and `border`. Today `neutral-950` is used for both text and dark backgrounds, so simply swapping the palette would make some text disappear.
-2. Set `data-theme` on the `html` element and change the role colours there.
-3. Start with the visitor's device setting. Once they press the button, remember their choice.
-4. Apply the saved theme in a tiny script before the page appears, so it never flashes the wrong colour.
-5. Sections that are already dark (footer, "From idea to creation", login side panel) stay dark in both themes.
-6. Check both themes on every page, including dialogs, toasts, menus and the calendar.
 
 ## Words
 
@@ -214,7 +192,7 @@ Every dark text colour above has a contrast of at least 4.5 on its background.
 | 7. Grid with equal images | Studio and category grids |
 | 8. Equal cards | Full-height cards in every row |
 | 9. New X logo | Done, in the footer |
-| 10. Responsive | 1, 2 or 3 columns. Dark theme and new parts still need checking |
+| 10. Responsive | 1, 2 or 3 columns, in both themes |
 
 ## Before calling a screen done
 

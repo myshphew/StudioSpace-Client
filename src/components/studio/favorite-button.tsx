@@ -57,7 +57,7 @@ export function FavoriteButton({
       aria-label={active ? `Remove ${studioName} from favorites` : `Save ${studioName}`}
       aria-pressed={active}
       className={cn(
-        "flex items-center justify-center rounded-full border border-neutral-200 bg-neutral-50/90 backdrop-blur transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950",
+        "flex items-center justify-center rounded-full border border-line bg-surface/90 backdrop-blur transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
         size === "md" ? "size-10" : "size-9",
         className,
       )}
@@ -66,7 +66,7 @@ export function FavoriteButton({
         className={cn(
           size === "md" ? "size-[18px]" : "size-4",
           "transition-colors",
-          active ? "fill-error text-error" : "text-neutral-800",
+          active ? "fill-error text-error" : "text-body",
         )}
         aria-hidden
       />

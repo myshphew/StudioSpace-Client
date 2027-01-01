@@ -51,9 +51,9 @@ export function EditStudioContent() {
   const { studio } = data;
   return (
     <div className="flex flex-col gap-12">
-      <div className="flex flex-wrap items-center gap-4 rounded-md border border-neutral-200 bg-neutral-50 px-5 py-4">
+      <div className="flex flex-wrap items-center gap-4 rounded-md border border-line bg-surface px-5 py-4">
         <ListingStatusBadge status={studio.status} />
-        <p className="text-sm text-neutral-700">{LISTING_STATUS_META[studio.status].description}</p>
+        <p className="text-sm text-body">{LISTING_STATUS_META[studio.status].description}</p>
         <div className="flex flex-wrap gap-2.5 sm:ml-auto">
           {studio.status === "active" ? (
             <Button
@@ -155,14 +155,14 @@ function UpdateForm({ studio }: { studio: Studio }) {
     >
       {SECTIONS.map(({ title, Fields }) => (
         <section key={title} className="flex flex-col gap-6" aria-label={title}>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
             {title}
           </h2>
           <Fields form={form} patch={patch} errors={errors} />
         </section>
       ))}
 
-      <div className="flex flex-col gap-4 border-t border-neutral-200 pt-6">
+      <div className="flex flex-col gap-4 border-t border-line pt-6">
         {formError ? (
           <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
             {formError}
@@ -207,12 +207,12 @@ function FormSkeleton() {
 
 function NotYours() {
   return (
-    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-neutral-300 bg-neutral-100/60 px-8 py-14">
+    <div className="flex flex-col items-start gap-5 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-14">
       <div>
-        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+        <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
           You can&rsquo;t update this studio.
         </p>
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600">
+        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
           It belongs to someone else, or it no longer exists. If it&rsquo;s yours, log in with the
           account that added it.
         </p>

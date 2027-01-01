@@ -83,9 +83,9 @@ export function PhotoUpload({
         }}
         className={cn(
           "flex min-h-32 flex-col items-center justify-center gap-2 rounded-md border border-dashed px-5 py-6 text-center transition-colors",
-          "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-neutral-950",
-          isOver && !disabled ? "border-neutral-950 bg-neutral-100" : "border-neutral-400 bg-neutral-50",
-          disabled ? "cursor-not-allowed" : "cursor-pointer hover:border-neutral-950",
+          "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink",
+          isOver && !disabled ? "border-ink bg-quiet" : "border-field bg-surface",
+          disabled ? "cursor-not-allowed" : "cursor-pointer hover:border-ink",
         )}
       >
         <input
@@ -106,9 +106,9 @@ export function PhotoUpload({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={work.preview} alt="" className="size-16 rounded-sm object-cover opacity-70" />
         ) : (
-          <ImageUp className="size-5 text-neutral-600" aria-hidden />
+          <ImageUp className="size-5 text-muted" aria-hidden />
         )}
-        <span className="text-sm font-medium text-neutral-950" role="status">
+        <span className="text-sm font-medium text-ink" role="status">
           {work
             ? work.text
             : isOff
@@ -119,7 +119,7 @@ export function PhotoUpload({
                   ? "Choose photos, or drop them here"
                   : "Choose a photo, or drop it here"}
         </span>
-        <span id={`${id}-help`} className="text-[13px] text-neutral-600">
+        <span id={`${id}-help`} className="text-[13px] text-muted">
           {isOff ? "Add a photo by link instead." : PHOTO_RULE}
         </span>
       </label>

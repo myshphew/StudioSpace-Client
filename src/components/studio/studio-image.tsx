@@ -20,7 +20,7 @@ export function StudioImage({
 }) {
   if (!src) {
     return (
-      <span className="absolute inset-0 flex items-center justify-center text-neutral-500">
+      <span className="absolute inset-0 flex items-center justify-center text-muted">
         <ImageIcon className="size-6" aria-hidden />
         <span className="sr-only">No photo yet</span>
       </span>

@@ -19,9 +19,9 @@ export function StarRating({
   return (
     <p className={cn("flex items-center gap-1 text-sm", className)}>
       <Star className="size-4 fill-brand-sunshine text-brand-sunshine" aria-hidden />
-      <span className="font-semibold text-neutral-950">{rating.toFixed(1)}</span>
+      <span className="font-semibold text-ink">{rating.toFixed(1)}</span>
       {showCount && reviewCount !== undefined ? (
-        <span className="text-neutral-600">({reviewCount} reviews)</span>
+        <span className="text-muted">({reviewCount} reviews)</span>
       ) : null}
     </p>
   );
@@ -35,7 +35,7 @@ export function StarRow({ value, className }: { value: number; className?: strin
           key={i}
           className={cn(
             "size-3.5",
-            i <= value ? "fill-brand-sunshine text-brand-sunshine" : "text-neutral-300",
+            i <= value ? "fill-brand-sunshine text-brand-sunshine" : "text-edge",
           )}
           aria-hidden
         />

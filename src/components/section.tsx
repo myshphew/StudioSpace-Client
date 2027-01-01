@@ -41,14 +41,14 @@ export function SectionHeading({
       {eyebrow ? <Eyebrow className={cn(description && "mb-1")}>{eyebrow}</Eyebrow> : null}
       <h2
         className={cn(
-          "max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl",
+          "max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl",
           titleClassName,
         )}
       >
         {title}
       </h2>
       {description ? (
-        <p className="max-w-xl text-base leading-relaxed text-neutral-700">{description}</p>
+        <p className="max-w-xl text-base leading-relaxed text-body">{description}</p>
       ) : null}
       {children}
     </div>
@@ -74,11 +74,11 @@ export function PageHeader({
   return (
     <header className={cn("flex flex-col gap-5 pt-14 sm:pt-20", className)}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h1 className="max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-neutral-950 sm:text-6xl">
+      <h1 className="max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl">
         {title}
       </h1>
       {description ? (
-        <p className="max-w-2xl text-lg leading-relaxed text-neutral-700">{description}</p>
+        <p className="max-w-2xl text-lg leading-relaxed text-body">{description}</p>
       ) : null}
       {children}
     </header>
