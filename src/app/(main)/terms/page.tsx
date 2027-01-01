@@ -1,70 +1,28 @@
-import { PageHeader } from "@/components/section";
-import { Reveal } from "@/components/reveal";
-import { Eyebrow } from "@/components/section";
+import { ContactLink, LegalPage, type LegalSection } from "@/components/legal-page";
 
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "The plain-language terms that govern using StudioSpace — accounts, listings, bookings, conduct and everything in between.",
+    "The plain-language terms for using StudioSpace: accounts, listings, bookings, payments and conduct.",
 };
 
 export default function TermsPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
-        eyebrow="Legal"
-        title="Terms &amp; Conditions."
-        description="The agreement between you and StudioSpace when you browse, book or host. Written to be read, not to be survived."
-      />
-
-      <Reveal className="mt-16">
-        <p className="rounded-md bg-warning-soft px-5 py-4 text-sm leading-relaxed text-body">
-          <strong>Preview copy.</strong> This demo ships with placeholder legal
-          text so the product flows can be reviewed end to end. Have real terms
-          drafted and reviewed by a qualified legal adviser before launch.
-        </p>
-      </Reveal>
-
-      <Reveal as="div" className="mt-14 flex flex-col gap-3 text-sm leading-relaxed text-body">
-        <p>
-          These Terms apply to every visit and account on StudioSpace — whether
-          you&rsquo;re browsing, booking a space, or opening yours to others.
-          By using the platform you accept the whole document, so start with the
-          summaries and dig in where you need to.
-        </p>
-        <p>
-          Last updated: January 2026 · Version 1.0 (demo)
-        </p>
-      </Reveal>
-
-      <div className="mt-16 flex flex-col divide-y divide-line border-y border-line">
-        {SECTIONS.map((s, i) => (
-          <Reveal as="section" key={s.id} className="scroll-mt-28 grid gap-4 py-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <Eyebrow>{`Section ${String(i + 1).padStart(2, "0")}`}</Eyebrow>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                {s.title}
-              </h2>
-            </div>
-            <div className="max-w-2xl flex flex-col gap-4 text-sm leading-relaxed text-body">
-              {s.paragraphs.map((p, j) => (
-                <p key={j} className={j === 0 ? "font-medium text-ink" : undefined}>
-                  {p}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </div>
+    <LegalPage
+      title="Terms &amp; Conditions."
+      description="The agreement between you and StudioSpace when you browse, book or host. Written to be read, not to be survived."
+      updated="January 1, 2027"
+      sections={SECTIONS}
+    />
   );
 }
 
-const SECTIONS = [
+const SECTIONS: LegalSection[] = [
   {
     id: "about-these-terms",
     title: "About these terms",
     paragraphs: [
+      "By using StudioSpace you accept these terms. They describe how the site works today, in plain words, and haven't been checked by a lawyer yet.",
       "StudioSpace is a peer-to-peer marketplace: hosts list creative production spaces, creators send booking requests, and a booking only exists once the host confirms it.",
       "We provide the platform, profiles, listings, request flow and records. We are not the owner, operator or manager of any listed studio, and we don't take part in any booking beyond operating the marketplace itself.",
     ],
@@ -74,7 +32,7 @@ const SECTIONS = [
     title: "Your account",
     paragraphs: [
       "You need an account to book spaces or list your own. Give accurate details, keep your sign-in to yourself, and tell us if you think someone used your account without permission.",
-      "You must be old enough to contract in your jurisdiction. One account per person; you can host and book from the same profile, but one role's misconduct limits the other.",
+      "You must be old enough to contract in your jurisdiction. You can host and book with the same account.",
     ],
   },
   {
@@ -121,8 +79,8 @@ const SECTIONS = [
     id: "content-you-share",
     title: "Content you share",
     paragraphs: [
-      "Your listings, messages, reviews and profile belong to you, but you let us display them on StudioSpace as needed to operate the platform. Only share content you have the rights to.",
-      "Keep reviews about the session, not the person. False, abusive or borrowed content may be removed, and the account that posted it can be limited.",
+      "Your listings, messages and profile belong to you, but you let us display them on StudioSpace as needed to run it. Only share content you have the rights to.",
+      "False, abusive or borrowed content may be removed, and the account that posted it can be limited.",
     ],
   },
   {
@@ -147,15 +105,21 @@ const SECTIONS = [
     title: "Suspension & removal",
     paragraphs: [
       "We can suspend or close accounts, unpublish listings and remove content for breach of these terms, illegal use, fraud or behavior that endangers the community.",
-      "We'll tell you when we do, with the reason, unless prevented by law. You can always close your own account; records we must keep for legal reasons survive closure.",
+      <>
+        To close your own account, write to us through the <ContactLink />. Records we must keep for
+        legal reasons stay.
+      </>,
     ],
   },
   {
     id: "changes-law-contact",
     title: "Changes, governing law & questions",
     paragraphs: [
-      "These terms change as the product does. Significant changes are announced in advance; continuing to use StudioSpace after they take effect means accepting them.",
-      "The current demo build operates under 🇧🇩 law. Questions, disputes or a lawyer's red-pen on this document — write to hello@studiospace.app.",
+      "These terms change as StudioSpace does. The date at the top shows when they last changed, and using StudioSpace after that means accepting them.",
+      <>
+        The law of Bangladesh applies. Ask us anything about these terms through the <ContactLink />
+        .
+      </>,
     ],
   },
 ];
