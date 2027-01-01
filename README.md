@@ -1,10 +1,8 @@
 # StudioSpace
 
-A peer-to-peer marketplace for creative workspaces — photography studios, podcast rooms, rehearsal spaces, darkrooms — built as a fully working **frontend demo** with Next.js 16 (App Router, Cache Components / Partial Prerendering), Tailwind CSS v4 and a shadcn-style Radix UI kit.
+A peer-to-peer marketplace for creative workspaces — photography studios, podcast rooms, rehearsal spaces, darkrooms — built with Next.js 16 (App Router, Cache Components / Partial Prerendering), Tailwind CSS v4 and a shadcn-style Radix UI kit.
 
-Every flow in the spec is wired end-to-end against a browser-persisted demo data layer, so the app works out of the box with **no backend**. All studios, hosts, reviews and bookings are **fictional** and live in your own browser's localStorage.
-
-> Demo for illustration. It is not a production booking system and nothing here is real.
+Accounts are saved on the [StudioSpace server](https://github.com/myshphew/StudioSpace-Server). Studios, bookings and favorites are still sample data in your own browser, and move to the server next.
 
 ## Quick start
 
@@ -17,31 +15,16 @@ npm run lint       # eslint (react-compiler-era rules enabled)
 
 ### Run it with the server
 
-The site works on its own. To connect it to the StudioSpace server (a separate project), copy `.env.example` to `.env` and start the server too. Requests to `/api` are then passed on to it. To check, open http://localhost:3000/api/health.
+Logging in needs the server, which is a separate project. Start it first, then copy `.env.example` to `.env` here and start the site. Requests to `/api` are passed on to the server, so both share one address. To check, open http://localhost:3000/api/health.
 
-The pages still use the demo data described below. Moving them to the server is the next step.
-
-### Demo account
-
-| email | password |
-| --- | --- |
-| `demo@studiospace.app` | `demo-1234` |
-
-Signing in as the demo account seeds a full host/creator story:
-
-- 2 owned listings — an **active** "Corner Frame Studio" and a **draft** "Second Voice Recording Room"
-- 6 of your own bookings across every state (pending, confirmed, past, cancelled, declined)
-- 4 incoming booking requests from fictional creators (2 pending, 1 confirmed, 1 declined)
-- 2 saved favorites
-
-Any account you create yourself gets the same seeded content. Sessions and data persist in localStorage (`studiospace.demo.v1`, `studiospace.demo.session.v1`); sign out or clear them for a fresh start.
+Every account starts with sample studios, bookings and favorites, saved in your browser under `studiospace.demo.v2`.
 
 ## What's in the demo
 
 - **Explore** — `/studios` with search, category filter, sort and availability labels; studio detail pages with gallery, amenities, host info and fictional reviews.
 - **Booking** — pick a date, start time and duration from the studio's real weekly hours; submit a *request* (never an instant reservation); the host must **approve** it before the time is locked. Overlapping requests can be declined, and the decline tells the creator the slot is gone.
 - **Host side** — Add Studio wizard (5 steps, draft or publish), My Listings with publish/pause/archive statuses, request queue with Approve/Decline, per-studio booking registers, full listing editor (photos, equipment, amenities, weekly hours, blackout dates, book-ahead window).
-- **Account** — profile editing, My Bookings with cancel, Favorites, and the auth flows (login, register; Google sign-in stubs explain that the real backend will wire them up).
+- **Account** — profile editing, My Bookings with cancel, Favorites, and login, register and logout on the server. Google login turns on once the server has its keys.
 - **Guest access** — browsing is open; gated pages bounce guests to `/login?next=…`.
 
 Payment is deliberately not part of the demo: pricing is shown in **৳ (BDT)** with the security deposit listed separately, and every booking flow states that payment is arranged directly with the host.
@@ -55,13 +38,12 @@ Payment is deliberately not part of the demo: pricing is shown in **৳ (BDT)** 
 | Signed in | `/profile`, `/my-bookings`, `/favorites`, `/add-studio`, `/my-listings`, `/my-listings/[id]/edit`, `/my-listings/[id]/bookings`, `/my-listings/requests` |
 | System | not-found (inline 404 inside studio detail), `error.tsx`, `loading.tsx` |
 
-Deliberately out of scope per the sitemap: forgot password, settings, notifications, messaging and dashboards.
+Password reset and email verification are left out on purpose.
 
 ## How the demo data layer works
 
 `src/lib/demo/store.ts` is the seam. It exposes an observable store seeded from `SEED_STUDIOS` + localStorage, and its function signatures mirror the future REST contract:
 
-- **Session** — `signIn`, `signUp`, `signOut`, `getSessionSnapshot`, `updateProfile`
 - **Listings** — `allStudios`, `getStudioById`, `createListing`, `updateListing`, `setListingStatus`
 - **Bookings** — `createBooking`, `acceptBooking`, `declineBooking`, `cancelBooking`, `bookingConflicts`, `displayStatus`
 - **Favorites** — `toggleFavorite`, `isFavorite`
@@ -77,7 +59,8 @@ House rules that keep the store safe with React 19 + Cache Components:
 ## Architecture notes
 
 - `src/app/(main)` — public shell (header/mobile nav/footer); `src/app/(auth)` — split-screen auth layout.
-- `src/lib/demo/store.ts` — auth engine + observable data store (`useSyncExternalStore`-compatible).
+- `src/lib/auth/session.tsx` — who is signed in, as the server says.
+- `src/lib/demo/store.ts` — observable data store (`useSyncExternalStore`-compatible).
 - `src/lib/hooks.ts` — `useDemoData`, `useMounted`, `useAvailabilityFor`.
 - `src/lib/schedule.ts` — slot generation, overlap prevention, availability labels; `src/lib/format.ts` — BDT currency, dates, labels.
 - `src/components` — `studio/`, `booking/`, `host/`, `account/`, `marketing/`, `layout/`, `ui/`.
