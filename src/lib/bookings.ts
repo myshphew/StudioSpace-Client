@@ -33,3 +33,13 @@ export const sameDay = (request: Booking, all: Booking[]) =>
   request.status === "pending"
     ? all.filter((other) => other.status === "confirmed" && other.date === request.date)
     : [];
+
+/** The page that shows a booking: the creator's own list, or the studio's for its host. */
+export const bookingHref = (booking: Booking, isHost: boolean) =>
+  isHost
+    ? `/my-listings/${booking.studioId}/bookings?show=confirmed`
+    : `/my-bookings?booking=${booking.id}`;
+
+/** The soonest first. */
+export const bySoonest = (a: Booking, b: Booking) =>
+  a.date.localeCompare(b.date) || a.startMin - b.startMin;

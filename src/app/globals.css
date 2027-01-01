@@ -21,6 +21,8 @@
   --color-field: #8a8980;
   --color-room: #f0ece4;
   --color-beam: #fbfaf7;
+  /* The same light where it falls on a quiet panel */
+  --color-lit: #fbfaf7;
 
   /* Text */
   --color-ink: #111111;
@@ -80,6 +82,7 @@
   --color-field: #77776e;
   --color-room: #0c0c0b;
   --color-beam: #272723;
+  --color-lit: #33332e;
   --color-ink: #f7f4ee;
   --color-body: #d8d4c9;
   --color-muted: #b8b5aa;

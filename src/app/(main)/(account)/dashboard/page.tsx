@@ -10,11 +10,8 @@ export const metadata = {
 export default function DashboardPage() {
   return (
     <>
-      <AccountHeader
-        title="Dashboard."
-        description="What you host, what needs an answer and what's coming up."
-      />
-      <div className="mt-8">
+      <AccountHeader title="Dashboard." />
+      <div className="mt-2.5">
         <RequireAuth>
           <DashboardContent />
         </RequireAuth>
