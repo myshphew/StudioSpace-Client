@@ -28,5 +28,3 @@ export const IMG = {
   galleryWall: base("1554907984-15263bfd63bd"),
   auditorium: base("1587825140708-dfaf72ae4b04"),
 } as const;
-
-type ImgKey = keyof typeof IMG;
