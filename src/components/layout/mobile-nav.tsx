@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LogOut, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
+import { MAIN_LINKS, MORE_LINKS } from "@/lib/account-links";
 import { useSession } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
@@ -16,18 +18,6 @@ const LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
-];
-
-const ACCOUNT_LINKS = [
-  { href: "/profile", label: "My Profile" },
-  { href: "/my-bookings", label: "My Bookings" },
-  { href: "/favorites", label: "Favorites" },
-];
-
-const HOSTING_LINKS = [
-  { href: "/add-studio", label: "Add a Studio" },
-  { href: "/my-listings", label: "My Listings" },
-  { href: "/my-listings/requests", label: "Booking Requests" },
 ];
 
 export function MobileNav() {
@@ -53,10 +43,10 @@ export function MobileNav() {
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-neutral-200 p-0 sm:max-w-sm sm:max-w-sm">
+      <DialogContent className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-neutral-200 p-0 sm:max-w-sm">
         <DialogTitle className="sr-only">Navigation</DialogTitle>
-        <div className="flex h-full flex-col overflow-y-auto">
-          <div className="flex h-[68px] items-center justify-between border-b border-neutral-200 px-5">
+        <div className="flex min-h-full flex-col">
+          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-neutral-200 px-5">
             <DialogClose asChild>
               <Link href="/" aria-label="StudioSpace — home">
                 <Logo />
@@ -92,28 +82,22 @@ export function MobileNav() {
 
             {user ? (
               <>
-                <p className="eyebrow mb-2 mt-8">Account</p>
-                <nav className="flex flex-col" aria-label="Account">
-                  {ACCOUNT_LINKS.map((link) => (
-                    <DialogClose asChild key={link.href}>
+                <div className="mt-8 flex items-center gap-3">
+                  <Avatar name={user.name} image={user.image} className="size-11 text-base" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-neutral-950">{user.name}</p>
+                    <p className="truncate text-[13px] text-neutral-600">{user.email}</p>
+                  </div>
+                </div>
+                <nav className="mt-3 flex flex-col" aria-label="Account">
+                  {[...MAIN_LINKS, ...MORE_LINKS].map(({ href, label, icon: Icon }) => (
+                    <DialogClose asChild key={href}>
                       <Link
-                        href={link.href}
-                        className="border-b border-neutral-200 py-3 text-sm font-medium text-neutral-800"
+                        href={href}
+                        className="flex items-center gap-3 border-b border-neutral-200 py-3 text-sm font-medium text-neutral-800"
                       >
-                        {link.label}
-                      </Link>
-                    </DialogClose>
-                  ))}
-                </nav>
-                <p className="eyebrow mb-2 mt-6">Hosting</p>
-                <nav className="flex flex-col" aria-label="Hosting">
-                  {HOSTING_LINKS.map((link) => (
-                    <DialogClose asChild key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="border-b border-neutral-200 py-3 text-sm font-medium text-neutral-800"
-                      >
-                        {link.label}
+                        <Icon className="size-4 text-neutral-500" aria-hidden />
+                        {label}
                       </Link>
                     </DialogClose>
                   ))}
