@@ -6,8 +6,7 @@ import { toast } from "sonner";
 import type { Booking } from "@/lib/types";
 import * as store from "@/lib/demo/store";
 import type { DisplayStatus } from "@/lib/demo/store";
-import { getStudioById } from "@/lib/demo/store";
-import { formatBDT, endLabel, formatShortDate } from "@/lib/format";
+import { formatMoney, endLabel, formatShortDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { BookingStatusBadge } from "@/components/status";
 import {
@@ -30,7 +29,6 @@ export function BookingRequestCard({
   booking: Booking;
   showStudio?: boolean;
 }) {
-  const studio = getStudioById(booking.studioId);
   const display = store.displayStatus(booking);
   const awaiting = display === "pending";
 
@@ -82,14 +80,14 @@ export function BookingRequestCard({
         {booking.creatorEmail ? (
           <p className="text-[13px] text-neutral-600">{booking.creatorEmail}</p>
         ) : null}
-        {showStudio && studio ? (
+        {showStudio ? (
           <p className="text-sm text-neutral-700">
             for{" "}
             <Link
-              href={`/studios/${studio.id}`}
+              href={`/studios/${booking.studioId}`}
               className="font-medium text-neutral-950 underline-offset-4 hover:underline"
             >
-              {studio.name}
+              {booking.studioName}
             </Link>
           </p>
         ) : null}
@@ -102,9 +100,9 @@ export function BookingRequestCard({
           </blockquote>
         ) : null}
         <p className="text-xs text-neutral-500">
-          {booking.reference} — session {formatBDT(booking.total)}
+          {booking.reference} — session {formatMoney(booking.total)}
           {booking.securityDeposit > 0
-            ? ` · deposit ${formatBDT(booking.securityDeposit)} arranged directly`
+            ? ` · deposit ${formatMoney(booking.securityDeposit)} arranged directly`
             : ""}
         </p>
       </div>

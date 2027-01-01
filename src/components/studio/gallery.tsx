@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Expand } from "lucide-react";
 import {
   Dialog,
@@ -10,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { StudioImage } from "@/components/studio/studio-image";
 import { cn } from "@/lib/utils";
 
 const IMAGE_LABELS = [
@@ -23,16 +23,15 @@ const IMAGE_LABELS = [
 /** Main 16:9 photograph plus a secondary grid, with a lightbox. */
 export function Gallery({ images, studioName }: { images: string[]; studioName: string }) {
   const [active, setActive] = useState(0);
-  const main = images[active % images.length];
+  const main = images[active];
   const secondary = images.slice(0, 4);
 
   return (
     <div className="grid gap-3 lg:grid-cols-[5fr_4fr]">
       <figure className="relative aspect-[16/10] overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100">
-        <Image
+        <StudioImage
           src={main}
           alt={galleryAlt(studioName, active)}
-          fill
           priority
           sizes="(min-width: 1024px) 55vw, 92vw"
           className="object-cover"
@@ -52,10 +51,9 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
               active === i && "ring-2 ring-neutral-950",
             )}
           >
-            <Image
+            <StudioImage
               src={src}
               alt={galleryAlt(studioName, i)}
-              fill
               sizes="(min-width: 1024px) 22vw, 45vw"
               className="object-cover transition-opacity duration-200 hover:opacity-85"
             />
@@ -79,11 +77,10 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
             <div className="grid max-h-[70vh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
               {images.map((src, i) => (
                 <figure key={`${src}-lg-${i}`} className="relative aspect-[16/10] overflow-hidden rounded-md bg-neutral-100">
-                  <Image
+                  <StudioImage
                     src={src}
                     alt={galleryAlt(studioName, i)}
-                    fill
-                    sizes="(min-width: 1024px) 38vw, 92vw"
+                              sizes="(min-width: 1024px) 38vw, 92vw"
                     className="object-cover"
                   />
                   <figcaption className="absolute bottom-2 left-2 rounded-xs bg-neutral-950/70 px-2 py-1 text-[11px] font-medium text-brand-canvas">
@@ -92,9 +89,6 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
                 </figure>
               ))}
             </div>
-            <p className="mt-3 text-center text-xs text-neutral-500">
-              Demo photography for StudioSpace design review.
-            </p>
           </DialogContent>
         </Dialog>
       </div>

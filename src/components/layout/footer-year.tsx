@@ -1,13 +1,8 @@
 "use client";
 
-import { useMounted } from "@/lib/hooks";
+import { useToday } from "@/lib/hooks";
 
-/**
- * Current year, resolved on the client — Cache Components forbids clock
- * reads during prerender. The mounted external store defers the clock read
- * to the first post-hydration render without setState-in-effect.
- */
+/** The current year. Pages are built ahead of time, so the browser fills it in. */
 export function FooterYear() {
-  const mounted = useMounted();
-  return <span>{mounted ? new Date().getFullYear() : ""}</span>;
+  return <span>{useToday().slice(0, 4)}</span>;
 }

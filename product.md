@@ -8,9 +8,9 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 ## Where things stand
 
-Accounts are on the server: registering, logging in, logging out and editing your profile all use the real database. Studios, bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's studios or bookings yet.
+Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Listings and Update Studio. Bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's bookings yet.
 
-The server has its own project, in the `server` folder next to this one. It can already add, list, view, change and delete studios, with sample data to try it on, but the pages here don't use that yet. Connecting them and moving bookings to the server is the biggest remaining piece. After it come a few missing screens and parts, listed below.
+The server has its own project, in the `server` folder next to this one. Moving bookings to it is the biggest remaining piece. After it come a few missing screens and parts, listed below.
 
 ## What StudioSpace is
 
@@ -48,7 +48,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 ## Requirements and status
 
-- **Built:** works on the site today. Anything that saves data still saves it only in the browser.
+- **Built:** works on the site today. Bookings and favourites are still saved only in the browser.
 - **Partly:** some of it works. The notes say what is missing.
 - **Missing:** not there yet.
 
@@ -81,8 +81,8 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Hero slider with at least 3 slides | Missing | The hero is one fixed image |
-| 6 top-rated or newest studios from MongoDB | Partly | Shows 4 sample studios |
-| Studio card: image, category, title, `$XX / hr`, rating, location, "View Details" button | Partly | No button (the whole card is a link). Prices are in ৳ |
+| 6 top-rated or newest studios from MongoDB | Built | The 6 best rated |
+| Studio card: image, category, title, `$XX / hr`, rating, location, "View Details" button | Built | |
 | Category cards that open `/studios` already filtered | Built | All 5 categories |
 | "How Booking Works" in 4 steps | Built | Step names differ from the brief |
 | "Host Guarantee & Creator Support" section | Missing | See decision 9 |
@@ -104,14 +104,14 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Add studio at `/add-studio`, then a toast and `/my-listings` | Partly | Works as a 5-step form. Missing: read-only name and email, saving to MongoDB |
+| Add studio at `/add-studio`, then a toast and `/my-listings` | Built | A 5-step form. It can also save an unfinished draft |
 | Image upload with imgbb or postimage | Missing | Only sample photos or a pasted link |
-| Explore page shows all available studios | Partly | Shows only the 9 sample studios. See bugs 4 and 5 |
+| Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Partly | The gallery has thumbnails and "View All Photos", but no previous/next carousel |
 | "Book Workspace Now" button that opens a booking dialog | Partly | The dialog works; the button says "Request to Book" |
-| My Listings with Update and Delete | Partly | Edit works. There is no Delete, only Archive |
-| Ask before deleting, then show a toast | Missing | |
-| Update page with saved values, then a toast and `/my-listings` | Partly | Different address, no read-only host details, stays on the same page after saving |
+| My Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
+| Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
+| Update page with saved values, then a toast and `/my-listings` | Built | At `/studios/edit/[id]`. The old address leads there |
 
 ### Bookings
 
@@ -147,10 +147,10 @@ The site and the brief disagree in these places. The recommendation follows the 
 
 | # | Topic | Brief | Site today | Recommendation |
 | --- | --- | --- | --- | --- |
-| 1 | Currency | `$XX / hr` | ৳ | Use `$`. Set new sample prices; don't just swap the symbol |
+| 1 | Currency | `$XX / hr` | `$`, with new sample prices | Done |
 | 2 | Booking | "Book Instantly", but saved as Pending | Host approves each request | Keep host approval. Say clearly that the booking is Pending until the host confirms |
-| 3 | Edit address | `/studios/edit/[id]` | `/my-listings/[id]/edit` | Use the brief's address and redirect the old one |
-| 4 | Removing a studio | Delete, after a confirmation | Archive | Add Delete. Keep Pause and Archive as extras |
+| 3 | Edit address | `/studios/edit/[id]` | The same. The old address leads there | Done |
+| 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive | Done |
 | 5 | Cancelling | Pending bookings | Pending and confirmed | Keep both. The brief doesn't rule it out |
 | 6 | What blocks a time slot | Confirmed bookings only | Pending and confirmed | Follow the brief: only confirmed bookings block a slot |
 | 7 | Dashboard | In the avatar menu | Left out on purpose (README) | Add a small `/dashboard` with counts and links to listings, bookings and requests |
@@ -180,7 +180,7 @@ These apply to both the site and the server. The server has the final say.
 | Pending, date has passed | Expired | Worked out from the date, not saved |
 | Confirmed, date has passed | Completed | Worked out from the date, not saved |
 
-**Deleting a studio (proposed, not in the brief):** block it while there are upcoming confirmed bookings. Otherwise delete it and cancel its pending requests.
+**Deleting a studio:** not possible while it has upcoming confirmed bookings. Otherwise it is deleted with its reviews, and its pending requests are cancelled.
 
 ## Data to store in MongoDB
 
@@ -217,12 +217,9 @@ All of these were reproduced in a browser. Fixed ones are removed from the list;
 | # | What happens | Where |
 | --- | --- | --- |
 | 3 | A newly created account can't cancel its sample bookings | Sample booking ids repeat between accounts in [store.ts](src/lib/demo/store.ts) |
-| 4 | Published studios never appear in Explore | [studios-browser.tsx](src/components/studio/studios-browser.tsx) lists only the sample studios |
-| 5 | The "Available on" filter changes nothing | Same file. The date is never used |
 | 6 | Times that have already passed today can be booked | [schedule.ts](src/lib/schedule.ts) never checks the current time |
 | 7 | Choosing a long duration can hide the duration picker, leaving no way back | [booking-panel.tsx](src/components/booking/booking-panel.tsx) |
 | 8 | Photo links from most websites break the page or don't load | [next.config.ts](next.config.ts) allows only two image hosts |
-| 9 | Anyone with the link can open a draft studio | [store-studio-detail.tsx](src/components/studio/store-studio-detail.tsx) doesn't check the status |
 
 Small visual issues: page titles end with "— StudioSpace" twice, the studio page breadcrumb sits too far left, and the phone menu shows two close buttons on top of each other.
 
@@ -230,9 +227,9 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Fix the bugs that will stay:** 5, 6, 7 and 9. Bugs 3 and 4 go away once real data replaces the samples, and bug 8 is fixed with image upload.
+1. **Fix the bugs that will stay:** 6 and 7. Bug 3 goes away once real bookings replace the samples, and bug 8 is fixed with image upload.
 2. **Finish login:** done. Google login only needs its keys.
-3. **Move studios to the server:** add, list, view, update and delete, plus image upload.
+3. **Move studios to the server:** done, except image upload.
 4. **Move bookings to the server:** including the double-booking check.
 5. **Add the missing parts:** hero slider, 6 featured studios, footer items, dashboard, host guarantee, 404 illustration.
 6. **Add the dark theme.**

@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import type { Studio } from "@/lib/types";
+import type { Studio, StudioPage } from "@/lib/types";
 import { CATEGORY_META, CANCELLATION_POLICY_LABEL } from "@/lib/constants";
-import { formatBDT } from "@/lib/format";
-import { reviewsForStudio } from "@/lib/demo/studios";
+import { formatDate, formatMoney, formatMonth, formatTime, pluralize } from "@/lib/format";
+import { Avatar } from "@/components/avatar";
 import { Gallery } from "@/components/studio/gallery";
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { SimilarStudios } from "@/components/studio/similar-studios";
@@ -11,21 +13,16 @@ import { FavoriteButton } from "@/components/studio/favorite-button";
 import { StarRow } from "@/components/status";
 import { Reveal } from "@/components/reveal";
 
-/**
- * Full studio details. Server-rendered for seed listings; the same tree is
- * reused client-side for listings saved in the demo store.
- */
-export function StudioDetailContent({ studio }: { studio: Studio }) {
+export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
   const meta = CATEGORY_META[studio.category];
   const specs = [
     { label: "Studio type", value: meta.label },
-    { label: "Capacity", value: `Up to ${studio.capacity} people` },
-    { label: "Size", value: `${studio.sizeSqft.toLocaleString()} sq. ft.` },
-    { label: "Minimum booking", value: `${studio.minHours} hours` },
-    { label: "Hourly rate", value: `${formatBDT(studio.hourlyRate)}` },
-    { label: "Security deposit", value: `${formatBDT(studio.securityDeposit)}` },
+    { label: "Capacity", value: `Up to ${pluralize(studio.capacity, "person", "people")}` },
+    { label: "Size", value: `${studio.sizeSqft.toLocaleString("en-US")} sq. ft.` },
+    { label: "Minimum booking", value: pluralize(studio.minHours, "hour") },
+    { label: "Hourly rate", value: `${formatMoney(studio.hourlyRate)} / hr` },
+    { label: "Security deposit", value: formatMoney(studio.securityDeposit) },
   ];
-  const reviews = reviewsForStudio(studio.id);
 
   const weeklyRows = (
     <table>
@@ -111,7 +108,7 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                   <span className="font-semibold text-neutral-950">
                     {studio.rating.toFixed(1)}
                   </span>
-                  <span>({studio.reviewCount} reviews)</span>
+                  <span>({pluralize(studio.reviewCount, "review")})</span>
                 </span>
               ) : (
                 <span className="text-neutral-500">No reviews yet</span>
@@ -131,22 +128,9 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                   A blank canvas for your best ideas.
                 </h2>
                 <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-neutral-700">
-                  {studio.description.split("\n\n").map((para, i) => (
+                  {studio.description.split(/\n\s*\n/).map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
-                </div>
-                <div className="mt-2">
-                  <h3 className="text-[15px] font-semibold text-neutral-950">
-                    What makes this space special?
-                  </h3>
-                  <ul className="mt-3 flex max-w-2xl flex-col gap-2 text-sm text-neutral-700">
-                    {studio.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-orange" aria-hidden />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </section>
             </SectionBlock>
@@ -188,19 +172,19 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                   Meet your host.
                 </h2>
                 <div className="flex max-w-2xl items-start gap-5">
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-neutral-950 font-display text-lg font-bold text-brand-canvas">
-                    {initials(studio.host.name)}
-                  </span>
-                  <div className="flex flex-col gap-1.5">
+                  <Avatar name={host.name} image={host.image} className="size-14 text-lg" />
+                  <div className="flex min-w-0 flex-col gap-1.5">
                     <p className="font-display text-lg font-bold tracking-[-0.02em] text-neutral-950">
-                      {studio.host.name}
+                      {host.name}
                     </p>
                     <p className="text-sm text-neutral-600">
-                      Studio owner · Member since {studio.host.memberSince}
+                      Studio owner · Member since {formatMonth(host.memberSince)}
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-neutral-700">
-                      {studio.host.bio}
-                    </p>
+                    {host.bio ? (
+                      <p className="mt-1 break-words text-sm leading-relaxed text-neutral-700">
+                        {host.bio}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
               </section>
@@ -234,7 +218,7 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                     ) : (
                       <ul className="flex flex-col gap-1 text-neutral-700">
                         {studio.unavailableDates.slice(0, 5).map((d) => (
-                          <li key={d}>{prettyDate(d)}</li>
+                          <li key={d}>{formatDate(d)}</li>
                         ))}
                         {studio.unavailableDates.length > 5 ? (
                           <li className="text-neutral-500">And {studio.unavailableDates.length - 5} more dates…</li>
@@ -257,8 +241,8 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                       Creators have been here.
                     </h2>
                     <p className="max-w-xl text-sm text-neutral-700">
-                      Sample experiences from demo bookings — shown for design
-                      review, presented as fictional content.
+                      These are sample reviews, written to show what this part
+                      looks like.
                     </p>
                   </div>
                   <ul className="flex flex-col gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200">
@@ -271,7 +255,7 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
                         <p className="text-sm text-neutral-600">
                           <span className="font-semibold text-neutral-950">{r.author}</span>
                           {" · "}
-                          {r.context} · {r.date}
+                          {r.context} · {formatDate(r.date)}
                         </p>
                       </li>
                     ))}
@@ -286,6 +270,7 @@ export function StudioDetailContent({ studio }: { studio: Studio }) {
             <div className="lg:sticky lg:top-28">
               <BookingPanel
                 studio={studio}
+                hostName={host.name}
                 weeklyHours={weeklyRows}
                 unavailableDates={studio.unavailableDates}
               />
@@ -306,6 +291,7 @@ function SectionBlock({ children }: { children: React.ReactNode }) {
 }
 
 function ChipRows({ label, items }: { label: string; items: string[] }) {
+  if (items.length === 0) return null;
   return (
     <div>
       <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
@@ -325,38 +311,14 @@ function ChipRows({ label, items }: { label: string; items: string[] }) {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p.charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
 function openDays(studio: Studio) {
   const names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const rows: Array<{ day: string; open: string; close: string }> = [];
   for (const [dayStr, hours] of Object.entries(studio.weeklyHours)) {
     const idx = Number(dayStr);
     if (!hours) continue;
-    rows.push({ day: names[idx], open: fmtTime(hours.open), close: fmtTime(hours.close) });
+    rows.push({ day: names[idx], open: formatTime(hours.open), close: formatTime(hours.close) });
   }
   const ordered = [1, 2, 3, 4, 5, 6, 0];
   return rows.sort((a, b) => ordered.indexOf(names.indexOf(a.day)) - ordered.indexOf(names.indexOf(b.day)));
-}
-
-function fmtTime(hhmm: string) {
-  const [h] = hhmm.split(":").map(Number);
-  const suffix = h >= 12 ? "PM" : "AM";
-  const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour} ${suffix}`;
-}
-
-function prettyDate(iso: string) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
 }

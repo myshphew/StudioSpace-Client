@@ -6,7 +6,7 @@ import { MyListingsContent } from "@/components/host/my-listings-content";
 
 export const metadata = {
   title: "My Listings — StudioSpace",
-  description: "Every studio you've listed — drafts, published rooms and everything between.",
+  description: "Every studio you've added, from drafts to published rooms.",
 };
 
 export default function MyListingsPage() {
@@ -16,7 +16,7 @@ export default function MyListingsPage() {
         <PageHeader
           eyebrow="Hosting"
           title="My Listings."
-          description="Your rooms, in whatever state they're in. Publish, pause, edit — the space stays yours."
+          description="All your studios in one place. Publish, update, pause or delete them here."
           className="max-w-2xl"
         />
         <Button asChild size="lg" className="hidden sm:inline-flex">

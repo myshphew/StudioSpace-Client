@@ -35,7 +35,7 @@ Payment is deliberately not part of the demo: pricing is shown in **৳ (BDT)** 
 | --- | --- |
 | Public | `/`, `/studios`, `/studios/[id]`, `/how-it-works`, `/about`, `/contact`, `/faq`, `/terms`, `/privacy` |
 | Guest only | `/login`, `/register` |
-| Signed in | `/profile`, `/my-bookings`, `/favorites`, `/add-studio`, `/my-listings`, `/my-listings/[id]/edit`, `/my-listings/[id]/bookings`, `/my-listings/requests` |
+| Signed in | `/profile`, `/my-bookings`, `/favorites`, `/add-studio`, `/my-listings`, `/studios/edit/[id]`, `/my-listings/[id]/bookings`, `/my-listings/requests` |
 | System | not-found (inline 404 inside studio detail), `error.tsx`, `loading.tsx` |
 
 Password reset and email verification are left out on purpose.

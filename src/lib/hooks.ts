@@ -1,104 +1,28 @@
 "use client";
 
-import { useSyncExternalStore, useMemo } from "react";
+import { useSyncExternalStore } from "react";
 import * as store from "@/lib/demo/store";
 import type { DemoData } from "@/lib/demo/store";
-import type { Studio } from "@/lib/types";
-import { availabilityLabel } from "@/lib/schedule";
+import { todayISO } from "@/lib/format";
 
 /**
  * Read the demo data store with SSR-safe semantics: prerender/first paint see
  * the empty snapshot, and real persisted values replace it after hydration.
  */
 export function useDemoData(): DemoData {
-  return useSyncExternalStore(
-    store.subscribe,
-    store.getSnapshot,
-    getServerDataSnapshot,
-  );
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, () => store.EMPTY_DATA);
 }
-
-const EMPTY: DemoData = {
-  bookings: [],
-  listings: [],
-  favorites: {},
-  seededFor: [],
-  bookingSeq: 0,
-};
-
-function getServerDataSnapshot(): DemoData {
-  return EMPTY;
-}
-
-/* ------------------------------------------------------------------ */
-/* mounted flag                                                        */
-/* ------------------------------------------------------------------ */
 
 /**
- * Tiny external store that flips from `false` (server snapshot) to `true`
- * after mount. Components use it to defer date-dependent work (like
- * availability labels) to the client without setState-in-effect or
- * hydration mismatches, and it survives the Cache Components prerender
- * guard because nothing time-dependent runs during prerender.
+ * Today in Dhaka as `yyyy-mm-dd`, or "" until the page runs in the browser.
+ * Pages are built ahead of time, when "today" would soon be the wrong day.
  */
-
-let isMounted = false;
-const mountedListeners = new Set<() => void>();
-
-function subscribeMounted(fn: () => void) {
-  mountedListeners.add(fn);
-  if (!isMounted) {
-    isMounted = true;
-    queueMicrotask(() => {
-      for (const listener of mountedListeners) listener();
-    });
-  }
-  return () => {
-    mountedListeners.delete(fn);
-  };
+export function useToday() {
+  return useSyncExternalStore(watchDay, todayISO, () => "");
 }
 
-function getMountedSnapshot(): boolean {
-  return isMounted;
-}
-
-function getMountedServerSnapshot(): boolean {
-  return false;
-}
-
-export function useMounted(): boolean {
-  return useSyncExternalStore(
-    subscribeMounted,
-    getMountedSnapshot,
-    getMountedServerSnapshot,
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* availability labels                                                 */
-/* ------------------------------------------------------------------ */
-
-type AvailabilityLabel = "available" | "limited" | "check";
-
-const NO_LABELS: Record<string, AvailabilityLabel> = {};
-
-/**
- * Availability labels ("Available" / "Limited availability" / "Check
- * availability") are date-dependent, so they resolve only on the client —
- * the fallback map keeps prerender and hydration paints label-free.
- */
-export function useAvailabilityFor(
-  studios: Studio[],
-): Record<string, AvailabilityLabel> {
-  const mounted = useMounted();
-  const bookings = useDemoData().bookings;
-
-  return useMemo(() => {
-    if (!mounted) return NO_LABELS;
-    const next: Record<string, AvailabilityLabel> = {};
-    for (const studio of studios) {
-      next[studio.id] = availabilityLabel(studio, bookings);
-    }
-    return next;
-  }, [studios, bookings, mounted]);
+/** Looks at the clock every minute, for pages left open past midnight. */
+function watchDay(onChange: () => void) {
+  const timer = setInterval(onChange, 60_000);
+  return () => clearInterval(timer);
 }

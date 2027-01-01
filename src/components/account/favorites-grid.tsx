@@ -1,32 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import useSWR from "swr";
 import { useSession } from "@/lib/auth/session";
-import { SEED_STUDIOS } from "@/lib/demo/studios";
-import { useDemoData, useAvailabilityFor } from "@/lib/hooks";
+import { useDemoData } from "@/lib/hooks";
+import { pluralize } from "@/lib/format";
+import type { StudioList } from "@/lib/types";
 import { EmptyState } from "@/components/empty-state";
+import { LoadError } from "@/components/load-error";
+import { StudioGrid } from "@/components/studio/studio-grid";
 import { Button } from "@/components/ui/button";
-import { StudioCard } from "@/components/studio/studio-card";
 
 export function FavoritesGrid() {
-  const { user, ready } = useSession();
-  const data = useDemoData();
+  const { user } = useSession();
+  const saved = useDemoData().favorites[user?.id ?? ""] ?? [];
+  const { data, error, mutate } = useSWR<StudioList>("/studios?limit=48");
+  const favorites = data?.studios.filter((studio) => saved.includes(studio.id));
 
-  // Pure derivation: seed studios + own listings, filtered by the
-  // subscribed favorites map. Computed before the gate below so the
-  // availability hook stays unconditionally called.
-  const favoriteIds = new Set(user ? (data.favorites[user.id] ?? []) : []);
-  const favorites = [...SEED_STUDIOS, ...data.listings].filter((s) =>
-    favoriteIds.has(s.id),
-  );
+  if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
 
-  const availability = useAvailabilityFor(favorites);
-
-  if (!user || !ready) return null;
-
-  if (!user || !ready) return null;
-
-  if (favorites.length === 0) {
+  if (saved.length === 0 || favorites?.length === 0) {
     return (
       <EmptyState
         title="Nothing saved yet."
@@ -43,18 +36,9 @@ export function FavoritesGrid() {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm font-medium text-neutral-600" aria-live="polite">
-        {favorites.length} {favorites.length === 1 ? "space" : "spaces"} saved
+        {favorites ? `${pluralize(favorites.length, "space")} saved` : " "}
       </p>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {favorites.map((studio, i) => (
-          <StudioCard
-            key={studio.id}
-            studio={studio}
-            availability={availability[studio.id] ?? "check"}
-            priority={i < 3}
-          />
-        ))}
-      </div>
+      <StudioGrid studios={favorites} priority={3} />
     </div>
   );
 }

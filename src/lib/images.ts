@@ -20,3 +20,12 @@ export function isAllowedImage(value: string) {
   const url = new URL(value);
   return url.protocol === "https:" && !url.port && IMAGE_HOSTS.includes(url.hostname);
 }
+
+/** A smaller copy where the website can make one, for previews. */
+export function smallPhoto(link: string, width = 480) {
+  if (!URL.canParse(link)) return link;
+  const url = new URL(link);
+  if (url.hostname !== "images.unsplash.com") return link;
+  url.searchParams.set("w", String(width));
+  return url.href;
+}
