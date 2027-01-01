@@ -9,6 +9,7 @@ import { useSession } from "@/lib/auth/session";
 import { useDemoData } from "@/lib/hooks";
 import { IMAGE_HOST_HINT, isAllowedImage } from "@/lib/images";
 import { Avatar } from "@/components/avatar";
+import { PhotoUpload } from "@/components/photo-upload";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/input";
 
@@ -99,7 +100,11 @@ function ProfileForm({ user }: { user: User }) {
       ) : null}
 
       <div className="flex items-center gap-5">
-        <Avatar name={user.name} image={user.image} className="size-16 text-xl" />
+        <Avatar
+          name={user.name}
+          image={isAllowedImage(form.image) || form.image === user.image ? form.image : null}
+          className="size-16 text-xl"
+        />
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="break-words font-display text-lg font-bold tracking-[-0.02em] text-neutral-950">
             {user.name}
@@ -122,6 +127,17 @@ function ProfileForm({ user }: { user: User }) {
       <Field label="Email address" htmlFor="profile-email" hint="You log in with this email. It can't be changed yet.">
         <Input id="profile-email" value={user.email} disabled readOnly />
       </Field>
+
+      <div className="flex flex-col gap-2">
+        <p className="text-[13px] font-medium text-neutral-800">Profile photo</p>
+        <PhotoUpload
+          id="profile-upload"
+          onUploaded={(image) => {
+            patch({ image });
+            toast.success("Photo uploaded.", { description: "Save your profile to use it." });
+          }}
+        />
+      </div>
 
       <Field label="Photo URL" htmlFor="profile-image" error={errors.image} hint={IMAGE_HOST_HINT}>
         <Input

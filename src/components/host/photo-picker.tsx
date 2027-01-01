@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ImageIcon, X } from "lucide-react";
+import { PhotoUpload } from "@/components/photo-upload";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { IMAGE_HOST_HINT, isAllowedImage, smallPhoto } from "@/lib/images";
@@ -107,8 +108,10 @@ export function PhotoPicker({
         </ul>
       ) : null}
 
+      <PhotoUpload id="photo-upload" room={MAX_PHOTOS - value.length} onUploaded={add} />
+
       <Field
-        label="Add a photo by link"
+        label="Or add a photo by link"
         htmlFor="photo-link"
         error={linkError}
         hint={IMAGE_HOST_HINT}
