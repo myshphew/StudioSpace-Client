@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Logo } from "@/components/logo";
+import { ThemeButton } from "@/components/theme-button";
 import { IMG } from "@/lib/photos";
 
 export default function AuthLayout({
@@ -46,6 +47,15 @@ export default function AuthLayout({
 
       {/* Form side */}
       <main id="main" className="flex flex-1 flex-col bg-page">
+        <div className="container-page flex items-center justify-between pt-8 sm:pt-12">
+          <Link
+            href="/"
+            className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+          >
+            ← Back home
+          </Link>
+          <ThemeButton className="-mr-2.5" />
+        </div>
         {children}
       </main>
     </div>

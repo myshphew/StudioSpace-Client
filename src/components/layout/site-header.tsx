@@ -19,6 +19,7 @@ import { MAIN_LINKS, MORE_LINKS } from "@/lib/account-links";
 import { useSession } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { ThemeButton } from "@/components/theme-button";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -88,6 +89,7 @@ export function SiteHeader() {
               List your space
             </Button>
           </Link>
+          <ThemeButton className="hidden lg:flex" />
           {user ? (
             <ProfileMenu />
           ) : !ready && !error ? (

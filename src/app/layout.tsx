@@ -3,6 +3,7 @@ import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { PAGE_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
 const satoshi = localFont({
   src: [
@@ -46,15 +47,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F4EE",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: PAGE_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: PAGE_COLOR.dark },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
+      // The script below sets the theme before React starts.
+      suppressHydrationWarning
       className={`${satoshi.variable} ${instrumentSans.variable} ${instrumentSerif.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body suppressHydrationWarning className="min-h-dvh bg-page text-ink">
         <Providers>{children}</Providers>
       </body>

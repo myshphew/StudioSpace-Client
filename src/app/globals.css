@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   /* Brand */
   --color-brand-charcoal: #111111;
@@ -70,6 +72,7 @@
 }
 
 /* Dark sections look the same in both themes, so they always use these values. */
+[data-theme="dark"],
 .dark-section {
   --color-page: #141412;
   --color-surface: #1d1d1a;
@@ -96,6 +99,11 @@
   --shadow-dropdown: 0 12px 36px rgb(0 0 0 / 0.5);
   --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
   --shimmer: rgb(255 255 255 / 0.06);
+}
+
+[data-theme="dark"] {
+  --color-night: #0c0c0b;
+  color-scheme: dark;
 }
 
 .dark-section {

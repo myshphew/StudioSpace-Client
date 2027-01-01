@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import { DataProvider } from "@/components/data-provider";
 import { SessionProvider } from "@/lib/auth/session";
+import { watchTheme } from "@/lib/theme";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -14,6 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(clearOldDemoData, []);
+  useLayoutEffect(watchTheme, []);
 
   return (
     <DataProvider>

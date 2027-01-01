@@ -16,6 +16,7 @@ import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
 import { MAIN_LINKS, MORE_LINKS } from "@/lib/account-links";
 import { useSession } from "@/lib/auth/session";
+import { ThemeButton } from "@/components/theme-button";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -63,6 +64,7 @@ export function MobileNav() {
               </Link>
             </DialogClose>
             <div className="flex items-center gap-1">
+              <ThemeButton />
               <DialogClose asChild>
                 <button
                   className="flex size-9 items-center justify-center rounded-xs text-body hover:bg-quiet"

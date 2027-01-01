@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/forms/login-form";
 import { AuthLink, AuthLinkLook } from "@/components/forms/auth-link";
@@ -12,14 +11,7 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <GuestOnly>
-      <div className="container-page flex flex-1 flex-col py-10 sm:py-14">
-        <Link
-          href="/"
-          className="w-fit text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
-        >
-          ← Back home
-        </Link>
-
+      <div className="container-page flex flex-1 flex-col pb-10 sm:pb-14">
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
           <header className="flex flex-col gap-4">
             <p className="eyebrow">Welcome back</p>
