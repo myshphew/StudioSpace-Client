@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata = {
-  title: "FAQ — StudioSpace",
+  title: "FAQ",
   description:
     "Answers to common questions about finding and booking creative spaces, hosting your studio, requests, approvals and payments.",
 };

@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/section";
 import { FavoritesGrid } from "@/components/account/favorites-grid";
 
 export const metadata = {
-  title: "Favorites — StudioSpace",
+  title: "Favorites",
   description: "The studios you've saved for later.",
 };
 

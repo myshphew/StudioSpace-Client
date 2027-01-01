@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/section";
 import { ContactForm } from "@/components/forms/contact-form";
 
 export const metadata = {
-  title: "Contact — StudioSpace",
+  title: "Contact",
   description: "Questions about a space, hosting or partnerships? Write to the StudioSpace team.",
 };
 

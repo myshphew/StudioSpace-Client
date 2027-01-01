@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/photos";
 
 export const metadata = {
-  title: "About — StudioSpace",
+  title: "About",
   description:
     "StudioSpace is a peer-to-peer creative workspace marketplace, started in Dhaka to put inspiring, bookable spaces within reach of every creator.",
 };

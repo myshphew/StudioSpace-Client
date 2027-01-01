@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/section";
 
 export const metadata = {
-  title: "Terms & Conditions — StudioSpace",
+  title: "Terms & Conditions",
   description:
     "The plain-language terms that govern using StudioSpace — accounts, listings, bookings, conduct and everything in between.",
 };

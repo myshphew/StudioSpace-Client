@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/section";
 import { AddStudioWizard } from "@/components/host/add-studio-wizard";
 
 export const metadata = {
-  title: "List Your Space — StudioSpace",
+  title: "List Your Space",
   description:
     "Add your studio in five short steps — basics, pricing, photos, availability and a final review.",
 };

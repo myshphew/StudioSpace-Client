@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { MyListingsContent } from "@/components/host/my-listings-content";
 
 export const metadata = {
-  title: "My Studio Listings — StudioSpace",
+  title: "My Studio Listings",
   description: "Every studio you've added, from drafts to published rooms.",
 };
 

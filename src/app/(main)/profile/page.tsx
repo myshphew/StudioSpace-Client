@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/section";
 import { ProfileContent } from "@/components/account/profile-content";
 
 export const metadata = {
-  title: "My Profile — StudioSpace",
+  title: "My Profile",
   description: "Your name, location and bio as they appear across StudioSpace.",
 };
 
