@@ -33,8 +33,10 @@ function DialogContent({
     <DialogPrimitive.Portal>
       <DialogOverlay />
       <DialogPrimitive.Content
+        // Lets long dialogs scroll by themselves. See providers.tsx.
+        data-lenis-prevent
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-neutral-200 bg-neutral-50 p-6 shadow-dropdown outline-none data-[state=open]:anim-pop sm:max-w-xl",
+          "fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-neutral-200 bg-neutral-50 p-6 shadow-dropdown outline-none data-[state=open]:anim-pop sm:max-w-xl",
           className,
         )}
         {...props}
