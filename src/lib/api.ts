@@ -1,0 +1,52 @@
+/**
+ * Talks to the StudioSpace server. next.config.ts passes /api on to it, so the
+ * login cookies go along by themselves.
+ */
+
+/** Something went wrong. `message` is ready to show to the person. */
+export class ApiError extends Error {
+  constructor(
+    /** The server's answer, or 0 when it couldn't be reached. */
+    readonly status: number,
+    message: string,
+    /** Problems with single form fields, by field name. */
+    readonly fields: Record<string, string> = {},
+  ) {
+    super(message);
+  }
+}
+
+const UNREACHABLE = "We can't reach StudioSpace right now. Check your connection and try again.";
+
+export async function api<T>(
+  path: string,
+  options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown } = {},
+): Promise<T> {
+  let res: Response;
+  let data: unknown;
+  try {
+    res = await fetch(`/api${path}`, {
+      method: options.method ?? "GET",
+      headers: options.body === undefined ? undefined : { "content-type": "application/json" },
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+    // The server always answers in JSON. Anything else means it isn't running.
+    data = await res.json();
+  } catch {
+    throw new ApiError(0, UNREACHABLE);
+  }
+  if (!res.ok) {
+    const problem = data as { error?: string; message?: string; fields?: Record<string, string> };
+    throw new ApiError(
+      res.status,
+      problem?.error ?? problem?.message ?? "Something went wrong. Please try again.",
+      problem?.fields,
+    );
+  }
+  return data as T;
+}
+
+/** The words to show for any error. */
+export function errorMessage(error: unknown) {
+  return error instanceof ApiError ? error.message : "Something went wrong. Please try again.";
+}
