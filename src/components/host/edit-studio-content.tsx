@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { X, ImageIcon } from "lucide-react";
-import type { Studio, WeeklyHours } from "@/lib/types";
+import type { WeeklyHours } from "@/lib/types";
 import { AMENITIES_LIBRARY, CATEGORY_META, CATEGORY_ORDER, EQUIPMENT_PRESETS, LISTING_STATUS_META } from "@/lib/constants";
 import { IMG } from "@/lib/demo/images";
 import { useSession } from "@/lib/auth/session";
@@ -34,7 +34,7 @@ const SAMPLE_ADDITIONS = [
 ];
 
 type Editable = Pick<
-  Studio,
+  OwnedStudio,
   | "name"
   | "category"
   | "area"
@@ -244,7 +244,7 @@ function ListingForm({ listing }: { listing: OwnedStudio }) {
           Pricing
         </h2>
         <div className="grid gap-6 sm:grid-cols-2">
-          <Field label="Hourly rate (৳)" htmlFor="e-rate">
+          <Field label="Hourly rate ($)" htmlFor="e-rate">
             <Input
               id="e-rate"
               type="number"
@@ -253,7 +253,7 @@ function ListingForm({ listing }: { listing: OwnedStudio }) {
               onChange={(e) => patch({ hourlyRate: Number(e.target.value) })}
             />
           </Field>
-          <Field label="Security deposit (৳)" htmlFor="e-deposit">
+          <Field label="Security deposit ($)" htmlFor="e-deposit">
             <Input
               id="e-deposit"
               type="number"

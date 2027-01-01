@@ -8,9 +8,9 @@ import { CalendarDays, Clock8, Hourglass, Info } from "lucide-react";
 import type { Studio, Booking } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
-import { useDemoData, useMounted } from "@/lib/hooks";
+import { useDemoData, useToday } from "@/lib/hooks";
 import { getSlotsForDate, hoursForDate, nextOpenDay } from "@/lib/schedule";
-import { addHours, formatBDT, formatShortDate, formatTime } from "@/lib/format";
+import { addHours, formatMoney, formatShortDate, formatTime } from "@/lib/format";
 import { MonthCalendar } from "@/components/booking/month-calendar";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,17 +29,19 @@ type Stage = { kind: "idle" } | { kind: "success"; booking: Booking };
 
 export function BookingPanel({
   studio,
+  hostName,
   weeklyHours,
   unavailableDates,
 }: {
   studio: Studio;
+  hostName: string;
   weeklyHours: React.ReactNode;
   unavailableDates: string[];
 }) {
   const { user, ready } = useSession();
   const router = useRouter();
   const data = useDemoData();
-  const mounted = useMounted();
+  const today = useToday();
   const [date, setDate] = useState<string | null>(null);
   const [start, setStart] = useState<string | null>(null);
   const [hours, setHours] = useState<number>(Math.max(1, studio.minHours));
@@ -49,7 +51,7 @@ export function BookingPanel({
 
   // Everything below is derived — no setState-in-effect loops. The calendar
   // preselects the next open day once the client is mounted (demo aside).
-  const selectedDate = mounted && !date ? (nextOpenDay(studio) ?? null) : date;
+  const selectedDate = today && !date ? nextOpenDay(studio) : date;
 
   const durationOptions = useMemo(() => {
     if (!selectedDate || !start) return [];
@@ -101,7 +103,7 @@ export function BookingPanel({
           Your creative plans are in motion.
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-          Your request has been sent to {studio.host.name}. You&rsquo;ll see an
+          Your request has been sent to {hostName}. You&rsquo;ll see an
           update here once the host responds.
         </p>
         <dl className="mt-5 flex flex-col gap-3 border-t border-neutral-200 pt-5 text-sm">
@@ -113,7 +115,7 @@ export function BookingPanel({
           <Row label="Studio">{studio.name}</Row>
           <Row label="Date">{formatShortDate(b.date)}</Row>
           <Row label="Time">{endLabel(b.start, b.hours)}</Row>
-          <Row label="Estimated total">{formatBDT(b.total)}</Row>
+          <Row label="Estimated total">{formatMoney(b.total)}</Row>
         </dl>
         <div className="mt-6 flex flex-col gap-2.5">
           <Button asChild className="w-full">
@@ -135,12 +137,12 @@ export function BookingPanel({
       <aside className="flex flex-col gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-6 shadow-card sm:p-7">
         <div className="flex flex-col gap-1">
           <p className="font-display text-xl font-bold tracking-[-0.025em] text-neutral-950">
-            {formatBDT(studio.hourlyRate)}{" "}
-            <span className="text-sm font-medium text-neutral-600">/ hour</span>
+            {formatMoney(studio.hourlyRate)}{" "}
+            <span className="text-sm font-medium text-neutral-600">/ hr</span>
           </p>
           {studio.securityDeposit > 0 ? (
             <p className="text-xs text-neutral-600">
-              Plus a {formatBDT(studio.securityDeposit)} security deposit
+              Plus a {formatMoney(studio.securityDeposit)} security deposit
             </p>
           ) : null}
         </div>
@@ -232,16 +234,16 @@ export function BookingPanel({
         </div>
 
         <dl className="flex flex-col gap-3 border-y border-neutral-200 py-4 text-sm">
-          <Row label={`${selectedHours} ${selectedHours === 1 ? "hour" : "hours"} × ${formatBDT(studio.hourlyRate)}`}>
-            {formatBDT(selectedStart ? subtotal : studio.minHours * studio.hourlyRate)}
+          <Row label={`${selectedHours} ${selectedHours === 1 ? "hour" : "hours"} × ${formatMoney(studio.hourlyRate)}`}>
+            {formatMoney(selectedStart ? subtotal : studio.minHours * studio.hourlyRate)}
           </Row>
           <Row label="Security deposit">
-            <span className="text-neutral-600">{formatBDT(studio.securityDeposit)}</span>
+            <span className="text-neutral-600">{formatMoney(studio.securityDeposit)}</span>
           </Row>
           <div className="flex items-center justify-between pt-1">
             <dt className="font-display text-base font-bold text-neutral-950">Estimated total</dt>
             <dd className="font-display text-lg font-bold text-neutral-950">
-              {selectedStart ? formatBDT(total) : formatBDT(studio.minHours * studio.hourlyRate)}
+              {selectedStart ? formatMoney(total) : formatMoney(studio.minHours * studio.hourlyRate)}
             </dd>
           </div>
         </dl>
@@ -256,9 +258,15 @@ export function BookingPanel({
           ) : null}
         </div>
 
+        {studio.status !== "active" ? (
+          <p className="rounded-sm bg-neutral-100 p-3 text-sm text-neutral-800">
+            This studio isn&rsquo;t taking booking requests right now.
+          </p>
+        ) : null}
+
         <Button
           size="lg"
-          disabled={!selectedDate || !selectedStart}
+          disabled={studio.status !== "active" || !selectedDate || !selectedStart}
           onClick={() => {
             if (!ready || !user) {
               toast("Log in to request this booking", {
@@ -267,7 +275,7 @@ export function BookingPanel({
               router.push(`/login?next=/studios/${studio.id}`);
               return;
             }
-            if (store.isOwnedBy(studio.id, user.id)) {
+            if (studio.ownerId === user.id) {
               toast.error("You can't book your own studio.");
               return;
             }
@@ -293,7 +301,7 @@ export function BookingPanel({
       <RequestDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        studio={studio}
+        hostName={hostName}
         date={selectedDate}
         start={selectedStart}
         hours={selectedHours}
@@ -302,19 +310,18 @@ export function BookingPanel({
         onSubmit={() => {
           if (!user || !selectedDate || !selectedStart) return;
           const input = {
-            studioId: studio.id,
             date: selectedDate,
             start: selectedStart,
             hours: selectedHours,
             message: message.trim() || undefined,
           };
-          const result = store.createBooking(input, user);
+          const result = store.createBooking(input, studio, user);
           if (result.ok) {
             setDialogOpen(false);
             setStage({ kind: "success", booking: result.booking });
             setMessage("");
             toast.success("Booking request sent.", {
-              description: `${studio.host.name} will review your preferred time.`,
+              description: `${hostName} will review your preferred time.`,
             });
           } else {
             toast.error(result.error);
@@ -348,7 +355,7 @@ function Row({ label, children }: { label: React.ReactNode; children: React.Reac
 function RequestDialog(props: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  studio: Studio;
+  hostName: string;
   date: string | null;
   start: string | null;
   hours: number;
@@ -362,7 +369,7 @@ function RequestDialog(props: {
         <DialogHeader>
           <DialogTitle>Almost time to create.</DialogTitle>
           <DialogDescription id="request-dialog-desc">
-            Send your request to {props.studio.host.name}. The host will review
+            Send your request to {props.hostName}. The host will review
             your preferred time and respond to your booking request.
           </DialogDescription>
         </DialogHeader>

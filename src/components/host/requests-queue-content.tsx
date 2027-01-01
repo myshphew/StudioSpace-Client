@@ -28,11 +28,8 @@ export function RequestsQueueContent() {
 
   // Pure derivations from the subscribed snapshot — newest first, like the
   // store getter this replaces.
-  const ownedIds = new Set(
-    data.listings.filter((l) => l.ownerId === user.id).map((l) => l.id),
-  );
   const requests = data.bookings
-    .filter((b) => ownedIds.has(b.studioId))
+    .filter((b) => b.hostId === user.id)
     .sort((a, b) => b.createdAt - a.createdAt);
 
   if (!user || !ready) return null;

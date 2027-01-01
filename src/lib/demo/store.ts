@@ -17,15 +17,15 @@ import type {
   Studio,
   User,
 } from "@/lib/types";
-import { FICTIONAL_CREATORS, SEED_STUDIOS } from "@/lib/demo/studios";
+import { FICTIONAL_CREATORS, SEED_STUDIOS, type DemoStudio } from "@/lib/demo/studios";
 import { addDaysISO, minutesOf, todayISO } from "@/lib/format";
 import { hasOverlap } from "@/lib/schedule";
 
-const STORAGE_KEY = "studiospace.demo.v2";
+const STORAGE_KEY = "studiospace.demo.v3";
 /** Earlier versions kept accounts here, with readable passwords. Clear them. */
-const OLD_KEYS = ["studiospace.demo.v1", "studiospace.demo.session.v1"];
+const OLD_KEYS = ["studiospace.demo.v1", "studiospace.demo.v2", "studiospace.demo.session.v1"];
 
-export interface OwnedStudio extends Studio {
+export interface OwnedStudio extends DemoStudio {
   ownerId: string;
 }
 
@@ -37,7 +37,7 @@ export interface DemoData {
   bookingSeq: number;
 }
 
-const EMPTY_DATA: DemoData = {
+export const EMPTY_DATA: DemoData = {
   bookings: [],
   listings: [],
   favorites: {},
@@ -92,13 +92,6 @@ export function getSnapshot(): DemoData {
   return data;
 }
 
-/** Shallow copy without one key — keeps type narrowing lint-clean. */
-function omitKey<T extends object, K extends keyof T>(obj: T, key: K): Omit<T, K> {
-  const copy = { ...obj };
-  delete copy[key];
-  return copy;
-}
-
 /* ------------------------------------------------------------------ */
 /* demo content seeding                                                */
 /* ------------------------------------------------------------------ */
@@ -131,7 +124,6 @@ export function ensureUserContent(userId: string, hostName: string) {
   ensureHydrated();
   if (getSnapshot().seededFor.includes(userId)) return;
   const today = todayISO();
-  const host = (studioId: string) => `host-of-${studioId}`;
 
   const ownA: OwnedStudio = {
     ...SEED_STUDIOS[0],
@@ -215,118 +207,6 @@ export function ensureUserContent(userId: string, hostName: string) {
     ownerId: userId,
   };
 
-  const myBookings: Booking[] = [
-    {
-      id: "bkg-seed-1",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[0].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[0].id),
-      message:
-        "Half-day product shoot for a home fragrance line. We'd need the cyclorama from morning.",
-      date: addDaysISO(today, 5),
-      start: "10:00",
-      hours: 3,
-      hourlyRate: SEED_STUDIOS[0].hourlyRate,
-      securityDeposit: SEED_STUDIOS[0].securityDeposit,
-      total: 3 * SEED_STUDIOS[0].hourlyRate,
-      status: "pending",
-      createdAt: Date.now() - 2 * 86400000,
-    },
-    {
-      id: "bkg-seed-2",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[4].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[4].id),
-      message:
-        "Recording the first two episodes of a series about independent music.",
-      date: addDaysISO(today, 9),
-      start: "15:00",
-      hours: 2,
-      hourlyRate: SEED_STUDIOS[4].hourlyRate,
-      securityDeposit: SEED_STUDIOS[4].securityDeposit,
-      total: 2 * SEED_STUDIOS[4].hourlyRate,
-      status: "confirmed",
-      createdAt: Date.now() - 4 * 86400000,
-    },
-    {
-      id: "bkg-seed-3",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[1].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[1].id),
-      date: addDaysISO(today, -8),
-      start: "11:00",
-      hours: 2,
-      hourlyRate: SEED_STUDIOS[1].hourlyRate,
-      securityDeposit: SEED_STUDIOS[1].securityDeposit,
-      total: 2 * SEED_STUDIOS[1].hourlyRate,
-      status: "confirmed",
-      createdAt: Date.now() - 12 * 86400000,
-    },
-    {
-      id: "bkg-seed-4",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[7].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[7].id),
-      message: "Workshop planning visit.",
-      date: addDaysISO(today, -3),
-      start: "14:00",
-      hours: 2,
-      hourlyRate: SEED_STUDIOS[7].hourlyRate,
-      securityDeposit: SEED_STUDIOS[7].securityDeposit,
-      total: 2 * SEED_STUDIOS[7].hourlyRate,
-      status: "cancelled",
-      createdAt: Date.now() - 9 * 86400000,
-    },
-    {
-      id: "bkg-seed-5",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[6].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[6].id),
-      message: "Full band rehearsal with the kit.",
-      date: addDaysISO(today, -1),
-      start: "18:00",
-      hours: 3,
-      hourlyRate: SEED_STUDIOS[6].hourlyRate,
-      securityDeposit: SEED_STUDIOS[6].securityDeposit,
-      total: 3 * SEED_STUDIOS[6].hourlyRate,
-      status: "declined",
-      createdAt: Date.now() - 3 * 86400000,
-    },
-    {
-      id: "bkg-seed-6",
-      reference: makeRef(),
-      studioId: SEED_STUDIOS[3].id,
-      creatorId: userId,
-      creatorName: ownA.host.name,
-      creatorEmail: "",
-      hostId: host(SEED_STUDIOS[3].id),
-      message: "Neon portrait series.",
-      date: addDaysISO(today, -2),
-      start: "16:00",
-      hours: 2,
-      hourlyRate: SEED_STUDIOS[3].hourlyRate,
-      securityDeposit: SEED_STUDIOS[3].securityDeposit,
-      total: 2 * SEED_STUDIOS[3].hourlyRate,
-      status: "pending",
-      createdAt: Date.now() - 20 * 86400000,
-    },
-  ];
-
   const incoming: Booking[] = FICTIONAL_CREATORS.slice(0, 4).map((creator, i) => {
     const statuses: BookingStatus[] = ["pending", "pending", "confirmed", "declined"];
     const dayOffsets = [4, 7, 2, -4];
@@ -342,6 +222,8 @@ export function ensureUserContent(userId: string, hostName: string) {
       id: `bkg-in-${userId}-${i + 1}`,
       reference: makeRef(),
       studioId: ownA.id,
+      studioName: ownA.name,
+      studioImage: ownA.images[0],
       creatorId: "fictional",
       creatorName: creator.name,
       creatorEmail: creator.email,
@@ -362,10 +244,10 @@ export function ensureUserContent(userId: string, hostName: string) {
     ...getSnapshot(),
     seededFor: [...getSnapshot().seededFor, userId],
     listings: [...getSnapshot().listings, ownA, ownB],
-    bookings: [...getSnapshot().bookings, ...myBookings, ...incoming],
+    bookings: [...getSnapshot().bookings, ...incoming],
     favorites: {
       ...getSnapshot().favorites,
-      [userId]: [SEED_STUDIOS[2].id, SEED_STUDIOS[4].id],
+      [userId]: [],
     },
   };
   emit();
@@ -375,35 +257,12 @@ export function ensureUserContent(userId: string, hostName: string) {
 /* studios                                                             */
 /* ------------------------------------------------------------------ */
 
-export function allStudios(): Studio[] {
-  ensureHydrated();
-  return [...SEED_STUDIOS, ...getSnapshot().listings.map(asPublicStudio)];
-}
-
-function asPublicStudio(l: OwnedStudio): Studio {
-  return omitKey(l, "ownerId") as Studio;
-}
-
-export function getStudioById(id: string): Studio | undefined {
-  ensureHydrated();
-  const owned = getSnapshot().listings.find((l) => l.id === id);
-  if (owned) return asPublicStudio(owned);
-  return SEED_STUDIOS.find((s) => s.id === id);
-}
-
-export function isOwnedBy(studioId: string, userId: string) {
-  ensureHydrated();
-  return getSnapshot().listings.some(
-    (l) => l.id === studioId && l.ownerId === userId,
-  );
-}
-
 export function getMyListings(userId: string): OwnedStudio[] {
   ensureHydrated();
   return getSnapshot().listings.filter((l) => l.ownerId === userId);
 }
 
-export function createListing(studio: Studio, userId: string) {
+export function createListing(studio: DemoStudio, userId: string) {
   ensureHydrated();
   data = {
     ...getSnapshot(),
@@ -412,7 +271,7 @@ export function createListing(studio: Studio, userId: string) {
   emit();
 }
 
-export function updateListing(id: string, patch: Partial<Studio>) {
+export function updateListing(id: string, patch: Partial<DemoStudio>) {
   ensureHydrated();
   data = {
     ...getSnapshot(),
@@ -431,32 +290,13 @@ export function setListingStatus(id: string, status: OwnedStudio["status"]) {
 
 export type BookingResult = { ok: true; booking: Booking } | { ok: false; error: string };
 
-export function bookingConflicts(
-  studioId: string,
-  date: string,
-  start: string,
-  hours: number,
-): boolean {
-  ensureHydrated();
-  const studio = getStudioById(studioId);
-  if (!studio) return false;
-  return hasOverlap(studio, date, start, hours, getSnapshot().bookings);
-}
-
 export function createBooking(
   input: CreateBookingInput,
+  studio: Studio,
   user: User,
 ): BookingResult {
   ensureHydrated();
-  const studio = getStudioById(input.studioId);
-  if (!studio) return { ok: false, error: "Unable to load studio details." };
-  if (isOwnedBy(studio.id, user.id)) {
-    return { ok: false, error: "You can't book your own studio." };
-  }
-  if (studio.status !== "active") {
-    return { ok: false, error: "This time slot is no longer available." };
-  }
-  if (bookingConflicts(studio.id, input.date, input.start, input.hours)) {
+  if (hasOverlap(studio.id, input.date, input.start, input.hours, getSnapshot().bookings)) {
     return { ok: false, error: "This time slot is no longer available." };
   }
 
@@ -464,10 +304,12 @@ export function createBooking(
     id: `bkg-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`,
     reference: makeRef(),
     studioId: studio.id,
+    studioName: studio.name,
+    studioImage: studio.images[0] ?? null,
     creatorId: user.id,
     creatorName: user.name,
     creatorEmail: user.email,
-    hostId: `host-of-${studio.id}`,
+    hostId: studio.ownerId,
     message: input.message,
     date: input.date,
     start: input.start,
@@ -493,9 +335,8 @@ export function getMyBookings(userId: string): Booking[] {
 /** Incoming requests for studios owned by `userId`. */
 export function getIncomingRequests(userId: string): Booking[] {
   ensureHydrated();
-  const mine = new Set(getMyListings(userId).map((l) => l.id));
   return getSnapshot()
-    .bookings.filter((b) => mine.has(b.studioId))
+    .bookings.filter((b) => b.hostId === userId)
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
@@ -610,24 +451,4 @@ export function toggleFavorite(studioId: string, userId: string): "added" | "rem
   };
   emit();
   return next.includes(studioId) ? "added" : "removed";
-}
-
-/* ------------------------------------------------------------------ */
-/* misc                                                                */
-/* ------------------------------------------------------------------ */
-
-export interface AvailabilitySummary {
-  openWeekdays: number;
-  hasUnavailableDates: boolean;
-  nextUnavailableDate: string | null;
-}
-
-export function availabilitySummary(studio: Studio): AvailabilitySummary {
-  const openWeekdays = ([0, 1, 2, 3, 4, 5, 6] as const).filter(
-    (d) => studio.weeklyHours[d] !== null,
-  ).length;
-  const today = todayISO();
-  const nextUnavailableDate =
-    studio.unavailableDates.filter((d) => d >= today).sort()[0] ?? null;
-  return { openWeekdays, hasUnavailableDates: studio.unavailableDates.length > 0, nextUnavailableDate };
 }

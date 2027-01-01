@@ -7,9 +7,8 @@ import type { Booking } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
 import type { DisplayStatus } from "@/lib/demo/store";
-import { SEED_STUDIOS } from "@/lib/demo/studios";
 import { useDemoData } from "@/lib/hooks";
-import { formatBDT, endLabel, formatShortDate } from "@/lib/format";
+import { formatMoney, endLabel, formatShortDate } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
 import { BookingStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
@@ -131,12 +130,6 @@ function inTabFor(value: TabValue, b: Booking) {
 
 function BookingRow({ booking }: { booking: Booking }) {
   const { user } = useSession();
-  const data = useDemoData();
-
-  const studio =
-    data.listings.find((l) => l.id === booking.studioId) ??
-    SEED_STUDIOS.find((s) => s.id === booking.studioId);
-
   const display = store.displayStatus(booking);
   const cancellable = display === "pending" || display === "confirmed";
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -157,17 +150,15 @@ function BookingRow({ booking }: { booking: Booking }) {
     }
   };
 
-  if (!studio) return null;
-
   return (
     <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
       <Link
-        href={`/studios/${studio.id}`}
+        href={`/studios/${booking.studioId}`}
         className="relative aspect-[4/3] overflow-hidden rounded-sm bg-neutral-100 sm:aspect-auto sm:size-24 sm:shrink-0"
       >
         <StudioImage
-          src={studio.images[0] ?? ""}
-          alt={studio.name}
+          src={booking.studioImage}
+          alt={booking.studioName}
           sizes="120px"
           className="object-cover"
         />
@@ -176,10 +167,10 @@ function BookingRow({ booking }: { booking: Booking }) {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={`/studios/${studio.id}`}
+            href={`/studios/${booking.studioId}`}
             className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 hover:text-brand-orange"
           >
-            {studio.name}
+            {booking.studioName}
           </Link>
           <BookingStatusBadge status={display} />
         </div>
@@ -192,14 +183,14 @@ function BookingRow({ booking }: { booking: Booking }) {
           </p>
         ) : null}
         <p className="text-xs text-neutral-500">
-          {booking.reference} — session {formatBDT(booking.total)} · deposit{" "}
-          {formatBDT(booking.securityDeposit)} paid directly with the host
+          {booking.reference} — session {formatMoney(booking.total)} · deposit{" "}
+          {formatMoney(booking.securityDeposit)} paid directly with the host
         </p>
       </div>
 
       <div className="flex shrink-0 items-center gap-3 sm:justify-end">
         <Button asChild variant="ghost" size="sm">
-          <Link href={`/studios/${studio.id}`}>View Studio</Link>
+          <Link href={`/studios/${booking.studioId}`}>View Studio</Link>
         </Button>
         {cancellable ? (
           <Button

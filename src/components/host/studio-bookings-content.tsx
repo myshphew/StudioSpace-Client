@@ -7,7 +7,7 @@ import type { Booking } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
 import { useDemoData } from "@/lib/hooks";
-import { formatBDT } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -67,7 +67,7 @@ export function StudioBookingsContent() {
         </div>
         <div className="flex flex-wrap gap-2.5">
           <span className="text-sm text-neutral-600">
-            {formatBDT(listing.hourlyRate)} / hour
+            {formatMoney(listing.hourlyRate)} / hour
           </span>
           <Button asChild variant="ghost" size="sm">
             <Link href={`/my-listings/${listing.id}/edit`}>Edit Listing</Link>

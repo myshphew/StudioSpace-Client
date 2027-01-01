@@ -9,7 +9,7 @@ import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
 import type { OwnedStudio } from "@/lib/demo/store";
 import { useDemoData } from "@/lib/hooks";
-import { formatBDT } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -147,8 +147,8 @@ function ListingRow({ listing }: { listing: OwnedStudio }) {
           {listing.area}, {listing.city} · {listing.capacity} people
         </p>
         <p className="text-xs text-neutral-500">
-          {formatBDT(listing.hourlyRate)} / hour
-          {listing.securityDeposit > 0 ? ` · deposit ${formatBDT(listing.securityDeposit)}` : ""}
+          {formatMoney(listing.hourlyRate)} / hour
+          {listing.securityDeposit > 0 ? ` · deposit ${formatMoney(listing.securityDeposit)}` : ""}
         </p>
       </div>
 

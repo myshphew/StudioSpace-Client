@@ -1,28 +1,27 @@
 "use client";
 
-import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Studio } from "@/lib/types";
-import { SEED_STUDIOS } from "@/lib/demo/studios";
-import { useAvailabilityFor } from "@/lib/hooks";
-import { StudioCard } from "@/components/studio/studio-card";
+import useSWR from "swr";
+import type { Studio, StudioList } from "@/lib/types";
+import { StudioGrid } from "@/components/studio/studio-grid";
 import { Reveal } from "@/components/reveal";
 
-function similarTo(studio: Studio): Studio[] {
-  const sameCategory = SEED_STUDIOS.filter(
-    (s) => s.category === studio.category && s.id !== studio.id && s.status === "active",
-  );
-  if (sameCategory.length >= 3) return sameCategory.slice(0, 3);
-  const others = SEED_STUDIOS.filter(
-    (s) => s.category !== studio.category && s.status === "active" && s.id !== studio.id,
-  );
-  return [...sameCategory, ...others].slice(0, 3);
-}
-
+/** Three other studios, from the same category when there are enough. */
 export function SimilarStudios({ studio }: { studio: Studio }) {
-  const similar = useMemo(() => similarTo(studio), [studio]);
-  const availability = useAvailabilityFor(similar);
+  const same = useSWR<StudioList>(`/studios?category=${studio.category}&limit=4`);
+  const inCategory = same.data?.studios.filter((s) => s.id !== studio.id);
+  const needsMore = inCategory !== undefined && inCategory.length < 3;
+  const any = useSWR<StudioList>(needsMore ? "/studios?limit=7" : null);
+
+  const others = any.data?.studios.filter(
+    (s) => s.id !== studio.id && s.category !== studio.category,
+  );
+  const ready = inCategory && (!needsMore || others);
+  const similar = ready ? [...inCategory, ...(others ?? [])].slice(0, 3) : undefined;
+
+  // An extra, so it simply stays away when there is nothing to show.
+  if (same.error || any.error || similar?.length === 0) return null;
 
   return (
     <section aria-labelledby="similar-heading" className="container-page">
@@ -37,13 +36,7 @@ export function SimilarStudios({ studio }: { studio: Studio }) {
           If this space caught your eye, these might too.
         </p>
       </Reveal>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {similar.map((s, i) => (
-          <Reveal key={s.id} delay={i * 60}>
-            <StudioCard studio={s} availability={availability[s.id] ?? "check"} />
-          </Reveal>
-        ))}
-      </div>
+      <StudioGrid studios={similar} />
       <div className="mt-8 flex justify-center">
         <Link
           href="/studios"

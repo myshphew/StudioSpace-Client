@@ -1,4 +1,11 @@
-import type { Review, Studio } from "@/lib/types";
+import type { Studio } from "@/lib/types";
+
+export interface DemoStudio extends Omit<Studio, "ownerId" | "address"> {
+  address: string;
+  highlights: string[];
+  featured: boolean;
+  host: { name: string; memberSince: string; bio: string };
+}
 import { IMG } from "@/lib/demo/images";
 
 const standardHours = (): Studio["weeklyHours"] => ({
@@ -26,7 +33,7 @@ const extendedHours = (): Studio["weeklyHours"] => ({
  * These are shown across the public pages; user-created listings live
  * in the demo store (see lib/demo/store.ts).
  */
-export const SEED_STUDIOS: Studio[] = [
+export const SEED_STUDIOS: DemoStudio[] = [
   {
     id: "the-white-room-studio",
     name: "The White Room Studio",
@@ -426,42 +433,3 @@ export const FICTIONAL_CREATORS = [
   { name: "Lubna Haque", email: "lubna.h@example.com" },
   { name: "Tanvir Alam", email: "tanvir.a@example.com" },
 ] as const;
-
-const REVIEW_TEMPLATES = [
-  {
-    id: "rev-1",
-    author: "Samira Ahmed",
-    context: "Photography booking",
-    rating: 5,
-    date: "March 2026",
-    text: "Beautiful space with excellent natural light. The cyclorama was perfect for our product shoot, and the host was incredibly helpful.",
-  },
-  {
-    id: "rev-2",
-    author: "Daniyal Noor",
-    context: "Content production",
-    rating: 5,
-    date: "February 2026",
-    text: "Booked it for a brand shoot with four people. Easy access, clean changing area, and the lighting layouts saved us at least an hour.",
-  },
-  {
-    id: "rev-3",
-    author: "Ishita Rahman",
-    context: "Portrait session",
-    rating: 4,
-    date: "January 2026",
-    text: "Great studio. Would love slightly earlier weekend hours, but the space itself is exactly what the photos promise.",
-  },
-];
-
-/** Reviews for the demo listing (per the content guide, demo data only — not user testimonials). */
-export function reviewsForStudio(studioId: string): Review[] {
-  if (studioId !== "the-white-room-studio") {
-    return [];
-  }
-  return [
-    { ...REVIEW_TEMPLATES[0], studioId, id: "wr-rev-1" },
-    { ...REVIEW_TEMPLATES[1], studioId, id: "wr-rev-2" },
-    { ...REVIEW_TEMPLATES[2], studioId, id: "wr-rev-3" },
-  ];
-}

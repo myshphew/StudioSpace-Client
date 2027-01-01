@@ -4,12 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, ImageIcon } from "lucide-react";
-import type { Studio, StudioCategory, CancellationPolicy, WeeklyHours } from "@/lib/types";
+import type { StudioCategory, CancellationPolicy, WeeklyHours } from "@/lib/types";
 import { AMENITIES_LIBRARY, CATEGORY_META, CATEGORY_ORDER, EQUIPMENT_PRESETS } from "@/lib/constants";
 import { IMG } from "@/lib/demo/images";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
-import { formatBDT } from "@/lib/format";
+import type { DemoStudio } from "@/lib/demo/studios";
+import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
@@ -148,7 +149,7 @@ export function AddStudioWizard() {
       }
       case 1: {
         const errors: Record<string, string> = {};
-        if (num(form.hourlyRate) < 100) errors.hourlyRate = "Hourly rate starts at ৳100.";
+        if (num(form.hourlyRate) < 100) errors.hourlyRate = "Hourly rate starts at $100.";
         if (num(form.minHours) < 1) errors.minHours = "Minimum booking is 1 hour.";
         if (num(form.maxHours) < num(form.minHours))
           errors.maxHours = "Max hours can't sit below the minimum.";
@@ -191,7 +192,7 @@ export function AddStudioWizard() {
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
 
-  const buildStudio = (status: "draft" | "active"): Studio => {
+  const buildStudio = (status: "draft" | "active"): DemoStudio => {
     const id = `own-${Math.random().toString(36).slice(2, 10)}`;
     const hostName = user?.name ?? "You";
     return {
@@ -520,7 +521,7 @@ function PricingStep({
       <Field label="Hourly rate" htmlFor="w-rate" required error={errors.hourlyRate}>
         <div className="relative">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-neutral-600">
-            ৳
+            $
           </span>
           <Input
             id="w-rate"
@@ -541,7 +542,7 @@ function PricingStep({
       >
         <div className="relative">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-neutral-600">
-            ৳
+            $
           </span>
           <Input
             id="w-deposit"
@@ -822,8 +823,8 @@ function ReviewStep({ form }: { form: WizardState }) {
     { k: "Category", v: CATEGORY_META[form.category].label },
     { k: "Location", v: `${form.area || "—"}, ${form.city || "—"}` },
     { k: "Capacity", v: `${form.capacity || 0} people · ${form.sizeSqft || 0} sq. ft.` },
-    { k: "Hourly rate", v: formatBDT(Number(form.hourlyRate || 0)) },
-    { k: "Security deposit", v: formatBDT(Number(form.securityDeposit || 0)) },
+    { k: "Hourly rate", v: formatMoney(Number(form.hourlyRate || 0)) },
+    { k: "Security deposit", v: formatMoney(Number(form.securityDeposit || 0)) },
     { k: "Booking length", v: `${form.minHours || 1}–${form.maxHours || 1} hours` },
     { k: "Cancellation policy", v: form.cancellationPolicy === "flexible" ? "Flexible" : form.cancellationPolicy === "moderate" ? "Moderate" : "Strict" },
     {

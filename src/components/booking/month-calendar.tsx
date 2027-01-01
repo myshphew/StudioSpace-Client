@@ -148,7 +148,7 @@ function stateForDate(
 ): DayState {
   const hours = hoursForDate(studio, iso);
   if (!hours) return "closed";
-  const slots = getSlotsForDate(studio, iso, undefined, bookings);
+  const slots = getSlotsForDate(studio, iso, studio.minHours, bookings);
   return slots.some((s) => s.available) ? "open" : "closed";
 }
 

@@ -1,10 +1,8 @@
-/** Currency, date, and time formatting for the Danish-approved ৳ (BDT) context. */
+/** Price, date and time formatting. Dates are Dhaka dates, where the studios are. */
 
-export function formatBDT(amount: number, options?: { compact?: boolean }) {
-  if (options?.compact && amount >= 1000) {
-    return `৳${(amount / 1000).toFixed(amount % 1000 === 0 ? 0 : 1)}k`;
-  }
-  return `৳${amount.toLocaleString("en-US")}`;
+/** `1250` → `$1,250`. */
+export function formatMoney(amount: number) {
+  return `$${amount.toLocaleString("en-US")}`;
 }
 
 /** `2026-03-14` → `Mar 14, 2026`. */
@@ -25,10 +23,19 @@ export function formatShortDate(iso: string) {
   });
 }
 
+/** A moment from the server, such as when someone joined → `January 2026`. */
+export function formatMonth(moment: string) {
+  return new Date(moment).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  });
+}
+
 /** `14:30` → `2:30 PM` */
 export function formatTime(hhmm: string) {
   const [h, m] = hhmm.split(":").map(Number);
-  const ampm = h >= 12 ? "PM" : "AM";
+  const ampm = h % 24 >= 12 ? "PM" : "AM";
   const hour = h % 12 === 0 ? 12 : h % 12;
   return m === 0 ? `${hour} ${ampm}` : `${hour}:${String(m).padStart(2, "0")} ${ampm}`;
 }
@@ -47,33 +54,21 @@ export function endLabel(start: string, hours: number) {
   return `${formatTime(start)} – ${formatTime(addHours(start, hours))}`;
 }
 
+/** Today in Dhaka, as `yyyy-mm-dd`. */
 export function todayISO() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  // The Swedish date format happens to be exactly "yyyy-mm-dd".
+  return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Dhaka" });
 }
 
 export function addDaysISO(iso: string, days: number) {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + days);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const dd = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${dd}`;
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
 /** Weekday of an ISO date, 0 = Sunday … 6 = Saturday. */
 export function weekdayOf(iso: string) {
-  return new Date(`${iso}T00:00:00`).getDay();
-}
-
-/** Minutes between `HH:mm` times (a-b, positive when a is later). */
-export function minutesBetween(a: string, b: string) {
-  const [ah, am] = a.split(":").map(Number);
-  const [bh, bm] = b.split(":").map(Number);
-  return (ah * 60 + am) - (bh * 60 + bm);
+  return new Date(`${iso}T00:00:00Z`).getUTCDay();
 }
 
 export function minutesOf(hhmm: string) {
@@ -81,12 +76,6 @@ export function minutesOf(hhmm: string) {
   return h * 60 + m;
 }
 
-export function pluralize(n: number, singular: string, plural: string) {
-  return n === 1 ? `${n} ${singular}` : `${n} ${plural}`;
-}
-
-/** Deterministic booking reference. */
-export function bookingReference(seq: number) {
-  const year = new Date().getFullYear();
-  return `SS-${year}-${String(seq).padStart(4, "0")}`;
+export function pluralize(n: number, singular: string, plural = `${singular}s`) {
+  return `${n} ${n === 1 ? singular : plural}`;
 }
