@@ -12,13 +12,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CATEGORY_META, CATEGORY_ORDER } from "@/lib/constants";
 import { useToday } from "@/lib/hooks";
+import { useLists } from "@/lib/lists";
 
 /** Hero search — location, studio type and date hand off to /studios. */
 export function SearchBar() {
   const router = useRouter();
   const today = useToday();
+  const { categories } = useLists();
   const [location, setLocation] = useState("");
   const [category, setCategory] = useState<string>("");
   const [date, setDate] = useState("");
@@ -38,10 +39,7 @@ export function SearchBar() {
       className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3 lg:grid-cols-[1.4fr_1.3fr_1.2fr_auto]"
       aria-label="Find spaces"
     >
-      <SearchField
-        icon={<MapPin className="size-4 text-muted" aria-hidden />}
-        label="Location"
-      >
+      <SearchField icon={<MapPin className="size-4 text-muted" aria-hidden />} label="Location">
         <div className="relative">
           <Input
             value={location}
@@ -53,14 +51,8 @@ export function SearchBar() {
         </div>
       </SearchField>
 
-      <SearchField
-        icon={<Search className="size-4 text-muted" aria-hidden />}
-        label="Studio type"
-      >
-        <Select
-          value={category}
-          onValueChange={setCategory}
-        >
+      <SearchField icon={<Search className="size-4 text-muted" aria-hidden />} label="Studio type">
+        <Select value={category} onValueChange={setCategory}>
           <SelectTrigger
             className="rounded-none border-0 bg-surface focus:shadow-[inset_0_0_0_2px_var(--color-ink)]"
             aria-label="What kind of space do you need?"
@@ -69,19 +61,16 @@ export function SearchBar() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All creative spaces</SelectItem>
-            {CATEGORY_ORDER.map((c) => (
-              <SelectItem key={c} value={c}>
-                {CATEGORY_META[c].label}
+            {categories?.map((c) => (
+              <SelectItem key={c.id} value={c.id}>
+                {c.label}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </SearchField>
 
-      <SearchField
-        icon={<CalendarDays className="size-4 text-muted" aria-hidden />}
-        label="Date"
-      >
+      <SearchField icon={<CalendarDays className="size-4 text-muted" aria-hidden />} label="Date">
         <Input
           type="date"
           value={date}

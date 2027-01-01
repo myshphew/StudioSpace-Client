@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Availability, StudioSummary } from "@/lib/types";
-import { CATEGORY_META } from "@/lib/constants";
+import { useLists } from "@/lib/lists";
 import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/status";
@@ -24,7 +24,7 @@ export function StudioCard({
   priority?: boolean;
   className?: string;
 }) {
-  const meta = CATEGORY_META[studio.category];
+  const label = useLists().labelOf(studio.category);
   const availability = studio.availability && AVAILABILITY[studio.availability];
 
   return (
@@ -37,13 +37,15 @@ export function StudioCard({
       <div className="relative aspect-[4/5] overflow-hidden bg-quiet">
         <StudioImage
           src={studio.image}
-          alt={`${studio.name}: ${meta.label.toLowerCase()} in ${studio.area}, ${studio.city}`}
+          alt={`${studio.name}: ${label.toLowerCase() || "studio"} in ${studio.area}, ${studio.city}`}
           priority={priority}
           className="object-cover transition-transform duration-500 ease-[var(--ease-standard)] group-hover:scale-[1.03]"
         />
-        <span className="absolute left-3 top-3 rounded-xs bg-surface/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-body backdrop-blur">
-          {meta.label}
-        </span>
+        {label ? (
+          <span className="absolute left-3 top-3 rounded-xs bg-surface/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-body backdrop-blur">
+            {label}
+          </span>
+        ) : null}
       </div>
       {/* Above the link that covers the card, so it can be pressed. */}
       <FavoriteButton
@@ -75,7 +77,9 @@ export function StudioCard({
         </p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-2">
           <p className="text-sm text-ink">
-            <span className="font-display text-base font-bold">{formatMoney(studio.hourlyRate)}</span>
+            <span className="font-display text-base font-bold">
+              {formatMoney(studio.hourlyRate)}
+            </span>
             <span className="text-muted"> / hr</span>
           </p>
           {availability ? (

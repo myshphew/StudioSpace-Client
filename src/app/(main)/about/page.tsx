@@ -4,6 +4,7 @@ import { Eyebrow, PageHeader, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/lib/photos";
+import { CategoryCount } from "@/components/marketing/category-count";
 
 export const metadata = {
   title: "About",
@@ -166,6 +167,10 @@ const VALUES = [
 
 const STATS = [
   { label: "City to start with", value: "1", note: "Dhaka, in every neighbourhood." },
-  { label: "Kinds of space", value: "5", note: "Photography, film, podcast, music and art." },
+  {
+    label: "Kinds of space",
+    value: <CategoryCount />,
+    note: "From photo studios to art workshops.",
+  },
   { label: "Booking fees", value: "$0", note: "You pay the host directly. We take no cut." },
 ];

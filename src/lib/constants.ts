@@ -1,55 +1,6 @@
-import type { StudioCategory, ListingStatus, BookingStatus } from "@/lib/types";
-
-export const CATEGORY_META: Record<
-  StudioCategory,
-  { label: string; blurb: string }
-> = {
-  photography: { label: "Photography Studio", blurb: "Spaces made for the perfect shot." },
-  film: { label: "Film & Video", blurb: "Room to bring stories to life." },
-  podcast: { label: "Podcast Room", blurb: "Find your voice, and a place to share it." },
-  music: { label: "Music Studio", blurb: "Make space for your sound." },
-  art: { label: "Art & Creative Space", blurb: "Room to experiment, explore and create." },
-};
-
-export const CATEGORY_ORDER: StudioCategory[] = [
-  "photography",
-  "film",
-  "podcast",
-  "music",
-  "art",
-];
+import type { BookingStatus, ListingStatus } from "@/lib/types";
 
 export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
-
-export const AMENITIES_LIBRARY = [
-  "Wi-Fi",
-  "Air conditioning",
-  "Power outlets",
-  "Parking",
-  "Elevator access",
-  "Lounging area",
-  "Changing area",
-  "Makeup station",
-  "Kitchenette",
-  "Wheelchair accessible",
-] as const;
-
-export const EQUIPMENT_PRESETS: Record<StudioCategory, string[]> = {
-  photography: [
-    "Cyclorama wall",
-    "Continuous LED lights",
-    "Softboxes",
-    "Reflectors",
-    "Light stands",
-    "Backdrop papers",
-    "Tripods",
-    "Color gels",
-  ],
-  film: ["Cinema camera rig", "Lighting kit", "Sound recorders", "Grip & stands", "Green screen", "Teleprompter", "Dolly", "Monitors"],
-  podcast: ["Broadcast microphones", "Boom arms", "Audio interface", "Mixer", "Headphones", "Acoustic panels", "SD recorders", "On-screen monitors"],
-  music: ["Mixing console", "Studio monitors", "Condenser microphones", "Keyboard", "Electric & bass guitars", "Drum kit", "Headphone amp", "DAW workstation"],
-  art: ["Work tables", "Easels", "Pottery wheel", "Kiln", "Drawing boards", "Storage shelving", "Utility sink", "Exhibition wall"],
-};
 
 export const LISTING_STATUS_META: Record<
   ListingStatus,

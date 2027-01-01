@@ -6,26 +6,8 @@ import { PhotoUpload } from "@/components/photo-upload";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { IMAGE_HOST_HINT, isAllowedImage, smallPhoto } from "@/lib/images";
-import { IMG } from "@/lib/photos";
+import { useLists } from "@/lib/lists";
 import { MAX_PHOTOS } from "@/lib/studio-form";
-
-const SAMPLES = [
-  IMG.photoStudioCyc,
-  IMG.whiteDaylight,
-  IMG.cameraFlatlay,
-  IMG.loungeSofa,
-  IMG.glassCorridor,
-  IMG.filmCamera,
-  IMG.clapperboard,
-  IMG.neonCorridor,
-  IMG.sm7bDark,
-  IMG.condenserMic,
-  IMG.musicRoomGuitars,
-  IMG.rehearsalRoom,
-  IMG.painterDesk,
-  IMG.galleryWall,
-  IMG.moroccanInterior,
-];
 
 /** The studio's photos in order. The first one is the cover. */
 export function PhotoPicker({
@@ -40,6 +22,8 @@ export function PhotoPicker({
   const [link, setLink] = useState("");
   const [linkError, setLinkError] = useState("");
   const isFull = value.length >= MAX_PHOTOS;
+  const { categories } = useLists();
+  const samples = [...new Set(categories?.flatMap((category) => category.samplePhotos))];
 
   const add = (url: string) => {
     if (!value.includes(url)) onChange([...value, url]);
@@ -60,7 +44,10 @@ export function PhotoPicker({
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <p className="text-[13px] font-medium text-body">
-          Photos <span className="text-muted">({value.length} of {MAX_PHOTOS})</span>
+          Photos{" "}
+          <span className="text-muted">
+            ({value.length} of {MAX_PHOTOS})
+          </span>
         </p>
         <p className="text-[13px] leading-relaxed text-muted">
           Show the room first, then the details. The first photo is the cover.
@@ -73,7 +60,10 @@ export function PhotoPicker({
       </div>
 
       {value.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5" aria-label="Chosen photos">
+        <ul
+          className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5"
+          aria-label="Chosen photos"
+        >
           {value.map((url, i) => (
             <li key={url} className="flex flex-col gap-1.5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-quiet">
@@ -148,31 +138,35 @@ export function PhotoPicker({
         </div>
       </Field>
 
-      <details className="group rounded-md border border-line bg-surface p-4">
-        <summary className="cursor-pointer text-[13px] font-medium text-body">
-          Or use a sample photo
-        </summary>
-        <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">
-          {SAMPLES.filter((url) => !value.includes(url)).map((url) => (
-            <button
-              key={url}
-              type="button"
-              onClick={() => add(url)}
-              disabled={isFull}
-              aria-label={`Add sample photo ${SAMPLES.indexOf(url) + 1}`}
-              className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-quiet transition-opacity hover:opacity-80 disabled:opacity-40"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={smallPhoto(url)}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 size-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      </details>
+      {samples.length > 0 ? (
+        <details className="group rounded-md border border-line bg-surface p-4">
+          <summary className="cursor-pointer text-[13px] font-medium text-body">
+            Or use a sample photo
+          </summary>
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+            {samples
+              .filter((url) => !value.includes(url))
+              .map((url) => (
+                <button
+                  key={url}
+                  type="button"
+                  onClick={() => add(url)}
+                  disabled={isFull}
+                  aria-label={`Add sample photo ${samples.indexOf(url) + 1}`}
+                  className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-quiet transition-opacity hover:opacity-80 disabled:opacity-40"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={smallPhoto(url)}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover"
+                  />
+                </button>
+              ))}
+          </div>
+        </details>
+      ) : null}
     </div>
   );
 }

@@ -5,15 +5,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import useSWRInfinite from "swr/infinite";
-import type { StudioCategory, StudioList } from "@/lib/types";
-import {
-  AMENITIES_LIBRARY,
-  CATEGORY_META,
-  CATEGORY_ORDER,
-  SORT_OPTIONS,
-  type SortValue,
-} from "@/lib/constants";
+import type { StudioList } from "@/lib/types";
+import { SORT_OPTIONS, type SortValue } from "@/lib/constants";
 import { useToday } from "@/lib/hooks";
+import { useLists } from "@/lib/lists";
 import { formatDate, formatMoney, pluralize } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
 import { LoadError } from "@/components/load-error";
@@ -33,19 +28,11 @@ const PAGE_SIZE = 12;
 /** The right end of the price slider, which means any price. */
 const ANY_PRICE = 150;
 
-const TAGS = [
-  ...AMENITIES_LIBRARY,
-  "Cyclorama wall",
-  "Softboxes",
-  "Broadcast microphones",
-  "Drum kit",
-  "Green screen",
-];
-
 interface Filters {
   search: string;
   location: string;
-  category: StudioCategory | "all";
+  /** The id of a category, or "all". */
+  category: string;
   maxPrice: number;
   minCapacity: number;
   minRating: number;
@@ -65,11 +52,11 @@ function readFilters(address: string): Filters {
   return {
     search: text("search").slice(0, 100),
     location: text("location").slice(0, 100),
-    category: CATEGORY_ORDER.find((c) => c === params.get("category")) ?? "all",
+    category: /^[a-z0-9-]{1,40}$/.test(text("category")) ? text("category") : "all",
     maxPrice: number("maxPrice") || ANY_PRICE,
     minCapacity: number("minCapacity"),
     minRating: Math.min(number("minRating"), 5),
-    amenities: text("amenities").split(",").filter((item) => TAGS.includes(item)),
+    amenities: text("amenities").slice(0, 500).split(",").filter(Boolean),
     date: /^\d{4}-\d{2}-\d{2}$/.test(text("date")) ? text("date") : "",
     sort: SORT_OPTIONS.find((o) => o.value === params.get("sort"))?.value ?? "recommended",
   };
@@ -129,6 +116,9 @@ export function StudiosBrowser() {
   const query = toQuery(filters);
 
   const today = useToday();
+  const lists = useLists();
+  // A shared link may contain something that is no longer in the list.
+  const tags = [...new Set([...(lists.tags ?? []), ...filters.amenities])];
   const [panelOpen, setPanelOpen] = useState(false);
   const [search, setSearch] = useDraft(filters.search, (v) => patch({ search: v }));
   const [location, setLocation] = useDraft(filters.location, (v) => patch({ location: v }));
@@ -229,20 +219,18 @@ export function StudiosBrowser() {
 
           <div className="flex flex-col gap-2">
             <Label htmlFor="filter-category">Studio category</Label>
-            <Select
-              value={filters.category}
-              onValueChange={(v) => patch({ category: v as Filters["category"] })}
-            >
+            <Select value={filters.category} onValueChange={(v) => patch({ category: v })}>
               <SelectTrigger id="filter-category" aria-label="Studio category">
                 {filters.category === "all"
                   ? "All categories"
-                  : CATEGORY_META[filters.category].label}
+                  : lists.labelOf(filters.category) ||
+                    (lists.categories ? "Choose a category" : "Loading...")}
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All categories</SelectItem>
-                {CATEGORY_ORDER.map((c) => (
-                  <SelectItem key={c} value={c}>
-                    {CATEGORY_META[c].label}
+                {lists.categories?.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.label}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -320,40 +308,42 @@ export function StudiosBrowser() {
             </Select>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-3">
-            <p className="text-[13px] font-medium text-body">Amenities and equipment</p>
-            <div
-              className="mt-2 flex flex-wrap gap-2"
-              role="group"
-              aria-label="Filter by amenities and equipment"
-            >
-              {TAGS.map((tag) => {
-                const active = filters.amenities.includes(tag);
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() =>
-                      patch({
-                        amenities: active
-                          ? filters.amenities.filter((x) => x !== tag)
-                          : [...filters.amenities, tag],
-                      })
-                    }
-                    className={cn(
-                      "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
-                      active
-                        ? "border-ink bg-strong text-on-strong"
-                        : "border-edge bg-transparent text-body hover:border-muted",
-                    )}
-                  >
-                    {tag}
-                  </button>
-                );
-              })}
+          {tags.length > 0 ? (
+            <div className="sm:col-span-2 lg:col-span-3">
+              <p className="text-[13px] font-medium text-body">Amenities and equipment</p>
+              <div
+                className="mt-2 flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter by amenities and equipment"
+              >
+                {tags.map((tag) => {
+                  const active = filters.amenities.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        patch({
+                          amenities: active
+                            ? filters.amenities.filter((x) => x !== tag)
+                            : [...filters.amenities, tag],
+                        })
+                      }
+                      className={cn(
+                        "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
+                        active
+                          ? "border-ink bg-strong text-on-strong"
+                          : "border-edge bg-transparent text-body hover:border-muted",
+                      )}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : null}
 
           <div className="flex items-center justify-end sm:col-span-2 lg:col-span-3">
             <Button variant="ghost" onClick={reset} disabled={!query}>
