@@ -77,7 +77,7 @@ export function MyListingsContent() {
           </TabsList>
         </Tabs>
         <Button asChild size="sm" className="self-start sm:hidden">
-          <Link href="/add-studio">Add a Studio</Link>
+          <Link href="/add-studio">Add New Studio</Link>
         </Button>
       </div>
 
@@ -87,7 +87,7 @@ export function MyListingsContent() {
           description="Your first studio starts with five short steps. Add it, review it, then publish when it feels right."
           action={
             <Button asChild>
-              <Link href="/add-studio">Add a Studio</Link>
+              <Link href="/add-studio">Add New Studio</Link>
             </Button>
           }
         />

@@ -155,7 +155,7 @@ const SECTIONS = [
       },
       {
         q: "Can I take my listing offline without deleting it?",
-        a: "Yes. Pause it from My Listings when you need breathing room, and republish when you're ready. Paused listings stay out of search and stop accepting requests, and can be archived when they're done for good.",
+        a: "Yes. Pause it from My Studio Listings when you need breathing room, and republish when you're ready. Paused listings stay out of search and stop accepting requests, and can be archived when they're done for good.",
       },
       {
         q: "What are my obligations towards creators?",

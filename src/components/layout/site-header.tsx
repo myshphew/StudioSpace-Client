@@ -3,18 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronsUpDown, LogOut, Plus, Bookmark, ListChecks, CalendarCheck, User as UserIcon, Heart } from "lucide-react";
+import { ChevronsUpDown, LogOut, Plus } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
+import { MAIN_LINKS, MORE_LINKS } from "@/lib/account-links";
 import { useSession } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -123,45 +124,27 @@ function ProfileMenu() {
           <ChevronsUpDown className="size-3.5 text-neutral-500" aria-hidden />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-64">
-        <DropdownMenuItem asChild>
-          <Link href="/profile">
-            <UserIcon className="size-4 text-neutral-500" aria-hidden />
-            My Profile
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/my-bookings">
-            <CalendarCheck className="size-4 text-neutral-500" aria-hidden />
-            My Bookings
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/favorites">
-            <Heart className="size-4 text-neutral-500" aria-hidden />
-            Favorites
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>Hosting</DropdownMenuLabel>
-        <DropdownMenuItem asChild>
-          <Link href="/add-studio">
-            <Plus className="size-4 text-neutral-500" aria-hidden />
-            Add a Studio
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/my-listings">
-            <Bookmark className="size-4 text-neutral-500" aria-hidden />
-            My Listings
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/my-listings/requests">
-            <ListChecks className="size-4 text-neutral-500" aria-hidden />
-            Booking Requests
-          </Link>
-        </DropdownMenuItem>
+      <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)]">
+        <div className="flex items-center gap-3 px-3 py-2.5">
+          <Avatar name={user.name} image={user.image} className="size-11 text-base" />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-neutral-950">{user.name}</p>
+            <p className="truncate text-[13px] text-neutral-600">{user.email}</p>
+          </div>
+        </div>
+        {[MAIN_LINKS, MORE_LINKS].map((links) => (
+          <DropdownMenuGroup key={links[0].href}>
+            <DropdownMenuSeparator />
+            {links.map(({ href, label, icon: Icon }) => (
+              <DropdownMenuItem key={href} asChild>
+                <Link href={href}>
+                  <Icon className="size-4 text-neutral-500" aria-hidden />
+                  {label}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={logOut} className="data-[highlighted]:text-error">
           <LogOut className="size-4 text-neutral-500" aria-hidden />

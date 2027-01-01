@@ -8,7 +8,7 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 ## Where things stand
 
-Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Listings and Update Studio. So do bookings: two people on different devices can ask, confirm and cancel with each other. Only favourites are still saved in the browser.
+Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Studio Listings and Update Studio. So do bookings: two people on different devices can ask, confirm and cancel with each other. Saved studios follow the account too.
 
 The server has its own project, in the `server` folder next to this one. A few screens and parts are still missing. They are listed below.
 
@@ -42,13 +42,13 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 **Host a studio**
 
 1. Choose "List your space" and fill in the form.
-2. The studio appears in My Listings and in Explore.
+2. The studio appears in My Studio Listings and in Explore.
 3. Accept or decline booking requests.
 4. Update or delete the studio at any time.
 
 ## Requirements and status
 
-- **Built:** works on the site today, with everything saved on the server. Only favourites are still saved in the browser.
+- **Built:** works on the site today, with everything saved on the server.
 - **Partly:** some of it works. The notes say what is missing.
 - **Missing:** not there yet.
 
@@ -71,7 +71,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Logo with an aperture or spotlight icon on the left | Built | The studio lamp logo |
 | Links: Home, Explore Studios, How It Works, About Us | Partly | No "Home" link; only the logo goes home |
 | Login and Register buttons for guests | Built | Labelled "Log in" and "Get started" |
-| Avatar menu: user name, Dashboard, Add New Studio, My Studio Listings, My Bookings, Logout | Partly | No Dashboard. The name isn't in the menu |
+| Avatar menu: user name, Dashboard, Add New Studio, My Studio Listings, My Bookings, Logout | Built | Starts with the photo, name and email. Booking Requests, Favorites and My Profile come after the brief's links |
 | Sticky header that marks the current page | Built | |
 | Footer: logo, mission, copyright, terms, quick links | Built | |
 | Footer: popular categories, newsletter box, social links with the new X logo | Missing | |
@@ -109,7 +109,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Partly | The gallery has thumbnails and "View All Photos", but no previous/next carousel |
 | "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
-| My Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
+| My Studio Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
 | Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
 | Update page with saved values, then a toast and `/my-listings` | Built | At `/studios/edit/[id]`. The old address leads there |
 
@@ -139,7 +139,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Challenge 2: no double bookings | Built | Checked when a request is sent and again when it is confirmed, inside a database transaction. Tested with confirmations at the same moment |
 | Challenge 3: light and dark theme | Missing | Plan in [design.md](design.md) |
 | Optional: PDF invoice for confirmed bookings | Missing | |
-| Optional: saved studios | Partly | Favourites work, but only in the browser |
+| Optional: saved studios | Built | The heart on every studio. Saved in MongoDB, so they follow the account |
 
 ## Decisions to confirm
 
@@ -153,8 +153,8 @@ The site and the brief disagree in these places. The recommendation follows the 
 | 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive | Done |
 | 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time | Done |
 | 6 | What blocks a time slot | Confirmed bookings only | The same | Done |
-| 7 | Dashboard | In the avatar menu | Left out on purpose (README) | Add a small `/dashboard` with counts and links to listings, bookings and requests |
-| 8 | Forgot password | Listed on the login form, but "don't implement" it | Not shown | Show the link. Clicking it says reset isn't available yet |
+| 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings | Done |
+| 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet | Done |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | Terms say StudioSpace isn't liable | Add the section, and change either its wording or the Terms so they agree |
 | 10 | Test login | Passwords need an uppercase letter | The demo password has none | Choose a new demo password that follows the rule |
 
@@ -223,7 +223,7 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Add the missing parts:** saved studios and the dashboard, hero slider, host guarantee, footer items, 404 illustration.
+1. **Add the missing parts:** hero slider, host guarantee, footer items, 404 illustration.
 2. **Add the dark theme.**
 3. **Add the PDF invoice.**
 4. **Put it online:** deploy both parts, then add the live link and the test login to the README.

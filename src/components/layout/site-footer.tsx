@@ -16,7 +16,7 @@ const COLUMNS: Array<{ heading: string; links: Array<{ href: string; label: stri
     heading: "Hosting",
     links: [
       { href: "/add-studio", label: "List Your Space" },
-      { href: "/my-listings", label: "My Listings" },
+      { href: "/my-listings", label: "My Studio Listings" },
       { href: "/my-listings/requests", label: "Booking Requests" },
     ],
   },

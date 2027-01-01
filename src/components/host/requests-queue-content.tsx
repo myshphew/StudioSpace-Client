@@ -20,7 +20,7 @@ export function RequestsQueueContent() {
       showStudio
       emptyAction={
         <Button asChild variant="secondary">
-          <Link href="/my-listings">My Listings</Link>
+          <Link href="/my-listings">My Studio Listings</Link>
         </Button>
       }
     />

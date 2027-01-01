@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
+import { api, errorMessage } from "@/lib/api";
 import { useSession } from "@/lib/auth/session";
-import * as store from "@/lib/demo/store";
+import { useFavorites } from "@/lib/favorites";
 import { withNext } from "@/lib/safe-next";
 import { cn } from "@/lib/utils";
 
@@ -22,26 +23,31 @@ export function FavoriteButton({
 }) {
   const { user, ready } = useSession();
   const router = useRouter();
-  const [optimistic, setOptimistic] = useState<"added" | "removed" | null>(null);
-  const mine = user ? store.isFavorite(studioId, user.id) : false;
-  const active = (optimistic ?? (mine ? "added" : "removed")) === "added";
+  const { data, mutate } = useFavorites();
+  // What was just asked for, shown at once while the server saves it.
+  const [wanted, setWanted] = useState<boolean | null>(null);
+  const active = wanted ?? data?.studios.some((studio) => studio.id === studioId) ?? false;
 
-  const onClick = (e: React.MouseEvent) => {
+  const onClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!ready) return;
+    if (!ready || wanted !== null) return;
     if (!user) {
       toast("Log in to save this studio", {
-        description: "Favorites are tied to your StudioSpace account.",
+        description: "Your favorites are kept in your StudioSpace account.",
       });
       router.push(withNext("/login", window.location.pathname + window.location.search));
       return;
     }
-    const next = store.toggleFavorite(studioId, user.id);
-    setOptimistic(next);
-    // settle after the store emits
-    setTimeout(() => setOptimistic(null), 250);
-    toast(next === "added" ? "Added to favorites." : "Removed from favorites.");
+    setWanted(!active);
+    try {
+      await api(`/favorites/${studioId}`, { method: active ? "DELETE" : "PUT" });
+      toast.success(active ? "Removed from favorites." : "Added to favorites.");
+      await mutate();
+    } catch (error) {
+      toast.error(errorMessage(error));
+    }
+    setWanted(null);
   };
 
   return (
