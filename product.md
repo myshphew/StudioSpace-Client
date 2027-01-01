@@ -80,12 +80,12 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Hero slider with at least 3 slides | Missing | The hero is one fixed image |
+| Hero slider with at least 3 slides | Built | Photography, podcast and music, with previous, next and pause. It stays still when the device asks for reduced motion |
 | 6 top-rated or newest studios from MongoDB | Built | The 6 best rated |
 | Studio card: image, category, title, `$XX / hr`, rating, location, "View Details" button | Built | |
 | Category cards that open `/studios` already filtered | Built | All 5 categories |
-| "How Booking Works" in 4 steps | Built | Step names differ from the brief |
-| "Host Guarantee & Creator Support" section | Missing | See decision 9 |
+| "How Booking Works" in 4 steps | Built | The brief's step names. Step 3 says the booking is pending until the host confirms |
+| "Host Guarantee & Creator Support" section | Built | Promises only what the site does, and the Terms say the same. See decision 9 |
 
 ### Accounts
 
@@ -155,7 +155,7 @@ The site and the brief disagree in these places. The recommendation follows the 
 | 6 | What blocks a time slot | Confirmed bookings only | The same | Done |
 | 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings | Done |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet | Done |
-| 9 | Host guarantee | Promises liability protection and 24/7 support | Terms say StudioSpace isn't liable | Add the section, and change either its wording or the Terms so they agree |
+| 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree | Done |
 | 10 | Test login | Passwords need an uppercase letter | The demo password has none | Choose a new demo password that follows the rule |
 
 ## Booking rules
@@ -223,7 +223,7 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Add the missing parts:** hero slider, host guarantee, footer items, 404 illustration.
+1. **Add the missing parts:** footer items, 404 illustration.
 2. **Add the dark theme.**
 3. **Add the PDF invoice.**
 4. **Put it online:** deploy both parts, then add the live link and the test login to the README.
