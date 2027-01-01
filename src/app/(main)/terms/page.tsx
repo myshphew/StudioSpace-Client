@@ -97,7 +97,7 @@ const SECTIONS = [
     id: "paying-for-sessions",
     title: "Fees, payments and deposits",
     paragraphs: [
-      "In this build, money never moves through StudioSpace. Session fees and any security deposit shown on a listing are arranged and settled directly between host and creator by whatever means both sides agree on.",
+      "Money never moves through StudioSpace. Session fees and any security deposit shown on a listing are arranged and settled directly between host and creator by whatever means both sides agree on.",
       "Because of that, StudioSpace issues no invoices, refunds or payment protection. Get payment terms clear in writing with your host or guest before the session.",
     ],
   },
@@ -129,8 +129,9 @@ const SECTIONS = [
     id: "what-we-guarantee",
     title: "What we guarantee — and don't",
     paragraphs: [
-      "We work hard to keep the platform available, correct and secure, but we don't guarantee uninterrupted service, that a host will confirm every request, or that listing details are accurate — hosts write them.",
-      "StudioSpace provides the meeting place; the session itself and everything that happens inside a host's four walls is the host's and creator's affair.",
+      "We promise what the site really does. Two bookings for the same studio and time can't both be confirmed. Only people with an account can host or book. The host sees who is asking before confirming, and the exact address is shown only after that. The price, deposit and cancellation policy are visible before anyone books, and the contact form is always open.",
+      "We don't insure sessions, people or equipment, and we don't check identities or inspect studios. A security deposit is agreed and paid between host and creator, so it's their protection, not ours.",
+      "We work hard to keep the site available, correct and secure, but we can't guarantee that it always works, that a host will confirm every request, or that every listing is accurate. Hosts write their own.",
     ],
   },
   {

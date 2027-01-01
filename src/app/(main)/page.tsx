@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,78 +6,29 @@ import { FeaturedStudios } from "@/components/marketing/featured-studios";
 import { CategoryGrid } from "@/components/marketing/category-grid";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/section";
-import { IMG } from "@/lib/photos";
+import { Hero } from "@/components/marketing/hero";
 import { HomeSteps } from "@/components/marketing/home-steps";
+import { HostGuarantee } from "@/components/marketing/host-guarantee";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <div className="container-page pt-12 sm:pt-16 lg:pt-20">
+        <Hero />
+        <div className="mt-10 sm:mt-12">
+          <SearchBar />
+        </div>
+      </div>
       <div className="flex flex-col gap-24 py-24 sm:gap-28 sm:py-28 lg:gap-32 lg:py-32">
         <FeaturedStudios />
         <CategoryGrid />
         <HomeSteps />
         <WhyStudioSpace />
         <HostCta />
+        <HostGuarantee />
         <FinalCta />
       </div>
     </>
-  );
-}
-
-function Hero() {
-  return (
-    <section
-      className="container-page"
-      aria-label="Find your space. Make something extraordinary."
-    >
-      <div className="grid gap-8 pt-12 sm:pt-16 lg:grid-cols-[7fr_5fr] lg:gap-12 lg:pt-20">
-        <div className="flex max-w-3xl flex-col items-start gap-6">
-          <Eyebrow>A creative space marketplace</Eyebrow>
-          <h1 className="text-display text-[clamp(3.25rem,8vw,6.5rem)] text-neutral-950">
-            Find your space.
-            <br />
-            Make something{" "}
-            <span className="font-editorial font-normal italic tracking-[-0.02em]">
-              extraordinary.
-            </span>
-          </h1>
-          <p className="max-w-lg text-base leading-relaxed text-neutral-700 sm:text-lg">
-            From photography studios to podcast rooms, discover creative spaces
-            that bring your next big idea to life.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <Button asChild>
-              <Link href="/studios">Explore Studios</Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/add-studio">List Your Space</Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200 lg:aspect-auto lg:h-full lg:min-h-[420px]">
-            <Image
-              src={IMG.photoStudioCyc}
-              alt="Inside a photography studio with a white cyclorama wall, softboxes and lighting stands"
-              fill
-              priority
-              sizes="(min-width: 1024px) 41vw, 92vw"
-              className="object-cover"
-            />
-          </div>
-          <figure className="absolute bottom-4 left-4 hidden rounded-sm bg-neutral-50/90 px-3 py-2 text-xs backdrop-blur sm:block">
-            <figcaption className="font-semibold text-neutral-950">The White Room Studio</figcaption>
-            <p className="text-neutral-600">Photography · Gulshan 2, Dhaka</p>
-          </figure>
-        </div>
-      </div>
-
-      <div className="mt-10 sm:mt-12">
-        <SearchBar />
-      </div>
-    </section>
   );
 }
 
@@ -195,7 +145,7 @@ function FinalCta() {
       <Reveal className="flex flex-col items-center gap-5 border-y border-neutral-200 py-20 text-center sm:py-24">
         <h2
           id="final-cta-heading"
-          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-6xl"
+          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl"
         >
           Your next idea needs a place.
         </h2>

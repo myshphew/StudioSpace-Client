@@ -96,8 +96,6 @@ Orange buttons are fine as they are: charcoal on orange is 6.7. Never put white 
 
 Keep paragraphs narrow, around 60 to 70 characters per line. Use [PageHeader and SectionHeading](src/components/section.tsx) instead of styling headings by hand.
 
-The closing "Your next idea needs a place." title is 60px, while every other section title is 48px. Set it to 48px so all section titles match, as the brief asks.
-
 ## Layout
 
 - **Page width:** up to 1440px, with side margins of 20px on phones, 32px on tablets and 64px on desktops. Use the `container-page` class.
@@ -131,6 +129,8 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo, category label, heart button, name, rating, location and price. All cards in a row have equal height.
 
+**Hero slider** ([hero.tsx](src/components/marketing/hero.tsx)): text on the left, photo on the right, and the previous, next and pause buttons on the photo. It doesn't move by itself when reduced motion is on.
+
 **Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just a colour.
 
 **Dialogs:** for booking, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
@@ -149,13 +149,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 ## To build
 
-**Hero slider.** At least 3 slides using Swiper, one each for photography, podcast and music. Keep the current layout: text on the left, photo on the right. Each slide has a headline, one sentence and the two buttons from the brief, "Explore Studios" and "Host Your Space". The brief links both to `/studios`. Add previous, next and pause buttons, and don't autoplay when reduced motion is on.
-
-**Featured studios.** 6 cards, 3 per row on desktop and 2 on tablet, instead of the current row of 4.
-
 **"View Details" on cards.** A full-width secondary button at the bottom of every card, lined up across the row. The rest of the card stays clickable.
-
-**Host Guarantee & Creator Support.** Four equal boxes in the style of "Made for creators": liability protection, verified profiles, equipment safety, host support. Only promise what StudioSpace really offers (see decision 9 in [product.md](product.md)).
 
 **Footer.** Add a "Popular categories" column with the 5 categories, a one-line newsletter box, and social icons. Use the new X logo, never the Twitter bird. Lucide, the icon set used here, may not include current brand logos, so add the X logo as an SVG.
 

@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/section";
@@ -8,39 +6,42 @@ import { Button } from "@/components/ui/button";
 const STEPS = [
   {
     n: "01",
-    title: "Discover",
-    copy: "Explore creative spaces that match your vision, location and budget.",
+    title: "Discover Spaces",
+    copy: "Search by location, type, price and date, and look around with photos and equipment lists.",
   },
   {
     n: "02",
-    title: "Request",
-    copy: "Choose your preferred date and send a booking request directly to the host.",
+    title: "Select Shoot Hours",
+    copy: "Pick a day and a start time in the calendar. Taken times are crossed out.",
   },
   {
     n: "03",
-    title: "Get approved",
-    copy: "Your host reviews the request and confirms whether the space is available.",
+    title: "Book Instantly",
+    copy: "Send your booking on the spot. It's pending until the host confirms it, and then the time is yours.",
   },
   {
     n: "04",
-    title: "Create",
-    copy: "Make the most of your space. It's time to bring your idea to life.",
+    title: "Create & Produce",
+    copy: "Get the exact address, pay the host directly and make the thing you came to make.",
   },
 ];
 
 /** Dark editorial how-it-works band for the homepage. */
 export function HomeSteps() {
   return (
-    <section className="relative">
+    <section aria-labelledby="steps-heading" className="relative">
       <div className="dark-section bg-neutral-950 py-20 text-brand-canvas sm:py-28">
         <div className="container-page">
           <Eyebrow className="!text-neutral-400">Simple by design</Eyebrow>
-          <h2 className="mt-4 max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-            From idea to creation.
+          <h2
+            id="steps-heading"
+            className="mt-4 max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl"
+          >
+            How booking works.
           </h2>
           <p className="mt-4 max-w-lg text-base text-neutral-400">
-            Finding a creative space shouldn&rsquo;t get in the way of creating
-            something great.
+            Four steps from idea to creation. Most of your time should go into the work, not the
+            booking.
           </p>
 
           <ol className="mt-14 grid gap-px overflow-hidden rounded-md border border-neutral-800 bg-neutral-800 sm:grid-cols-2 lg:grid-cols-4">
@@ -72,5 +73,3 @@ export function HomeSteps() {
     </section>
   );
 }
-
-export const stepCopy = STEPS;
