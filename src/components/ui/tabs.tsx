@@ -13,7 +13,7 @@ function TabsList({
   return (
     <TabsPrimitive.List
       className={cn(
-        "flex w-fit items-center gap-6 overflow-x-auto border-b border-neutral-200",
+        "flex w-fit max-w-full items-center gap-6 overflow-x-auto border-b border-neutral-200",
         className,
       )}
       {...props}
