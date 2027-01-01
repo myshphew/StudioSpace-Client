@@ -15,6 +15,12 @@ npm run build      # production build (31 routes, static + PPR)
 npm run lint       # eslint (react-compiler-era rules enabled)
 ```
 
+### Run it with the server
+
+The site works on its own. To connect it to the StudioSpace server (a separate project), copy `.env.example` to `.env` and start the server too. Requests to `/api` are then passed on to it. To check, open http://localhost:3000/api/health.
+
+The pages still use the demo data described below. Moving them to the server is the next step.
+
 ### Demo account
 
 | email | password |
