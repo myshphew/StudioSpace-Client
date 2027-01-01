@@ -5,35 +5,34 @@ export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
 export interface StatusMeta {
   label: string;
   description: string;
-  /** The lamp from the logo. Lit means yes, unlit means not now. */
-  lamp?: "lit" | "unlit";
-  isProblem?: boolean;
+  /** How the badge looks. Left out, it is a quiet grey. */
+  tone?: "success" | "waiting" | "error";
 }
 
 export const LISTING_STATUS_META: Record<ListingStatus, StatusMeta> = {
   draft: { label: "Draft", description: "Your listing isn't published yet." },
-  active: { label: "Active", description: "Your listing is visible to creators.", lamp: "lit" },
+  active: { label: "Active", description: "Your listing is visible to creators.", tone: "success" },
   paused: {
     label: "Paused",
     description: "Your listing is temporarily unavailable for new bookings.",
-    lamp: "unlit",
+    tone: "waiting",
   },
   archived: { label: "Archived", description: "Your listing is no longer active." },
 };
 
 export const BOOKING_STATUS_META: Record<BookingStatus, StatusMeta> = {
-  pending: { label: "Pending", description: "Waiting for the host's answer.", lamp: "unlit" },
+  pending: { label: "Pending", description: "Waiting for the host's answer.", tone: "waiting" },
   confirmed: {
     label: "Confirmed",
     description: "The host confirmed this booking.",
-    lamp: "lit",
+    tone: "success",
   },
   completed: { label: "Completed", description: "The booked time is over." },
   cancelled: { label: "Cancelled", description: "This booking has been cancelled." },
   declined: {
     label: "Declined",
     description: "The host couldn't accommodate this request.",
-    isProblem: true,
+    tone: "error",
   },
   expired: {
     label: "Expired",
