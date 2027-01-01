@@ -1,12 +1,11 @@
 "use client";
 
-import { CalendarDays, Clock8, Hourglass, type LucideIcon } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import type { Studio } from "@/lib/types";
-import { formatMinutes, pluralize } from "@/lib/format";
+import { formatMinutes } from "@/lib/format";
 import type { BookingChoice } from "@/components/booking/use-booking-choice";
-import { MonthCalendar } from "@/components/booking/month-calendar";
+import { MonthCalendar, SelectedMark } from "@/components/booking/month-calendar";
 import { LoadError } from "@/components/load-error";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 /** Choose a day, a start time and a length. */
@@ -18,86 +17,109 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
     return <div className="skeleton h-96 w-full rounded-md" aria-busy="true" />;
   }
 
-  const free = slots.filter((slot) => !slot.isBooked);
+  const hasFreeTime = slots.some((slot) => !slot.isBooked);
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <Label icon={CalendarDays}>Select date</Label>
-        <div className="rounded-md border border-line bg-surface p-3">
-          <MonthCalendar
-            studio={studio}
-            busy={choice.busy}
-            now={now}
-            selected={date}
-            onSelect={(next) => choice.pick({ date: next })}
-          />
-        </div>
-      </div>
+    <div className="flex flex-col gap-5">
+      <MonthCalendar
+        studio={studio}
+        busy={choice.busy}
+        now={now}
+        selected={date}
+        onSelect={(next) => choice.pick({ date: next })}
+      />
 
-      <div className="flex flex-col gap-2">
-        <Label icon={Clock8}>Start time</Label>
-        {free.length === 0 ? (
-          <p className="text-sm text-body">
+      <div className="flex flex-col gap-2.5">
+        <p className="text-[15px] font-semibold text-ink">Start time</p>
+        {hasFreeTime ? (
+          <div className="grid grid-cols-3 gap-2 min-[400px]:grid-cols-4" role="group" aria-label="Start times">
+            {slots.map((slot) => {
+              const isSelected = startMin === slot.startMin;
+              return (
+                <button
+                  key={slot.startMin}
+                  type="button"
+                  disabled={slot.isBooked}
+                  aria-pressed={isSelected}
+                  aria-label={
+                    formatMinutes(slot.startMin) + (slot.isBooked ? ", already booked" : "")
+                  }
+                  onClick={() => choice.pick({ date: date ?? undefined, startMin: slot.startMin })}
+                  className={cn(
+                    "relative h-11 rounded-sm border text-[15px] transition-colors",
+                    slot.isBooked
+                      ? "cursor-not-allowed border-line text-faint line-through"
+                      : isSelected
+                        ? "border-ink bg-strong font-semibold text-on-strong"
+                        : "border-field text-ink hover:border-ink hover:bg-quiet",
+                  )}
+                >
+                  {isSelected ? <SelectedMark /> : null}
+                  {formatMinutes(slot.startMin)}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-[15px] text-body">
             {date
               ? "No free times on this day. Try another one."
               : "There are no free times right now."}
           </p>
-        ) : (
-          <div className="grid grid-cols-3 gap-2" role="group" aria-label="Start times">
-            {slots.map((slot) => (
-              <button
-                key={slot.startMin}
-                type="button"
-                disabled={slot.isBooked}
-                aria-pressed={startMin === slot.startMin}
-                aria-label={
-                  formatMinutes(slot.startMin) + (slot.isBooked ? ", already booked" : "")
-                }
-                onClick={() => choice.pick({ date: date ?? undefined, startMin: slot.startMin })}
-                className={cn(
-                  "h-10 rounded-sm border text-sm transition-colors",
-                  slot.isBooked
-                    ? "cursor-not-allowed border-dashed border-line bg-transparent text-faint line-through"
-                    : startMin === slot.startMin
-                      ? "border-ink bg-strong font-semibold text-on-strong"
-                      : "border-edge bg-transparent text-ink hover:border-muted",
-                )}
-              >
-                {formatMinutes(slot.startMin)}
-              </button>
-            ))}
-          </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label icon={Hourglass}>Duration</Label>
-        {durations.length > 0 ? (
-          <Select value={String(hours)} onValueChange={(v) => choice.pick({ hours: Number(v) })}>
-            <SelectTrigger aria-label="Duration">{pluralize(hours, "hour")}</SelectTrigger>
-            <SelectContent>
-              {durations.map((h) => (
-                <SelectItem key={h} value={String(h)}>
-                  {pluralize(h, "hour")}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        ) : (
-          <p className="text-sm text-muted">
-            Choose a start time first. The shortest booking is {pluralize(studio.minHours, "hour")}.
-          </p>
-        )}
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-[15px] font-semibold text-ink">Hours</p>
+          {durations.length === 0 ? (
+            <p className="text-sm text-muted">Choose a start time first.</p>
+          ) : null}
+        </div>
+        <div className="flex items-center gap-3">
+          <HourButton
+            label="One hour less"
+            disabled={!durations.includes(hours - 1)}
+            onClick={() => choice.pick({ hours: hours - 1 })}
+          >
+            <Minus className="size-[18px]" aria-hidden />
+          </HourButton>
+          <span aria-live="polite" className="type-card min-w-8 text-center text-ink">
+            {hours}
+            <span className="sr-only"> {hours === 1 ? "hour" : "hours"}</span>
+          </span>
+          <HourButton
+            label="One hour more"
+            disabled={!durations.includes(hours + 1)}
+            onClick={() => choice.pick({ hours: hours + 1 })}
+          >
+            <Plus className="size-[18px]" aria-hidden />
+          </HourButton>
+        </div>
       </div>
     </div>
   );
 }
 
-function Label({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+function HourButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-      <Icon className="size-3.5" aria-hidden />
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex size-11 items-center justify-center rounded-sm border border-field text-ink transition-colors hover:border-ink hover:bg-quiet disabled:pointer-events-none disabled:opacity-35"
+    >
       {children}
-    </p>
+    </button>
   );
 }

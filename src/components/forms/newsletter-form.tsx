@@ -49,14 +49,14 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={Boolean(problem)}
           aria-describedby={problem ? "newsletter-problem" : undefined}
-          className="h-12 min-w-0 shrink-0 rounded-sm border border-field bg-transparent px-4 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-ink aria-[invalid=true]:border-link min-[400px]:flex-1 min-[400px]:shrink sm:text-sm"
+          className="h-12 min-w-0 shrink-0 rounded-sm border border-field bg-transparent px-4 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-ink aria-[invalid=true]:border-error min-[400px]:flex-1 min-[400px]:shrink sm:text-[15px]"
         />
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" variant="secondary" disabled={busy}>
           {busy ? "Saving..." : "Subscribe"}
         </Button>
       </div>
       {problem ? (
-        <p id="newsletter-problem" role="alert" className="text-sm text-link">
+        <p id="newsletter-problem" role="alert" className="text-sm text-error">
           {problem}
         </p>
       ) : null}

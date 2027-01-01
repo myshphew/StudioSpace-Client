@@ -1,4 +1,4 @@
-import { Eyebrow, PageHeader } from "@/components/section";
+import { PageHeader } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import {
   Accordion,
@@ -17,20 +17,19 @@ export default function FaqPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Frequently asked questions"
         title="Everything worth asking, answered plainly."
         description="Can't find what you're looking for? Our contact page has us on the other end."
       />
 
-      <div className="mt-20 grid gap-16 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
+      <div className="mt-14 grid gap-16 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="FAQ sections" className="hidden lg:block">
           <div className="sticky top-28 flex flex-col gap-2">
-            <Eyebrow>Questions about</Eyebrow>
+            <p className="text-[15px] font-semibold text-ink">Questions about</p>
             {SECTIONS.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="w-fit rounded-xs text-sm text-body underline-offset-4 hover:text-ink hover:underline"
+                className="w-fit rounded-xs py-1 text-[15px] text-body underline-offset-4 hover:text-ink hover:underline"
               >
                 {s.title}
               </a>
@@ -41,7 +40,7 @@ export default function FaqPage() {
         <div className="flex flex-col gap-16">
           {SECTIONS.map((s) => (
             <Reveal as="section" key={s.id} className="scroll-mt-28" >
-              <h2 id={s.id} className="font-display text-3xl font-bold tracking-[-0.035em] text-ink">
+              <h2 id={s.id} className="type-block text-ink">
                 {s.title}
               </h2>
               <div className="mt-4">

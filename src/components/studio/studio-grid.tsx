@@ -18,12 +18,12 @@ export function StudioGrid({
 }) {
   return (
     <div
-      className={cn("grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3", className)}
+      className={cn("grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:gap-y-14", className)}
       aria-busy={!studios}
     >
       {studios
         ? studios.map((studio, i) => (
-            <Reveal key={studio.id} delay={(i % 3) * 60}>
+            <Reveal key={studio.id} delay={(i % 3) * 60} className="h-full">
               <StudioCard studio={studio} priority={i < priority} />
             </Reveal>
           ))
@@ -34,14 +34,12 @@ export function StudioGrid({
 
 function StudioCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
-      <div className="skeleton aspect-[4/5] w-full rounded-none" />
-      <div className="flex flex-col gap-3 p-5">
-        <div className="skeleton h-5 w-3/4" />
-        <div className="skeleton h-4 w-1/2" />
-        <div className="skeleton mt-2 h-4 w-1/3" />
-        <div className="skeleton mt-1 h-10 w-full" />
-      </div>
+    <div className="flex flex-col">
+      <div className="skeleton aspect-[4/5] w-full rounded-md" />
+      <div className="skeleton mt-4 h-6 w-3/4 rounded-xs" />
+      <div className="skeleton mt-2 h-5 w-1/2 rounded-xs" />
+      <div className="skeleton mt-4 h-6 w-1/3 rounded-xs" />
+      <div className="skeleton mt-4 h-12 w-full rounded-sm" />
     </div>
   );
 }

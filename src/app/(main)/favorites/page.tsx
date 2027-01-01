@@ -11,7 +11,6 @@ export default function FavoritesPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Saved for later"
         title="Favorites."
         description="Keep the spaces you like in one place, on every device, and compare them before you book."
       />

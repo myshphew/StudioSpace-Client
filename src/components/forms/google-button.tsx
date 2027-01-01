@@ -46,7 +46,7 @@ export function GoogleButton() {
         {busy ? "Opening Google..." : "Continue with Google"}
       </Button>
       {isOff ? (
-        <p id="google-off" className="text-center text-[13px] text-muted">
+        <p id="google-off" className="text-balance text-center text-sm text-muted">
           Google login isn&rsquo;t set up on this site yet. Use your email instead.
         </p>
       ) : null}

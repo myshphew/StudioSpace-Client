@@ -16,7 +16,7 @@ export function ThemeButton({ className }: { className?: string }) {
       title={isDark ? "Use the light theme" : "Use the dark theme"}
       onClick={() => chooseTheme(isDark ? "light" : "dark")}
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-sm text-body transition-colors hover:bg-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-ink",
+        "flex size-11 shrink-0 items-center justify-center rounded-sm text-body transition-colors hover:bg-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-ink",
         className,
       )}
     >

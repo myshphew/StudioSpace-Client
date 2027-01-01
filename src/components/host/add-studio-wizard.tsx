@@ -147,23 +147,23 @@ export function AddStudioWizard() {
     <div className="flex flex-col gap-10">
       <ol
         id="add-studio-steps"
-        className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-0"
+        className="flex flex-col gap-3 sm:grid sm:grid-cols-5 sm:gap-4"
         aria-label="Add studio steps"
       >
         {STEPS.map((s, i) => (
-          <li key={s.title} className={cn("flex items-start gap-3", i < LAST && "sm:flex-1")}>
+          <li key={s.title} className="relative">
             <button
               type="button"
               onClick={() => goTo(i)}
-              className="flex items-center gap-2.5 rounded-sm py-1 pr-2 text-left"
+              className="flex min-h-11 items-center gap-2.5 rounded-sm pr-3 text-left sm:min-h-0 sm:flex-col sm:items-start sm:pr-4"
               aria-current={i === step ? "step" : undefined}
             >
               <span
                 className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
+                  "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border bg-page text-sm font-semibold",
                   i < step && "border-ink bg-strong text-on-strong",
-                  i === step && "border-brand-orange bg-brand-orange text-brand-charcoal",
-                  i > step && "border-edge text-muted",
+                  i === step && "border-2 border-ink text-ink",
+                  i > step && "border-field text-muted",
                 )}
                 aria-hidden
               >
@@ -172,17 +172,20 @@ export function AddStudioWizard() {
               <span className="flex flex-col leading-tight">
                 <span
                   className={cn(
-                    "text-[13px] font-semibold",
+                    "text-[15px] font-semibold",
                     i === step ? "text-ink" : "text-muted",
                   )}
                 >
                   {s.title}
                 </span>
-                <span className="hidden text-[11px] text-muted xl:block">{s.blurb}</span>
+                <span className="mt-1 hidden text-sm leading-snug text-muted lg:block">{s.blurb}</span>
               </span>
             </button>
             {i < LAST ? (
-              <span className="mt-4 hidden h-px flex-1 bg-line sm:block" aria-hidden />
+              <span
+                className="absolute -right-4 left-8 top-4 hidden h-px bg-field sm:block"
+                aria-hidden
+              />
             ) : null}
           </li>
         ))}

@@ -11,7 +11,6 @@ export default function ProfilePage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Your account"
         title="My Profile."
         description="How creators and hosts see you — keep it human, keep it current."
       />

@@ -30,7 +30,7 @@ export function FavoritesGrid() {
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm font-medium text-muted" aria-live="polite">
+      <p className="text-[15px] font-medium text-muted" aria-live="polite">
         {favorites ? `${pluralize(favorites.length, "space")} saved` : " "}
       </p>
       <StudioGrid studios={favorites} priority={3} />

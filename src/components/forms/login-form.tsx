@@ -56,9 +56,9 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
       {formError ? (
-        <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+        <p className="rounded-sm bg-error-soft px-4 py-3 text-[15px] text-error" role="alert">
           {formError}
         </p>
       ) : null}
@@ -83,7 +83,7 @@ export function LoginForm() {
             type="button"
             onClick={() => setShowResetNote(true)}
             aria-expanded={showResetNote}
-            className="-my-2 py-2 text-[13px] font-medium text-body underline underline-offset-4 hover:text-ink"
+            className="-my-2 py-2 text-[15px] text-body underline underline-offset-4 hover:text-ink"
           >
             Forgot password?
           </button>
@@ -99,7 +99,7 @@ export function LoginForm() {
         {showResetNote ? (
           <p
             role="status"
-            className="rounded-sm bg-info-soft px-4 py-3 text-[13px] leading-relaxed text-info"
+            className="rounded-sm bg-info-soft px-4 py-3 text-[15px] leading-relaxed text-info"
           >
             Password reset isn&rsquo;t available yet. If you can&rsquo;t remember your password,
             create a new account with another email.
@@ -119,9 +119,9 @@ export function LoginForm() {
 
 export function OrDivider() {
   return (
-    <div className="flex items-center gap-4 py-1">
+    <div className="flex items-center gap-4">
       <span className="h-px flex-1 bg-line" aria-hidden />
-      <span className="text-xs text-muted">or</span>
+      <span className="text-sm text-muted">or</span>
       <span className="h-px flex-1 bg-line" aria-hidden />
     </div>
   );

@@ -34,7 +34,7 @@ function DropdownMenuItem({
   return (
     <DropdownPrimitive.Item
       className={cn(
-        "flex cursor-pointer select-none items-center gap-2.5 rounded-xs px-3 py-2 text-sm text-body outline-none transition-colors data-[highlighted]:bg-quiet data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-xs px-3 py-2 text-[15px] text-ink outline-none transition-colors data-[highlighted]:bg-quiet data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}

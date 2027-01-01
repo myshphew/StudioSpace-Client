@@ -4,27 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Info } from "lucide-react";
 import type { Booking, Studio } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import { withNext } from "@/lib/safe-next";
-import { formatDate, formatMoney, formatRange, formatShortDate } from "@/lib/format";
+import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
 import { BookingDialog } from "@/components/booking/booking-dialog";
 import { BookingPicker } from "@/components/booking/booking-picker";
 import { PriceSummary, Row } from "@/components/booking/price-summary";
 import { useBookingChoice } from "@/components/booking/use-booking-choice";
+import { Lamp } from "@/components/lamp";
 import { BookingStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
 
-export function BookingPanel({
-  studio,
-  hostName,
-  weeklyHours,
-}: {
-  studio: Studio;
-  hostName: string;
-  weeklyHours: React.ReactNode;
-}) {
+export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: string }) {
   const { user, ready } = useSession();
   const router = useRouter();
   const choice = useBookingChoice(studio);
@@ -33,9 +25,6 @@ export function BookingPanel({
 
   const isOwn = user?.id === studio.ownerId;
   const isActive = studio.status === "active";
-  const closed = studio.unavailableDates
-    .filter((day) => choice.now && day >= choice.now.date)
-    .sort();
 
   const start = () => {
     if (user) {
@@ -57,20 +46,16 @@ export function BookingPanel({
   if (sent) {
     return (
       <aside
-        className="rounded-lg border border-line bg-surface p-6 shadow-card"
+        className="rounded-lg border border-line bg-surface px-6 pb-7 shadow-card sm:px-7"
         aria-live="polite"
       >
-        <p className="eyebrow w-fit rounded-xs bg-success-soft px-2 py-1 !text-success">
-          Request sent
-        </p>
-        <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-ink">
-          Your creative plans are in motion.
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-body">
+        <Lamp cord={10} className="w-20" />
+        <h2 className="type-block mt-6 text-ink">Request sent.</h2>
+        <p className="mt-3 leading-relaxed text-body">
           {hostName} has your request now. You&rsquo;ll see the answer in My Bookings. Until
           it&rsquo;s confirmed, the time isn&rsquo;t held for you.
         </p>
-        <dl className="mt-5 flex flex-col gap-3 border-t border-line pt-5 text-sm">
+        <dl className="mt-5 flex flex-col gap-3 border-t border-line pt-5 text-[15px]">
           <Row label="Status">
             <BookingStatusBadge status={sent.status} />
           </Row>
@@ -78,6 +63,7 @@ export function BookingPanel({
           <Row label="Date">{formatShortDate(sent.date)}</Row>
           <Row label="Time">{formatRange(sent)}</Row>
           <Row label="Total">{formatMoney(sent.total)}</Row>
+          <Row label="Reference">{sent.reference}</Row>
         </dl>
         <div className="mt-6 flex flex-col gap-2.5">
           <Button asChild className="w-full">
@@ -87,47 +73,32 @@ export function BookingPanel({
             Book Another Time
           </Button>
         </div>
-        <p className="mt-4 text-center text-xs text-muted">Reference {sent.reference}</p>
       </aside>
     );
   }
 
   return (
-    <aside className="flex flex-col gap-6 rounded-lg border border-line bg-surface p-5 shadow-card sm:p-7">
-      <div className="flex flex-col gap-1">
-        <p className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
-          {formatMoney(studio.hourlyRate)}{" "}
-          <span className="text-sm font-medium text-muted">/ hr</span>
-        </p>
-        {studio.securityDeposit > 0 ? (
-          <p className="text-xs text-muted">
-            Plus a {formatMoney(studio.securityDeposit)} security deposit
-          </p>
-        ) : null}
-      </div>
+    <aside
+      aria-label="Book this studio"
+      className="flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 shadow-card sm:p-7"
+    >
+      <p className="text-muted">
+        <span className="font-display text-[32px] font-bold leading-none tracking-[-0.03em] text-ink">
+          {formatMoney(studio.hourlyRate)}
+        </span>{" "}
+        / hr
+      </p>
 
-      {isActive ? <BookingPicker studio={studio} choice={choice} /> : null}
-
-      {isActive ? <PriceSummary studio={studio} hours={choice.hours} total={choice.total} /> : null}
-
-      <div className="overflow-hidden rounded-md">
-        <dl className="text-xs leading-relaxed text-muted">{weeklyHours}</dl>
-        {closed.length > 0 ? (
-          <p className="mt-2 text-xs text-muted">
-            Closed on{" "}
-            {closed
-              .slice(0, 3)
-              .map((day) => formatDate(day, { month: "short", day: "numeric" }))
-              .join(", ")}
-            {closed.length > 3 ? " and other dates." : "."}
-          </p>
-        ) : null}
-        <p className="mt-2 text-xs text-muted">All times are Dhaka time.</p>
-      </div>
+      {isActive ? (
+        <>
+          <BookingPicker studio={studio} choice={choice} />
+          <PriceSummary studio={studio} choice={choice} />
+        </>
+      ) : null}
 
       {isOwn ? (
         <div className="flex flex-col gap-3">
-          <p className="rounded-sm bg-quiet p-3 text-sm text-body">
+          <p className="text-[15px] leading-relaxed text-body">
             This is your studio, so you can&rsquo;t book it.
           </p>
           <Button asChild variant="secondary">
@@ -135,25 +106,26 @@ export function BookingPanel({
           </Button>
         </div>
       ) : isActive ? (
-        <Button size="lg" disabled={!ready} onClick={start}>
-          Book Workspace Now
-        </Button>
+        <>
+          <Button size="lg" disabled={!ready} onClick={start}>
+            Book Workspace Now
+          </Button>
+          <div className="flex items-start gap-3.5">
+            <Lamp className="w-7" />
+            <p className="text-[15px] leading-relaxed text-body">
+              This sends a request. The time is yours once {hostName} confirms it, and you pay them
+              directly.
+            </p>
+          </div>
+        </>
       ) : (
-        <p className="rounded-sm bg-quiet p-3 text-sm text-body">
-          This studio isn&rsquo;t taking booking requests right now.
-        </p>
+        <div className="flex items-start gap-3.5">
+          <Lamp className="w-7" />
+          <p className="text-[15px] leading-relaxed text-body">
+            This studio isn&rsquo;t taking booking requests right now.
+          </p>
+        </div>
       )}
-
-      <div className="flex items-start gap-2 rounded-sm bg-warning-soft p-3 text-xs leading-relaxed text-body">
-        <Info className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
-        <p>
-          You send a request first. It stays pending until the host confirms it, and only then is
-          the time yours.
-        </p>
-      </div>
-      <p className="text-xs leading-relaxed text-muted">
-        You pay the host directly. StudioSpace never handles the money.
-      </p>
 
       <BookingDialog
         studio={studio}

@@ -14,7 +14,6 @@ export default function MyListingsPage() {
     <div className="container-page pb-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <PageHeader
-          eyebrow="Hosting"
           title="My Studio Listings."
           description="All your studios in one place. Publish, update, pause or delete them here."
           className="max-w-2xl"

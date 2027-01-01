@@ -11,7 +11,6 @@ export default function ListingBookingsPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Hosting"
         title="Studio bookings."
         description="Requests and bookings for this space. You confirm or decline each one."
       />

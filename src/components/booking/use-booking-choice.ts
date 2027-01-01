@@ -27,6 +27,20 @@ function pickedFrom(params: URLSearchParams): Picked {
   };
 }
 
+/** The studio's confirmed bookings. Everything on the page shares one request. */
+const useBusyTimes = (studio: Studio) =>
+  useSWR<{ booked: BusyTime[] }>(`/studios/${studio.id}/availability`);
+
+/** The first day that still has a free time, or null when there is none. */
+export function useFreeDay(studio: Studio) {
+  const now = useNow();
+  const busy = useBusyTimes(studio).data?.booked;
+  return {
+    isReady: Boolean(now && busy),
+    freeDay: now && busy ? nextFreeDay(studio, busy, now) : null,
+  };
+}
+
 /**
  * The day, start time and length someone is choosing. Everything that can't be
  * booked any more drops out by itself when the busy times change.
@@ -35,9 +49,7 @@ export function useBookingChoice(studio: Studio) {
   const now = useNow();
   const params = useSearchParams();
   const [picked, setPicked] = useState<Picked>(() => pickedFrom(params));
-  const { data, error, mutate } = useSWR<{ booked: BusyTime[] }>(
-    `/studios/${studio.id}/availability`,
-  );
+  const { data, error, mutate } = useBusyTimes(studio);
   const busy = data?.booked;
   const isReady = Boolean(now && busy);
 

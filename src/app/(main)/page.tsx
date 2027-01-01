@@ -1,162 +1,149 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SearchBar } from "@/components/marketing/search-bar";
-import { FeaturedStudios } from "@/components/marketing/featured-studios";
+import { Lamp } from "@/components/lamp";
 import { CategoryGrid } from "@/components/marketing/category-grid";
-import { Reveal } from "@/components/reveal";
-import { Eyebrow } from "@/components/section";
+import { FeaturedStudios } from "@/components/marketing/featured-studios";
 import { Hero } from "@/components/marketing/hero";
 import { HomeSteps } from "@/components/marketing/home-steps";
 import { HostGuarantee } from "@/components/marketing/host-guarantee";
+import stamp from "@/components/marketing/stamp-on-dark.svg";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section";
+import { Button } from "@/components/ui/button";
+import { IMG } from "@/lib/photos";
 
 export default function HomePage() {
   return (
     <>
-      <div className="container-page pt-12 sm:pt-16 lg:pt-20">
-        <Hero />
-        <div className="mt-10 sm:mt-12">
-          <SearchBar />
-        </div>
-      </div>
-      <div className="flex flex-col gap-24 py-24 sm:gap-28 sm:py-28 lg:gap-32 lg:py-32">
+      <Hero />
+      <div className="py-20 sm:py-28">
         <FeaturedStudios />
-        <CategoryGrid />
-        <HomeSteps />
-        <WhyStudioSpace />
-        <HostCta />
-        <HostGuarantee />
-        <FinalCta />
       </div>
+      <CategoryGrid />
+      <HomeSteps />
+      <div className="flex flex-col gap-20 py-20 sm:gap-28 sm:py-28">
+        <WhyStudioSpace />
+        <HostGuarantee />
+      </div>
+      <HostCta />
+      <FinalCta />
     </>
   );
 }
 
+const REASONS = [
+  {
+    title: "Spaces for every idea",
+    copy: "From small recording rooms to full-scale production studios, find a space that fits your work.",
+  },
+  {
+    title: "Know what you're booking",
+    copy: "Explore photos, amenities, equipment, pricing and studio details before sending a request.",
+  },
+  {
+    title: "Direct connection",
+    copy: "Connect with space owners and arrange the details of your booking directly.",
+  },
+  {
+    title: "Built around your schedule",
+    copy: "Explore available dates and request the time that works for your project.",
+  },
+];
+
 function WhyStudioSpace() {
-  const features = [
-    {
-      n: "01",
-      title: "Spaces for every idea",
-      copy: "From small recording rooms to full-scale production studios, find a space that fits your work.",
-    },
-    {
-      n: "02",
-      title: "Know what you're booking",
-      copy: "Explore photos, amenities, equipment, pricing and studio details before sending a request.",
-    },
-    {
-      n: "03",
-      title: "Direct connection",
-      copy: "Connect with space owners and arrange the details of your booking directly.",
-    },
-    {
-      n: "04",
-      title: "Built around your schedule",
-      copy: "Explore available dates and request the time that works for your project.",
-    },
-  ];
-
   return (
-    <section aria-labelledby="why-heading" className="container-page">
-      <Reveal className="flex flex-col gap-4">
-        <Eyebrow>Made for creators</Eyebrow>
-        <h2
-          id="why-heading"
-          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
-        >
-          More than four walls. A place to make things happen.
-        </h2>
-        <p className="max-w-xl text-base text-body">
-          We bring creative people and creative spaces closer together, making it
-          easier to find the right environment for every project.
-        </p>
+    <section
+      aria-labelledby="why-heading"
+      className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16"
+    >
+      <Reveal className="relative min-h-96 overflow-hidden rounded-xl bg-night lg:min-h-[560px]">
+        <Image
+          src={IMG.stageMic}
+          alt="A microphone on stage in warm light"
+          fill
+          sizes="(min-width: 1024px) 46vw, 92vw"
+          className="object-cover"
+        />
+        <Image
+          src={stamp}
+          alt="StudioSpace, spaces for ideas"
+          className="absolute bottom-6 left-6 size-36 sm:bottom-7 sm:left-7"
+        />
       </Reveal>
-
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((f, i) => (
-          <Reveal key={f.n} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-5 bg-surface p-6 sm:p-8">
-              <p className="font-display text-4xl font-black tracking-[-0.04em] text-field">
-                {f.n}
-              </p>
-              <div className="flex flex-col gap-2">
-                <dt className="font-display text-lg font-bold tracking-[-0.025em] text-ink">
-                  {f.title}
-                </dt>
-                <dd className="text-sm leading-relaxed text-body">{f.copy}</dd>
-              </div>
+      <div className="flex flex-col justify-between gap-10">
+        <Reveal>
+          <SectionHeading
+            id="why-heading"
+            title="More than four walls. A place to make things happen."
+          />
+        </Reveal>
+        <dl>
+          {REASONS.map((reason) => (
+            <div
+              key={reason.title}
+              className="grid gap-x-8 gap-y-1.5 border-t border-edge py-6 last:pb-0 sm:grid-cols-[1fr_1.5fr]"
+            >
+              <dt className="type-card text-ink">{reason.title}</dt>
+              <dd className="leading-relaxed text-body">{reason.copy}</dd>
             </div>
-          </Reveal>
-        ))}
-      </dl>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
 
+/** Orange in both themes, so the text, outlines and buttons here don't change either. */
 function HostCta() {
   return (
-    <section aria-labelledby="host-cta-heading" className="container-page">
-      <Reveal className="relative overflow-hidden rounded-xl bg-brand-orange px-6 py-16 sm:px-12 sm:py-20">
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-10 select-none font-display text-[11rem] font-black leading-none tracking-[-0.06em] text-brand-charcoal/10 sm:text-[16rem]"
-        >
-          *
+    <section
+      aria-labelledby="host-cta-heading"
+      className="relative overflow-hidden bg-brand-orange text-brand-charcoal [--color-ink:var(--color-brand-charcoal)]"
+    >
+      <div className="container-page relative flex flex-col items-start justify-center gap-6 py-20 lg:min-h-[480px]">
+        <Lamp
+          lit
+          cord={8}
+          className="absolute right-16 top-0 hidden w-60 text-brand-charcoal lg:block xl:right-28 xl:w-[300px]"
+          glowClassName="fill-brand-canvas"
+        />
+        <h2 id="host-cta-heading" className="type-section max-w-[620px]">
+          Your space could inspire someone&rsquo;s next big idea.
+        </h2>
+        <p className="max-w-[520px] text-[17px] leading-relaxed">
+          Share your creative space with photographers, filmmakers, musicians and creators looking
+          for somewhere to make their next project happen.
         </p>
-        <div className="relative flex max-w-3xl flex-col items-start gap-5">
-          <p className="eyebrow !text-brand-charcoal/85">Have a creative space?</p>
-          <h2
-            id="host-cta-heading"
-            className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-brand-charcoal sm:text-5xl"
+        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button asChild variant="onOrange">
+            <Link href="/add-studio">List Your Space</Link>
+          </Button>
+          <Link
+            href="/how-it-works"
+            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:no-underline"
           >
-            Your space could inspire someone&rsquo;s next big idea.
-          </h2>
-          <p className="max-w-xl text-base leading-relaxed text-brand-charcoal/80">
-            Turn your creative space into an opportunity. Share it with
-            photographers, filmmakers, musicians and creators looking for
-            somewhere to make their next project happen.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button asChild variant="dark" size="lg">
-              <Link href="/add-studio">
-                List Your Space
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-            <p className="text-sm font-medium text-brand-charcoal">
-              Have questions?{" "}
-              <Link
-                href="/how-it-works"
-                className="underline underline-offset-4 hover:text-brand-charcoal/70"
-              >
-                Learn how hosting works.
-              </Link>
-            </p>
-          </div>
+            Learn how hosting works
+          </Link>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
 
+/** Runs straight on into the footer, which has the same background. */
 function FinalCta() {
   return (
-    <section aria-labelledby="final-cta-heading" className="container-page">
-      <Reveal className="flex flex-col items-center gap-5 border-y border-line py-20 text-center sm:py-24">
-        <h2
-          id="final-cta-heading"
-          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
-        >
-          Your next idea needs a place.
-        </h2>
-        <p className="max-w-md text-base text-body">
-          Explore creative spaces, find your fit and start making something
-          memorable.
-        </p>
-        <Button asChild size="lg" className="mt-2">
-          <Link href="/studios">Find Your Space</Link>
-        </Button>
-      </Reveal>
+    <section aria-labelledby="final-cta-heading" className="dark-section">
+      <div className="container-page pt-20 sm:pt-24">
+        <div className="flex flex-col items-start gap-6 border-b border-line pb-14 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="final-cta-heading" className="type-section">
+            Your next idea needs a place.
+          </h2>
+          <Button asChild>
+            <Link href="/studios">Find Your Space</Link>
+          </Button>
+        </div>
+      </div>
     </section>
   );
 }

@@ -39,7 +39,7 @@ export function GuestOnly({ children }: { children: React.ReactNode }) {
     if (user) router.replace(safeNext(new URLSearchParams(window.location.search).get("next")));
   }, [user, router]);
 
-  if (user) return <AuthGateSkeleton />;
+  if (user) return <div className="skeleton h-96 w-full rounded-sm" aria-busy="true" />;
   return <>{children}</>;
 }
 

@@ -5,7 +5,7 @@ import useSWR from "swr";
 import { ApiError } from "@/lib/api";
 import type { StudioPage } from "@/lib/types";
 import { LoadError } from "@/components/load-error";
-import { Logo } from "@/components/logo";
+import { DarkRoom } from "@/components/dark-room";
 import { StudioDetailContent } from "@/components/studio/studio-detail-content";
 import { Button } from "@/components/ui/button";
 
@@ -34,52 +34,45 @@ export function StudioDetails({ id, first }: { id: string; first: StudioPage | n
 
 function StudioNotFound() {
   return (
-    <div className="container-page flex flex-col items-center pb-32 pt-24 text-center">
-      <Logo className="text-4xl sm:text-5xl" />
-      <p className="eyebrow mt-10">Lost your way?</p>
-      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl">
-        We can&rsquo;t find this studio.
-      </h1>
-      <p className="mt-5 max-w-md text-lg leading-relaxed text-body">
-        The host may have taken it down, or the link may be wrong. If it&rsquo;s your own draft,
-        log in to see it.
-      </p>
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Button asChild>
-          <Link href="/studios">Explore Studios</Link>
-        </Button>
-        <Button asChild variant="secondary">
-          <Link href="/">Return to Home</Link>
-        </Button>
-      </div>
-    </div>
+    <DarkRoom
+      title="We can't find this studio."
+      action={
+        <>
+          <Button asChild>
+            <Link href="/studios">Explore Studios</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href="/">Return to Home</Link>
+          </Button>
+        </>
+      }
+    >
+      The host may have taken it down, or the link may be wrong. If it&rsquo;s your own draft, log
+      in to see it.
+    </DarkRoom>
   );
 }
 
 export function StudioDetailsSkeleton() {
   return (
     <div className="container-page pb-24 pt-6" aria-busy="true">
-      <div className="skeleton h-4 w-64 max-w-full" />
-      <div className="mt-8 flex flex-col gap-4">
-        <div className="skeleton h-12 w-full max-w-2xl" />
-        <div className="skeleton h-4 w-56" />
-      </div>
-      <div className="mt-10 grid gap-3 lg:grid-cols-[5fr_4fr]">
-        <div className="skeleton aspect-[16/10]" />
-        <div className="grid grid-cols-2 gap-3">
-          <div className="skeleton aspect-[4/3] lg:aspect-auto" />
-          <div className="skeleton aspect-[4/3] lg:aspect-auto" />
-          <div className="skeleton aspect-[4/3] lg:aspect-auto" />
-          <div className="skeleton aspect-[4/3] lg:aspect-auto" />
+      <div className="skeleton h-5 w-64 max-w-full rounded-xs" />
+      <div className="skeleton mt-6 h-14 w-full max-w-2xl rounded-sm" />
+      <div className="skeleton mt-5 h-5 w-72 max-w-full rounded-xs" />
+      <div className="mt-9 grid gap-3 lg:h-[clamp(400px,38vw,560px)] lg:grid-cols-[2fr_1fr]">
+        <div className="skeleton aspect-[4/3] rounded-md sm:aspect-[16/10] lg:aspect-auto" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+          <div className="skeleton aspect-[4/3] rounded-md lg:aspect-auto" />
+          <div className="skeleton aspect-[4/3] rounded-md lg:aspect-auto" />
         </div>
       </div>
-      <div className="mt-16 grid gap-16 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+      <div className="mt-14 grid gap-16 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-x-20">
         <div className="flex flex-col gap-8">
-          <div className="skeleton h-8 w-72 max-w-full" />
-          <div className="skeleton h-24 w-full max-w-2xl" />
-          <div className="skeleton h-40 w-full max-w-2xl" />
+          <div className="skeleton h-16 w-full max-w-2xl rounded-sm" />
+          <div className="skeleton h-28 w-full rounded-sm" />
+          <div className="skeleton h-40 w-full max-w-2xl rounded-sm" />
         </div>
-        <div className="skeleton h-[480px] w-full rounded-md" />
+        <div className="skeleton h-[560px] w-full rounded-lg" />
       </div>
     </div>
   );

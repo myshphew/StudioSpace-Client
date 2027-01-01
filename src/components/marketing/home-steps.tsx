@@ -1,74 +1,45 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Eyebrow } from "@/components/section";
+import { LampSteps, type LampStep } from "@/components/marketing/lamp-steps";
+import { SectionHeading } from "@/components/section";
 import { Button } from "@/components/ui/button";
 
-const STEPS = [
+const STEPS: LampStep[] = [
   {
-    n: "01",
     title: "Discover Spaces",
     copy: "Search by location, type, price and date, and look around with photos and equipment lists.",
   },
   {
-    n: "02",
     title: "Select Shoot Hours",
     copy: "Pick a day and a start time in the calendar. Taken times are crossed out.",
   },
   {
-    n: "03",
     title: "Book Instantly",
-    copy: "Send your booking on the spot. It's pending until the host confirms it, and then the time is yours.",
+    copy: "Send your booking on the spot. The lamp comes on when the host confirms it, and then the time is yours.",
+    isLit: true,
   },
   {
-    n: "04",
     title: "Create & Produce",
     copy: "Get the exact address, pay the host directly and make the thing you came to make.",
+    isLit: true,
   },
 ];
 
-/** Dark editorial how-it-works band for the homepage. */
 export function HomeSteps() {
   return (
-    <section aria-labelledby="steps-heading" className="relative">
-      <div className="dark-section py-20 text-ink sm:py-28">
-        <div className="container-page">
-          <Eyebrow className="!text-muted">Simple by design</Eyebrow>
-          <h2
+    <section aria-labelledby="steps-heading" className="bg-quiet">
+      <div className="container-page grid gap-x-16 gap-y-12 pb-20 sm:pb-24 xl:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
+        <div className="flex flex-col items-start gap-6 pt-20 sm:pt-24">
+          <SectionHeading
             id="steps-heading"
-            className="mt-4 max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl"
-          >
-            How booking works.
-          </h2>
-          <p className="mt-4 max-w-lg text-base text-muted">
-            Four steps from idea to creation. Most of your time should go into the work, not the
-            booking.
-          </p>
-
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step) => (
-              <li key={step.n} className="flex flex-col gap-6 bg-night p-6 sm:p-8">
-                <p className="font-display text-6xl font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-edge)]">
-                  {step.n}
-                </p>
-                <div className="flex flex-col gap-2">
-                  <p className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
-                    {step.title}
-                  </p>
-                  <p className="text-sm leading-relaxed text-muted">{step.copy}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-10 flex items-center gap-4">
-            <Button asChild variant="onDark">
-              <Link href="/how-it-works">
-                See How It Works
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-          </div>
+            title="How booking works."
+            description="Four steps from idea to creation. Until the host says yes, your request is waiting and nothing is booked."
+          />
+          <Button asChild variant="secondary">
+            <Link href="/how-it-works">See How It Works</Link>
+          </Button>
         </div>
+        {/* On wide screens the lamps hang from the top of the section instead of a rail. */}
+        <LampSteps steps={STEPS} className="xl:border-t-0" />
       </div>
     </section>
   );

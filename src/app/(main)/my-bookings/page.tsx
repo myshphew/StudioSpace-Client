@@ -11,7 +11,6 @@ export default function MyBookingsPage() {
   return (
     <div className="container-page pb-24">
       <PageHeader
-        eyebrow="Your sessions"
         title="My Bookings."
         description="A request stays pending until the host confirms it. Only confirmed bookings hold your time."
       />

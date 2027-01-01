@@ -3,18 +3,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-xs px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]",
+  "inline-flex items-center gap-2 rounded-xs px-2.5 py-1 text-[13px] font-semibold leading-5",
   {
     variants: {
       tone: {
         neutral: "bg-quiet text-body",
-        outline: "border border-edge bg-transparent text-muted",
-        success: "bg-success-soft text-success",
-        warning: "bg-warning-soft text-warning",
+        /* Has a lamp in it, so it stays plain around the glow. */
+        lamp: "border border-edge bg-surface text-ink",
         error: "bg-error-soft text-error",
-        info: "bg-info-soft text-info",
-        orange: "bg-brand-orange text-brand-charcoal",
-        dark: "bg-strong text-on-strong",
       },
     },
     defaultVariants: { tone: "neutral" },
@@ -26,9 +22,7 @@ function Badge({
   tone,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
-  return (
-    <span className={cn(badgeVariants({ tone }), className)} {...props} />
-  );
+  return <span className={cn(badgeVariants({ tone }), className)} {...props} />;
 }
 
 export { Badge };

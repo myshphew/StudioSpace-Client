@@ -51,7 +51,7 @@ export function RequestList({
         {TABS.map((t) => (
           <TabsTrigger key={t.value} value={t.value}>
             {t.label}
-            <span className="ml-1.5 text-xs text-muted">{inTab(t.statuses).length}</span>
+            <span className="ml-1.5 font-sans text-sm font-medium tracking-normal text-muted">{inTab(t.statuses).length}</span>
           </TabsTrigger>
         ))}
       </TabsList>

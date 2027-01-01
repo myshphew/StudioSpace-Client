@@ -47,8 +47,8 @@ export function ChipPicker({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <p className="text-[13px] font-medium text-body">{label}</p>
-        {hint ? <p className="text-[13px] leading-relaxed text-muted">{hint}</p> : null}
+        <p className="text-[15px] font-semibold text-ink">{label}</p>
+        {hint ? <p className="text-sm leading-relaxed text-muted">{hint}</p> : null}
       </div>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
@@ -89,13 +89,13 @@ export function ChipPicker({
           value={custom}
           onChange={(e) => setCustom(e.target.value)}
           placeholder="Add your own..."
-          className="h-10 w-full max-w-56 rounded-sm border border-field bg-surface px-3 text-sm text-ink placeholder:text-muted outline-none hover:border-muted focus:border-ink"
+          className="h-11 w-full max-w-56 rounded-sm border border-field bg-surface px-3 text-sm text-ink placeholder:text-muted outline-none hover:border-muted focus:border-ink"
         />
         <button
           type="button"
           onClick={addCustom}
           disabled={!custom.trim()}
-          className="h-10 shrink-0 rounded-sm border border-edge px-4 text-sm font-semibold text-ink transition-colors hover:border-ink disabled:opacity-50"
+          className="h-11 shrink-0 rounded-sm border border-field px-4 text-sm font-semibold text-ink transition-colors hover:border-ink disabled:opacity-50"
         >
           {addLabel}
         </button>
@@ -106,9 +106,9 @@ export function ChipPicker({
 
 function cnChip(active: boolean) {
   return [
-    "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
+    "min-h-10 rounded-full border px-4 text-[15px] transition-colors",
     active
       ? "border-ink bg-strong text-on-strong"
-      : "border-edge bg-transparent text-body hover:border-muted",
+      : "border-field text-ink hover:border-ink hover:bg-quiet",
   ].join(" ");
 }
