@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
-import { PageHeader, SectionHeading } from "@/components/section";
+import { HouseRules } from "@/components/about/house-rules";
+import { OneRoom } from "@/components/about/one-room";
+import { Room, roomColours } from "@/components/about/room-drawing";
+import { CategoryCount } from "@/components/marketing/category-count";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
-import { IMG } from "@/lib/photos";
-import { CategoryCount } from "@/components/marketing/category-count";
 
 export const metadata = {
   title: "About",
@@ -14,156 +14,99 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
-        title="Built on the idea that great work needs a place to happen."
-        description="StudioSpace is a marketplace where creators find inspiring, bookable production spaces — and studio owners turn their space into an opportunity."
+    <>
+      <OneRoom
+        title="Great work needs a place to happen."
+        intro="Rooms like this one used to sit empty, while the people who needed them worked in cafés and spare rooms. So we opened the doors."
       />
-
-      <Reveal className="mt-20">
-        <figure className="relative flex aspect-[16/9] items-end overflow-hidden rounded-xl border border-line sm:aspect-[2/1]">
-          <Image
-            src={IMG.photographerStreet}
-            alt="A photographer taking a picture on a busy street"
-            fill
-            sizes="(min-width: 1280px) 72vw, 92vw"
-            className="object-cover"
-          />
-          <figcaption className="m-5 rounded-sm bg-surface px-3.5 py-2.5 text-sm font-medium sm:m-8">
-            Every project starts somewhere.
-          </figcaption>
-        </figure>
-      </Reveal>
-
-      {/* Story */}
-      <Reveal as="section" className="mt-24 grid gap-10 lg:grid-cols-3 lg:gap-16">
-        <h2 className="type-block text-ink">Our story</h2>
-        <div className="max-w-2xl flex flex-col gap-5 text-lg leading-relaxed text-body lg:col-span-2">
-          <p>
-            StudioSpace started from an obvious frustration: the creative work in
-            this city was everywhere, but the spaces for it were hard to find.
-            Great rooms — a daylight loft, a purpose-built cyclorama, a
-            soundproofed podcast corner — sat quiet between bookings while
-            creators settled for cafés and spare rooms.
-          </p>
-          <p>
-            So we built the directory we wished existed. One place where studio
-            owners show their space honestly — photos, hours, equipment, rules —
-            and creators can compare, choose and send a booking request without
-            ten phone calls.
-          </p>
-          <p>
-            We started in Dhaka, where finding a studio often still means word of
-            mouth and a chain of DMs. If it works here, it works anywhere clubs,
-            collectives and small crews make things under the same pressure.
-          </p>
-        </div>
-      </Reveal>
-
-      {/* Values */}
-      <Reveal className="mt-24">
-        <SectionHeading
-          title="Four things we refuse to compromise."
-        />
-      </Reveal>
-      <div className="mt-12 grid gap-x-16 gap-y-12 sm:grid-cols-2">
-        {VALUES.map((v) => (
-          <Reveal key={v.title} className="h-full">
-            <div className="flex h-full flex-col gap-3">
-              <h3 className="type-card text-ink">{v.title}</h3>
-              <p className="max-w-md leading-relaxed text-body">{v.copy}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Numbers band */}
-      <Reveal as="section" className="mt-24">
-        <div className="dark-section rounded-xl px-8 py-14 sm:px-12">
-          <h2 className="type-block">Where we are today</h2>
-          <dl className="mt-10 grid gap-10 sm:grid-cols-3">
-            {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col gap-2">
-                <dt className="text-[15px] font-semibold">{s.label}</dt>
-                <dd className="font-display text-6xl font-bold tracking-[-0.05em] sm:text-7xl">
-                  {s.value}
-                </dd>
-                <dd className="max-w-xs text-[15px] text-muted">{s.note}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted">
-            We are just getting started. The studios, hosts and reviews you see
-            first are samples that show how StudioSpace works.
-          </p>
-        </div>
-      </Reveal>
-
-      {/* Markets */}
-      <Reveal as="section" className="mt-24 grid gap-10 lg:grid-cols-3 lg:gap-16">
-        <h2 className="type-block text-ink">Why one city</h2>
-        <div className="max-w-2xl flex flex-col gap-5 text-base leading-relaxed text-body lg:col-span-2">
-          <p>
-            We&rsquo;d rather go deep than wide. One city, every neighbourhood in
-            it, every kind of space — photography, film, music, podcasts, art.
-            When you search, the results should be real: hours you can book,
-            gear that&rsquo;s actually there, hosts who actually respond.
-          </p>
-          <p>
-            And because bookings are reviewed by hosts, both sides deal with a
-            person, not just a system. That&rsquo;s the part we never want to
-            smooth away.
-          </p>
-        </div>
-      </Reveal>
-
-      {/* CTA */}
-      <Reveal as="section" className="mt-24 flex flex-col items-center gap-5 border-y border-line py-20 text-center sm:py-24">
-        <h2 className="type-section max-w-2xl text-ink">
-          Come make something with us.
-        </h2>
-        <p className="max-w-md text-base text-body">
-          Whether you&rsquo;re looking for a space or opening one, StudioSpace
-          works best when you do.
-        </p>
-        <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg">
-            <Link href="/studios">Explore Studios</Link>
-          </Button>
-          <Button asChild size="lg" variant="secondary">
-            <Link href="/contact">Get In Touch</Link>
-          </Button>
-        </div>
-      </Reveal>
-    </div>
+      <OneCity />
+      <HouseRules />
+      <NextMorning />
+    </>
   );
 }
 
-const VALUES = [
+const FACTS = [
+  { title: "1 city", copy: "Dhaka, in every neighbourhood." },
   {
-    title: "Direct and honest",
-    copy: "Listings show the real space — the good light and the tight corners. Booking happens between people, and details stay in plain sight from request to confirmation.",
+    title: (
+      <>
+        <CategoryCount /> kinds of space
+      </>
+    ),
+    copy: "From photo studios to art workshops.",
   },
-  {
-    title: "Creators set the agenda",
-    copy: "We build around the session: short lead times, flexible durations, no shiny upsells on the way to the calendar.",
-  },
-  {
-    title: "Hosts keep the upper hand on their home turf",
-    copy: "No booking happens without the host's approval. Set your hours, your policies and your pace — it's your space first.",
-  },
-  {
-    title: "Small is a feature",
-    copy: "One-person shoots and two-hour podcast sessions are as welcome as full production days. Every listing says its minimum so no one's guessing.",
-  },
+  { title: "No booking fees", copy: "You pay the host directly. We take no cut." },
 ];
 
-const STATS = [
-  { label: "City to start with", value: "1", note: "Dhaka, in every neighbourhood." },
-  {
-    label: "Kinds of space",
-    value: <CategoryCount />,
-    note: "From photo studios to art workshops.",
-  },
-  { label: "Booking fees", value: "$0", note: "You pay the host directly. We take no cut." },
-];
+function OneCity() {
+  return (
+    <section aria-labelledby="city-heading" className="dark-section py-20 lg:py-28">
+      <Reveal className="container-page">
+        <h2 id="city-heading" className="type-section">
+          One city, done well.
+        </h2>
+        <p className="mt-4 max-w-[580px] text-lg leading-relaxed text-muted">
+          We would rather know Dhaka properly than be everywhere. So the hours are real, the gear
+          is there, and a person answers.
+        </p>
+        <ul className="mt-14 grid gap-7 md:grid-cols-3 md:gap-10">
+          {FACTS.map((fact) => (
+            <li key={fact.copy} className="border-t border-edge pt-5">
+              <h3 className="font-display text-[clamp(1.625rem,2.5vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.035em]">
+                {fact.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-muted">{fact.copy}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-12 max-w-[580px] text-[15px] leading-relaxed text-muted">
+          We are just getting started. The studios, hosts and reviews you see first are samples
+          that show how StudioSpace works.
+        </p>
+      </Reveal>
+    </section>
+  );
+}
+
+/** The same room, free again. It is always morning here, so the words are black in both themes. */
+function NextMorning() {
+  return (
+    <section
+      aria-labelledby="next-heading"
+      style={roomColours("morning")}
+      className="@container relative overflow-clip text-brand-charcoal [--color-field:var(--color-brand-charcoal)] [--color-ink:var(--color-brand-charcoal)]"
+    >
+      <div className="absolute inset-0 [--room:96cqw] beside:[--room:min(620px,56cqw)]">
+        <Room />
+      </div>
+      <div className="container-page relative pb-[calc(96cqw+24px)] pt-18 beside:min-h-[56cqw] beside:py-24 lg:min-h-160">
+        <div className="beside:max-w-[min(44cqw,560px)]">
+          <h2 id="next-heading" className="type-page">
+            Tomorrow at 8, it could be you.
+          </h2>
+          <p className="mt-5 max-w-[420px] text-balance text-lg leading-relaxed">
+            Find a room for your idea, or open the door to yours.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild>
+              <Link href="/studios">Explore Studios</Link>
+            </Button>
+            <Button asChild variant="secondary" className="hover:bg-white/40">
+              <Link href="/add-studio">List Your Space</Link>
+            </Button>
+          </div>
+          <p className="mt-4">
+            Something else on your mind?{" "}
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:no-underline"
+            >
+              Get In Touch
+            </Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

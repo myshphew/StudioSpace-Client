@@ -4,7 +4,6 @@ const base = (id: string) =>
 
 export const IMG = {
   photoStudioCyc: base("1471341971476-ae15ff5dd4ea"),
-  photographerStreet: base("1493863641943-9b68992a8d07"),
   musicRoomGuitars: base("1598488035139-bdbb2231ce04"),
   sm7bDark: base("1590602847861-f357a9332bbc"),
   rehearsalRoom: base("1514320291840-2e0a9bf2a9ae"),
