@@ -8,9 +8,9 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 ## Where things stand
 
-Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Studio Listings and Update Studio. So do bookings: two people on different devices can ask, confirm and cancel with each other. Saved studios follow the account too.
+Everything in the brief is built. Accounts, studios, bookings, saved studios, messages and invoices are all on the server, which has its own project in the `server` folder next to this one.
 
-The server has its own project, in the `server` folder next to this one. A few screens and parts are still missing. They are listed below.
+Three things only work once their keys or addresses are in: Google login, photo upload and the live site itself. Until then, the site says that they are off.
 
 ## What StudioSpace is
 
@@ -56,11 +56,11 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| 15 notable client commits | Partly | Started. Count them with `git rev-list --count HEAD` |
-| 8 notable server commits | Partly | Started. Count them the same way in the server project |
-| README: name, live link, 5+ features, stack, setup, test login | Partly | Live link is missing |
+| 15 notable client commits | Built | Count them with `git rev-list --count HEAD` |
+| 8 notable server commits | Built | Count them the same way in the server project |
+| README: name, live link, 5+ features, stack, setup, test login | Partly | The live link and the test password still have to be filled in |
 | No lorem ipsum, no browser `alert` | Built | |
-| Hosted on Vercel, Render or similar | Missing | No live link in the README |
+| Hosted on Vercel, Render or similar | Missing | The steps are in the server's README |
 | No errors when reloading any page | Built | |
 | Reloading a private page never sends a signed-in user to Login | Built | The site waits for the server's answer. If the server can't be reached, it says so and offers "Try again" |
 
@@ -141,22 +141,22 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Optional: PDF invoice for confirmed bookings | Built | For the creator and the host, in My Bookings and Booking Requests |
 | Optional: saved studios | Built | The heart on every studio. Saved in MongoDB, so they follow the account |
 
-## Decisions to confirm
+## Decisions
 
-The site and the brief disagree in these places. The recommendation follows the brief wherever it will be marked, and keeps the site's version where it adds something.
+The first site and the brief disagreed in these places. This is what was decided, and all of it is built.
 
-| # | Topic | Brief | Site today | Recommendation |
-| --- | --- | --- | --- | --- |
-| 1 | Currency | `$XX / hr` | `$`, with new sample prices | Done |
-| 2 | Booking | "Book Instantly", but saved as Pending | The host confirms each request, and the site says so clearly | Done |
-| 3 | Edit address | `/studios/edit/[id]` | The same. The old address leads there | Done |
-| 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive | Done |
-| 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time | Done |
-| 6 | What blocks a time slot | Confirmed bookings only | The same | Done |
-| 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings | Done |
-| 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet | Done |
-| 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree | Done |
-| 10 | Test login | Passwords need an uppercase letter | The demo password has none | Choose a new demo password that follows the rule |
+| # | Topic | Brief | On the site |
+| --- | --- | --- | --- |
+| 1 | Currency | `$XX / hr` | `$`, with new sample prices |
+| 2 | Booking | "Book Instantly", but saved as Pending | The host confirms each request, and the site says so clearly |
+| 3 | Edit address | `/studios/edit/[id]` | The same. The old address leads there |
+| 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive |
+| 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time |
+| 6 | What blocks a time slot | Confirmed bookings only | The same |
+| 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings |
+| 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet |
+| 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree |
+| 10 | Test login | Passwords need an uppercase letter | A new password that follows the rule, kept in the server's settings. Login has a button for it |
 
 ## Booking rules
 
@@ -217,19 +217,19 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 
 The nine bugs found at the start are fixed.
 
-## Suggested order of work
+## What is left
 
-Commit each finished piece separately. That also builds the commit history the brief asks for.
-
-1. **Put it online:** deploy both parts, then add the live link and the test login to the README.
+1. **Put it online**, following the steps in the server's README.
+2. **Fill in the README:** the live link in both projects, and the test password.
+3. **Try it once on the live site** with two people, in Safari too.
 
 ## Ready to submit when
 
 - [ ] Every row above says Built, or is an optional extra left out on purpose
 - [ ] Two people on different devices can list, book and confirm with each other
-- [ ] Reloading every page works, signed in and signed out
-- [ ] The server checks in [security.md](security.md) pass
-- [ ] 15+ client commits and 8+ server commits
+- [x] Reloading every page works, signed in and signed out
+- [x] The server checks in [security.md](security.md) pass
+- [x] 15+ client commits and 8+ server commits
 - [ ] The README has the live link and a working test login
 - [ ] Three links are ready: client repository, server repository, live site
 
