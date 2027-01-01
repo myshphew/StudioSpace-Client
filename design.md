@@ -187,6 +187,14 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 
+**One room, one day** ([one-room.tsx](src/components/about/one-room.tsx)): the top of the About page. An empty room stays in view while you scroll, and a photographer, a painter, a podcast and a band use it at 8 AM, 12 PM, 4 PM and 8 PM. The buttons with the times do the same as scrolling. The page ends in the same room the next morning.
+
+- The colours of each time are in [room-drawing.tsx](src/components/about/room-drawing.tsx), and the things in the room are in [room-things.tsx](src/components/about/room-things.tsx). They are large solid shapes in charcoal, cream, orange, honey and clay, without outlines, words or a lamp.
+- Only the empty room changes with the theme (`--color-empty-*`). Every other time has its own light.
+- Words never lie on the drawing. They are beside it on desktops and above it on phones. On screens under 480px tall nothing stays in view, and the buttons change the room.
+
+**House rules** ([house-rules.tsx](src/components/about/house-rules.tsx)): our four promises on a sheet of white paper, taped to the About page. White in both themes, like the photo prints.
+
 **Steps** ([steps.tsx](src/components/marketing/steps.tsx)): a line, a large number, a title and a sentence for each step. Only for things that happen in that order.
 
 **Selected tab, page or category:** bold text with a thin line under it. Use the `line-mark` class. In the account menu beside the page, the current one has a quiet background instead.
@@ -225,6 +233,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 - The big lamp switches on once, just after the page opens.
 - Sections fade up 16px over about half a second the first time they appear.
+- On the About page, the light and the things in the room change over about a second as you scroll.
 - Photos grow very slightly when hovered. Dialogs open in 200ms.
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
 
