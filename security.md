@@ -142,6 +142,7 @@ The server decides this on every request. Hiding a button is helpful, but it is 
 | `GET`, `PUT`, `DELETE /api/favorites` | Signed in | Own favourites only |
 | `POST /api/uploads` | Signed in | Size and type limits |
 | `POST /api/newsletter`, `/api/contact` | Everyone | Strict request limit |
+| `GET /api/my-address` | Everyone | Only ever shows visitors their own address |
 
 In Express, register `/api/studios/mine` before `/api/studios/:id`, or "mine" will be treated as an id.
 
@@ -284,7 +285,7 @@ The brief wants test credentials in the README, so that account is public. Make 
 
 ## Limits and headers
 
-**Request limits.** Passwords here can be short, so slowing down guessing matters. Better Auth limits requests by default on the live site. Add limits to your own routes as well, especially bookings, uploads, contact and newsletter. Requests pass through Vercel and then your server's host, so follow Better Auth's `ipAddress` settings. Otherwise, all visitors could be counted as one person.
+**Request limits.** Passwords here can be short, so slowing down guessing matters. Login, register, bookings, new studios, uploads, contact and newsletter all have limits. Signed-in people are counted by account, everyone else by address. The server's README lists the numbers and explains `TRUST_PROXY`, which tells visitors apart on the live site.
 
 **Headers for the site**
 
