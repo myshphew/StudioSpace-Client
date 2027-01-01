@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { api, ApiError, errorMessage } from "@/lib/api";
+import { useSettings } from "@/lib/hooks";
 import { useSession } from "@/lib/auth/session";
 import { GoogleButton } from "@/components/forms/google-button";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ function googleProblem(code: string | null) {
 
 export function LoginForm() {
   const { refresh } = useSession();
+  const settings = useSettings();
   const googleError = googleProblem(useSearchParams().get("error"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,6 +53,19 @@ export function LoginForm() {
           ? "That email and password don't match. Try again, or create an account."
           : errorMessage(error),
       );
+    }
+    setBusy(false);
+  };
+
+  const logInToTestAccount = async () => {
+    setFormError(null);
+    setBusy(true);
+    try {
+      await api("/test-login", { method: "POST" });
+      await refresh();
+      toast.success("You're using the test account.");
+    } catch (error) {
+      setFormError(errorMessage(error));
     }
     setBusy(false);
   };
@@ -97,9 +112,12 @@ export function LoginForm() {
           placeholder="Your password"
         />
         {showResetNote ? (
-          <p role="status" className="rounded-sm bg-info-soft px-4 py-3 text-[13px] leading-relaxed text-info">
-            Password reset isn&rsquo;t available yet. If you can&rsquo;t remember your
-            password, create a new account with another email.
+          <p
+            role="status"
+            className="rounded-sm bg-info-soft px-4 py-3 text-[13px] leading-relaxed text-info"
+          >
+            Password reset isn&rsquo;t available yet. If you can&rsquo;t remember your password,
+            create a new account with another email.
           </p>
         ) : null}
       </div>
@@ -110,6 +128,19 @@ export function LoginForm() {
 
       <OrDivider />
       <GoogleButton />
+      {settings?.testLogin ? (
+        <p className="text-center text-sm text-neutral-700">
+          Just looking around?{" "}
+          <button
+            type="button"
+            onClick={logInToTestAccount}
+            disabled={busy}
+            className="-my-2 py-2 font-semibold text-neutral-950 underline underline-offset-4 disabled:opacity-50"
+          >
+            Use the test account
+          </button>
+        </p>
+      ) : null}
     </form>
   );
 }
