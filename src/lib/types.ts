@@ -9,10 +9,14 @@ export type StudioCategory =
 
 export type ListingStatus = "draft" | "active" | "paused" | "archived";
 
-export type BookingStatus = "pending" | "confirmed" | "declined" | "cancelled";
-
-/** Booking status including derived states shown in the UI. */
-export type BookingDisplayStatus = BookingStatus | "expired" | "completed";
+/** The last two follow from the time. The server works them out. */
+export type BookingStatus =
+  | "pending"
+  | "confirmed"
+  | "declined"
+  | "cancelled"
+  | "expired"
+  | "completed";
 
 export type CancellationPolicy = "flexible" | "moderate" | "strict";
 
@@ -45,6 +49,8 @@ export interface StudioSummary {
   status: ListingStatus;
   /** Only in search results. */
   availability?: Availability;
+  /** Only in your own list: requests that still need an answer. */
+  waiting?: number;
 }
 
 /** One page of search results. */
@@ -125,28 +131,29 @@ export interface Booking {
   /** Copied in, so a booking still makes sense when the studio changes. */
   studioName: string;
   studioImage: string | null;
+  studioArea: string;
   /** id of the user who made the booking (the creator). */
   creatorId: string;
   creatorName: string;
   creatorEmail: string;
   /** id of the user who owns the studio (the host). */
   hostId: string;
-  message?: string;
+  message: string;
   /** `yyyy-mm-dd` */
   date: string;
-  /** `HH:mm` */
-  start: string;
+  /** Minutes after midnight, in Dhaka. */
+  startMin: number;
+  endMin: number;
   hours: number;
   hourlyRate: number;
   securityDeposit: number;
   total: number;
   status: BookingStatus;
-  createdAt: number;
-}
-
-export interface CreateBookingInput {
-  date: string;
-  start: string;
-  hours: number;
-  message?: string;
+  /** Why it was closed, when neither person did it themselves. */
+  closedReason?: string;
+  createdAt: string;
+  /** Only for the creator, once the booking is confirmed. */
+  address?: string | null;
+  hostName?: string | null;
+  hostEmail?: string | null;
 }

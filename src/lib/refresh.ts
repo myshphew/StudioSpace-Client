@@ -13,3 +13,10 @@ const forget = (...starts: string[]) =>
 
 /** Call after adding, changing or deleting a studio. */
 export const refreshStudios = () => forget("/studios");
+
+/** Call after any change to a booking. Lists on screen stay up while they load again. */
+export const refreshBookings = () =>
+  mutate(
+    (key) =>
+      typeof key === "string" && (key.startsWith("/bookings") || key.startsWith("/studios")),
+  );

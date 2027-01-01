@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
 import useSWR from "swr";
 import * as store from "@/lib/demo/store";
 import type { DemoData } from "@/lib/demo/store";
-import { todayISO } from "@/lib/format";
+import { dhakaClock, minutesOf, todayISO } from "@/lib/format";
+import type { Moment } from "@/lib/schedule";
 
 /**
  * Read the demo data store with SSR-safe semantics: prerender/first paint see
@@ -22,7 +23,14 @@ export function useToday() {
   return useSyncExternalStore(watchDay, todayISO, () => "");
 }
 
-/** Looks at the clock every minute, for pages left open past midnight. */
+/** The time in Dhaka, or null until the page runs in the browser. */
+export function useNow(): Moment | null {
+  const clock = useSyncExternalStore(watchDay, dhakaClock, () => "");
+  if (!clock) return null;
+  return { date: clock.slice(0, 10), minutes: minutesOf(clock.slice(11)) };
+}
+
+/** Looks at the clock every minute, for pages left open for a long time. */
 function watchDay(onChange: () => void) {
   const timer = setInterval(onChange, 60_000);
   return () => clearInterval(timer);

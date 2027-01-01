@@ -3,16 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import type { Booking } from "@/lib/types";
-import { useSession } from "@/lib/auth/session";
-import * as store from "@/lib/demo/store";
-import type { DisplayStatus } from "@/lib/demo/store";
-import { useDemoData } from "@/lib/hooks";
-import { formatMoney, endLabel, formatShortDate } from "@/lib/format";
+import { Mail, MapPin } from "lucide-react";
+import type { Booking, BookingStatus } from "@/lib/types";
+import { api, errorMessage } from "@/lib/api";
+import { useMyBookings } from "@/lib/bookings";
+import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
+import { refreshBookings } from "@/lib/refresh";
 import { EmptyState } from "@/components/empty-state";
+import { LoadError } from "@/components/load-error";
 import { BookingStatusBadge } from "@/components/status";
+import { StudioImage } from "@/components/studio/studio-image";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -21,145 +22,90 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { StudioImage } from "@/components/studio/studio-image";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const TABS = [
+const TABS: { value: string; label: string; statuses?: BookingStatus[] }[] = [
   { value: "all", label: "All" },
-  { value: "pending", label: "Pending" },
-  { value: "confirmed", label: "Confirmed" },
-  { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
-  { value: "declined", label: "Declined" },
-] as const;
-
-type TabValue = (typeof TABS)[number]["value"];
+  { value: "pending", label: "Pending", statuses: ["pending"] },
+  { value: "confirmed", label: "Confirmed", statuses: ["confirmed"] },
+  { value: "completed", label: "Completed", statuses: ["completed"] },
+  { value: "cancelled", label: "Cancelled", statuses: ["cancelled"] },
+  { value: "declined", label: "Not accepted", statuses: ["declined", "expired"] },
+];
 
 export function BookingsContent() {
-  const { user, ready } = useSession();
-  const data = useDemoData();
+  const { data, error, mutate } = useMyBookings();
+  const [tab, setTab] = useState("all");
 
-  const [tab, setTab] = useState<TabValue>("all");
+  if (!data) {
+    if (error) return <LoadError error={error} onRetry={() => mutate()} />;
+    return <ListSkeleton />;
+  }
 
-  if (!user || !ready) return null;
-
-  // Pure derivation from the subscribed snapshot — the same filter + sort
-  // the store getter applies, evaluated from data the component owns.
-  const bookings = data.bookings
-    .filter((b) => b.creatorId === user.id)
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-
-  const inTab = (b: Booking) => {
-    const display = store.displayStatus(b);
-    switch (tab) {
-      case "all":
-        return true;
-      case "pending":
-        return display === "pending" || display === "expired";
-      case "confirmed":
-        return display === "confirmed";
-      case "completed":
-        return display === "completed";
-      case "cancelled":
-        return display === "cancelled";
-      case "declined":
-        return display === "declined";
-    }
-  };
-
-  const visible = bookings.filter(inTab);
-  const countFor = (value: TabValue) =>
-    bookings.filter((b) => inTabFor(value, b)).length;
+  const inTab = (statuses?: BookingStatus[]) =>
+    statuses ? data.bookings.filter((b) => statuses.includes(b.status)) : data.bookings;
+  const visible = inTab(TABS.find((t) => t.value === tab)?.statuses);
 
   return (
-    <Tabs value={tab} onValueChange={(v) => setTab(v as TabValue)}>
-      <TabsList className="w-full sm:w-auto">
+    <Tabs value={tab} onValueChange={setTab}>
+      <TabsList>
         {TABS.map((t) => (
           <TabsTrigger key={t.value} value={t.value}>
             {t.label}
-            <span className="ml-1.5 text-xs text-neutral-500">{countFor(t.value)}</span>
+            <span className="ml-1.5 text-xs text-neutral-500">{inTab(t.statuses).length}</span>
           </TabsTrigger>
         ))}
       </TabsList>
 
       <TabsContent value={tab} forceMount>
-        {visible.length === 0 ? (
+        {visible.length > 0 ? (
+          <ul className="flex flex-col gap-4">
+            {visible.map((booking) => (
+              <BookingRow key={booking.id} booking={booking} />
+            ))}
+          </ul>
+        ) : data.bookings.length === 0 ? (
           <EmptyState
-            title="Nothing here just yet."
-            description={
-              tab === "all"
-                ? "Your next creative session starts with a request. Find a space and pick a time."
-                : "No bookings in this state right now — that's not a bad thing."
-            }
+            title="No bookings yet."
+            description="Your next creative session starts with a request. Find a space and pick a time."
             action={
-              tab === "all" ? (
-                <Button asChild>
-                  <Link href="/studios">Explore Studios</Link>
-                </Button>
-              ) : undefined
+              <Button asChild>
+                <Link href="/studios">Explore Studios</Link>
+              </Button>
             }
           />
         ) : (
-          <ul className="flex flex-col gap-4">
-            {visible.map((b) => (
-              <BookingRow key={b.id} booking={b} />
-            ))}
-          </ul>
+          <EmptyState
+            title="Nothing here right now."
+            description="None of your bookings are in this state."
+            action={
+              <Button variant="secondary" onClick={() => setTab("all")}>
+                Show All
+              </Button>
+            }
+          />
         )}
       </TabsContent>
     </Tabs>
   );
 }
 
-function inTabFor(value: TabValue, b: Booking) {
-  const display = store.displayStatus(b);
-  switch (value) {
-    case "all":
-      return true;
-    case "pending":
-      return display === "pending" || display === "expired";
-    case "confirmed":
-      return display === "confirmed";
-    case "completed":
-      return display === "completed";
-    case "cancelled":
-      return display === "cancelled";
-    case "declined":
-      return display === "declined";
-  }
-}
-
 function BookingRow({ booking }: { booking: Booking }) {
-  const { user } = useSession();
-  const display = store.displayStatus(booking);
-  const cancellable = display === "pending" || display === "confirmed";
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  const confirmCancel = () => {
-    if (!user) return;
-    setBusy(true);
-    const result = store.cancelBooking(booking.id, user.id);
-    setBusy(false);
-    setDialogOpen(false);
-    if (result.ok) {
-      toast.success("Booking cancelled.", {
-        description: "The studio is available for that time again.",
-      });
-    } else {
-      toast.error(result.error);
-    }
-  };
+  const [isCancelling, setIsCancelling] = useState(false);
+  const canCancel = booking.status === "pending" || booking.status === "confirmed";
 
   return (
     <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
       <Link
         href={`/studios/${booking.studioId}`}
+        tabIndex={-1}
+        aria-hidden
         className="relative aspect-[4/3] overflow-hidden rounded-sm bg-neutral-100 sm:aspect-auto sm:size-24 sm:shrink-0"
       >
         <StudioImage
           src={booking.studioImage}
-          alt={booking.studioName}
-          sizes="120px"
+          alt=""
+          sizes="(min-width: 640px) 120px, 92vw"
           className="object-cover"
         />
       </Link>
@@ -168,92 +114,136 @@ function BookingRow({ booking }: { booking: Booking }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={`/studios/${booking.studioId}`}
-            className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 hover:text-brand-orange"
+            className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 underline-offset-4 hover:underline"
           >
             {booking.studioName}
           </Link>
-          <BookingStatusBadge status={display} />
+          <BookingStatusBadge status={booking.status} />
         </div>
         <p className="text-sm text-neutral-700">
-          {formatShortDate(booking.date)} · {endLabel(booking.start, booking.hours)}
+          {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
+        {booking.hostName ? (
+          <p className="flex items-start gap-2 text-sm text-neutral-700">
+            <MapPin className="mt-0.5 size-4 shrink-0 text-neutral-500" aria-hidden />
+            {booking.address || booking.studioArea}
+          </p>
+        ) : null}
+        {booking.hostEmail ? (
+          <p className="flex items-start gap-2 text-sm text-neutral-700">
+            <Mail className="mt-0.5 size-4 shrink-0 text-neutral-500" aria-hidden />
+            <span className="min-w-0 break-words">
+              {booking.hostName},{" "}
+              <a href={`mailto:${booking.hostEmail}`} className="underline underline-offset-4">
+                {booking.hostEmail}
+              </a>
+            </span>
+          </p>
+        ) : null}
+        {booking.closedReason ? (
+          <p className="text-sm text-neutral-700">{booking.closedReason}</p>
+        ) : null}
         {booking.message ? (
           <p className="max-w-xl truncate text-sm text-neutral-600" title={booking.message}>
             “{booking.message}”
           </p>
         ) : null}
-        <p className="text-xs text-neutral-500">
-          {booking.reference} — session {formatMoney(booking.total)} · deposit{" "}
-          {formatMoney(booking.securityDeposit)} paid directly with the host
+        <p className="text-xs text-neutral-600">
+          {booking.reference} · {formatMoney(booking.total)}
+          {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
+          paid directly to the host
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 sm:justify-end">
-        <Button asChild variant="ghost" size="sm">
-          <Link href={`/studios/${booking.studioId}`}>View Studio</Link>
+      {canCancel ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          className="shrink-0 self-start sm:self-center"
+          aria-label={`Cancel booking at ${booking.studioName}`}
+          onClick={() => setIsCancelling(true)}
+        >
+          Cancel Booking
         </Button>
-        {cancellable ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setDialogOpen(true)}
-          >
-            {display === "pending" ? "Cancel Request" : "Cancel Booking"}
-          </Button>
-        ) : null}
-      </div>
+      ) : null}
 
-      <CancelDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        booking={booking}
-        display={display}
-        busy={busy}
-        onConfirm={confirmCancel}
-      />
+      <CancelDialog booking={booking} open={isCancelling} onOpenChange={setIsCancelling} />
     </li>
   );
 }
 
 function CancelDialog({
+  booking,
   open,
   onOpenChange,
-  booking,
-  display,
-  busy,
-  onConfirm,
 }: {
+  booking: Booking;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  booking: Booking;
-  display: DisplayStatus;
-  busy: boolean;
-  onConfirm: () => void;
 }) {
-  const pending = display === "pending";
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  const cancel = async () => {
+    setBusy(true);
+    setProblem("");
+    try {
+      await api(`/bookings/${booking.id}/cancel`, { method: "PATCH" });
+      await refreshBookings();
+      onOpenChange(false);
+      toast.success("Booking cancelled.", {
+        description: `${booking.studioName}, ${formatShortDate(booking.date)}.`,
+      });
+    } catch (error) {
+      setProblem(errorMessage(error));
+    }
+    setBusy(false);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent aria-describedby="cancel-dialog-desc">
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (busy) return;
+        setProblem("");
+        onOpenChange(next);
+      }}
+    >
+      <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {pending ? "Withdraw this request?" : "Cancel this booking?"}
-          </DialogTitle>
-          <DialogDescription id="cancel-dialog-desc">
-            {pending
-              ? "Your request hasn't been approved yet — cancelling simply withdraws it. No payment is involved."
-              : "The slot will open up for other requests. Let the host know as soon as you can — the studio's cancellation policy applies."}{" "}
-            {formatShortDate(booking.date)} at {booking.start}
+          <DialogTitle>Cancel this booking?</DialogTitle>
+          <DialogDescription>
+            <strong className="font-semibold text-neutral-950">{booking.studioName}</strong>,{" "}
+            {formatShortDate(booking.date)}, {formatRange(booking)}.{" "}
+            {booking.status === "pending"
+              ? "The host hasn't answered yet, so this only takes your request back."
+              : "The host is counting on you, so tell them too. Their cancellation policy applies, and the time opens up for others."}
           </DialogDescription>
         </DialogHeader>
+        {problem ? (
+          <p className="rounded-sm bg-error-soft px-4 py-3 text-sm text-error" role="alert">
+            {problem}
+          </p>
+        ) : null}
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={busy}>
             Keep Booking
           </Button>
-          <Button variant="dark" onClick={onConfirm} disabled={busy}>
+          <Button variant="dark" onClick={cancel} disabled={busy}>
             {busy ? "Cancelling..." : "Cancel Booking"}
           </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function ListSkeleton() {
+  return (
+    <div className="flex flex-col gap-4" aria-busy="true">
+      <div className="skeleton mb-4 h-10 w-full max-w-md" />
+      <div className="skeleton h-32 w-full rounded-md" />
+      <div className="skeleton h-32 w-full rounded-md" />
+    </div>
   );
 }

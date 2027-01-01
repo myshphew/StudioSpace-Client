@@ -3,8 +3,8 @@ import { PageHeader } from "@/components/section";
 import { StudioBookingsContent } from "@/components/host/studio-bookings-content";
 
 export const metadata = {
-  title: "Listing Bookings — StudioSpace",
-  description: "Incoming bookings for this studio — approve, decline and review.",
+  title: "Studio Bookings — StudioSpace",
+  description: "Booking requests and bookings for this studio.",
 };
 
 export default function ListingBookingsPage() {
@@ -13,7 +13,7 @@ export default function ListingBookingsPage() {
       <PageHeader
         eyebrow="Hosting"
         title="Studio bookings."
-        description="Requests and sessions for this space — you confirm or decline each one."
+        description="Requests and bookings for this space. You confirm or decline each one."
       />
       <div className="mt-14">
         <RequireAuth>

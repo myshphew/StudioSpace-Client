@@ -86,20 +86,20 @@ const SECTIONS = [
     ],
   },
   {
-    id: "booking-and-approvals",
-    title: "Booking and approvals",
+    id: "booking",
+    title: "Booking",
     items: [
       {
         q: "How do booking requests work?",
-        a: "You pick a date, a start time and a duration, optionally add a message about your project, and send the request. The host reviews it and either approves or declines. A request is a request — your slot is only reserved once the host confirms.",
+        a: "You pick a date, a start time and a duration, optionally add a message about your project, and send the request. The host confirms or declines it. Your time is only held once the host confirms.",
       },
       {
-        q: "Why does a host have to approve my request?",
-        a: "Because the person who knows the space best should decide who uses it and when. Only the host can confirm overlapping dates, prepare the room, or make sensible exceptions. It keeps bookings reliable rather than automated-lucky.",
+        q: "Why does a host have to confirm my request?",
+        a: "Because the person who knows the space best should decide who uses it and when. It gives them a moment to check the plan, prepare the room and say no to something that wouldn't work there.",
       },
       {
         q: "How long do hosts take to respond?",
-        a: "It varies by host, and demo hosts are fictional. In a request still pending your My Bookings page shows its status, and expired requests are marked instead of disappearing silently.",
+        a: "It varies by host. My Bookings always shows where your request stands. If the start time passes without an answer, the request is marked as expired.",
       },
       {
         q: "What if two people request the same time?",

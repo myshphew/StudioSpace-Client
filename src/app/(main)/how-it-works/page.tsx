@@ -96,7 +96,7 @@ export default function HowItWorksPage() {
           <div className="flex flex-col gap-4">
             <Eyebrow>Always in your hands</Eyebrow>
             <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950">
-              Approve, decline, reschedule — your call.
+              Confirm or decline. It&rsquo;s your call.
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-neutral-700">
               Creators send requests with the details in plain sight. You see the
@@ -159,7 +159,7 @@ const CREATOR_STEPS = [
   {
     n: "04",
     title: "Confirm and create",
-    copy: "Once the host approves, your session is set. Settle any fees directly with them and show up ready to work.",
+    copy: "Once the host confirms, the time is yours and you see the exact address. Pay the host directly and show up ready to work.",
   },
 ];
 
@@ -176,8 +176,8 @@ const HOST_STEPS = [
   },
   {
     n: "03",
-    title: "Approve or decline",
-    copy: "One tap to confirm a booking and lock the slot, or to pass and let the creator explore other spaces.",
+    title: "Confirm or decline",
+    copy: "Confirm a booking to hold the time, or decline it so the creator can look at other spaces.",
   },
   {
     n: "04",
@@ -192,8 +192,8 @@ const CONTROL_POINTS = [
     copy: "Set weekly opening hours and block out specific dates. The calendar shown to creators always mirrors it.",
   },
   {
-    title: "Approvals keep bookings honest",
-    copy: "Two requests for the same slot can't both be approved — the first confirmation wins, and the second accept is stopped.",
+    title: "No double bookings",
+    copy: "Two requests for the same time can't both be confirmed. The first one wins and the second is stopped.",
   },
   {
     title: "Cancellations follow your policy",

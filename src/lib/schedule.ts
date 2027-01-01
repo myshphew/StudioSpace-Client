@@ -1,103 +1,92 @@
+/**
+ * When a studio can be booked. The server has the same rules in its own
+ * src/schedule.ts and checks every request again. All times are Dhaka time.
+ */
 import type { Studio } from "@/lib/types";
-import { addDaysISO, minutesOf, todayISO, weekdayOf } from "@/lib/format";
+import { addDaysISO, minutesOf, weekdayOf } from "@/lib/format";
 
-export interface TimeSlot {
-  start: string; // "14:00"
-  minutes: number; // minutes from midnight
-  available: boolean;
+export interface Moment {
+  date: string;
+  minutes: number;
 }
 
-/** The parts of a studio that decide when it can be booked. */
-type Schedule = Pick<
+export interface TimeRange {
+  startMin: number;
+  endMin: number;
+}
+
+/** A confirmed booking of this studio. */
+export interface BusyTime extends TimeRange {
+  date: string;
+}
+
+export type Schedule = Pick<
   Studio,
-  "id" | "weeklyHours" | "unavailableDates" | "advanceWindowDays" | "minHours" | "maxHours"
+  "weeklyHours" | "unavailableDates" | "advanceWindowDays" | "minHours" | "maxHours"
 >;
 
-interface Booked {
-  studioId: string;
-  date: string;
-  start: string;
-  hours: number;
-  status: string;
+export const overlaps = (a: TimeRange, b: TimeRange) =>
+  a.startMin < b.endMin && a.endMin > b.startMin;
+
+function openingHours(studio: Schedule, date: string): TimeRange | null {
+  if (studio.unavailableDates.includes(date)) return null;
+  const day = studio.weeklyHours[weekdayOf(date)];
+  return day ? { startMin: minutesOf(day.open), endMin: minutesOf(day.close) } : null;
 }
 
-const covers = (startMin: number, endMin: number, otherStart: number, otherEnd: number) =>
-  startMin < otherEnd && endMin > otherStart;
+/** From today up to the studio's book-ahead limit. */
+export const isBookableDate = (studio: Schedule, date: string, now: Moment) =>
+  date >= now.date && date <= addDaysISO(now.date, studio.advanceWindowDays);
 
-/** Opening window for a studio on a specific ISO date, or null when closed. */
-export function hoursForDate(studio: Schedule, iso: string) {
-  if (studio.unavailableDates.includes(iso)) return null;
-  return studio.weeklyHours[weekdayOf(iso)] ?? null;
+export interface Slot {
+  startMin: number;
+  isBooked: boolean;
 }
 
-function busyFor(bookings: Booked[], studioId: string, iso: string) {
-  return bookings
-    .filter(
-      (b) =>
-        b.studioId === studioId &&
-        b.date === iso &&
-        (b.status === "pending" || b.status === "confirmed"),
-    )
-    .map((b) => ({ start: minutesOf(b.start), end: minutesOf(b.start) + b.hours * 60 }));
-}
-
-/**
- * Bookable hourly start times for a date, given weekly hours, the desired
- * duration, unavailable dates and recorded bookings.
- */
-export function getSlotsForDate(
-  studio: Schedule,
-  iso: string,
-  hours: number,
-  bookings: Booked[],
-): TimeSlot[] {
-  const open = hoursForDate(studio, iso);
-  if (!open) return [];
-  const openMin = minutesOf(open.open);
-  const closeMin = minutesOf(open.close);
-  const busy = busyFor(bookings, studio.id, iso);
-  const need = Math.max(studio.minHours, Math.min(hours, studio.maxHours));
-
-  const slots: TimeSlot[] = [];
-  for (let t = openMin; t < closeMin; t += 60) {
-    const end = t + need * 60;
-    const clash = end > closeMin || busy.some((b) => covers(t, end, b.start, b.end));
-    slots.push({ start: minutesToLabel(t), minutes: t, available: !clash });
+/** Every start time still to come that leaves room for the shortest booking. */
+export function slotsFor(studio: Schedule, date: string, busy: BusyTime[], now: Moment): Slot[] {
+  const open = openingHours(studio, date);
+  if (!open || !isBookableDate(studio, date, now)) return [];
+  const slots: Slot[] = [];
+  for (
+    let startMin = open.startMin;
+    startMin + studio.minHours * 60 <= open.endMin;
+    startMin += 60
+  ) {
+    const time = { startMin, endMin: startMin + studio.minHours * 60 };
+    if (date === now.date && startMin <= now.minutes) continue;
+    const isBooked = busy.some((other) => other.date === date && overlaps(time, other));
+    slots.push({ startMin, isBooked });
   }
   return slots;
 }
 
-export function minutesToLabel(min: number) {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+/** How many hours can be booked from this start: up to closing time or the next booking. */
+export function durationsFrom(
+  studio: Schedule,
+  date: string,
+  startMin: number,
+  busy: BusyTime[],
+): number[] {
+  const open = openingHours(studio, date);
+  if (!open) return [];
+  const next = busy
+    .filter((other) => other.date === date && other.startMin >= startMin)
+    .map((other) => other.startMin);
+  const room = Math.floor((Math.min(open.endMin, ...next) - startMin) / 60);
+  const options: number[] = [];
+  for (let h = studio.minHours; h <= Math.min(room, studio.maxHours); h++) options.push(h);
+  return options;
 }
 
-/** Within the advance booking window, not in the past. */
-export function isWithinWindow(studio: Schedule, iso: string) {
-  const today = todayISO();
-  return iso >= today && iso <= addDaysISO(today, studio.advanceWindowDays);
-}
+export const isFreeDay = (studio: Schedule, date: string, busy: BusyTime[], now: Moment) =>
+  slotsFor(studio, date, busy, now).some((slot) => !slot.isBooked);
 
-/** True when a booking of `hours` starting at `start` overlaps recorded bookings. */
-export function hasOverlap(
-  studioId: string,
-  iso: string,
-  start: string,
-  hours: number,
-  bookings: Booked[],
-) {
-  const startMin = minutesOf(start);
-  const endMin = startMin + hours * 60;
-  return busyFor(bookings, studioId, iso).some((b) => covers(startMin, endMin, b.start, b.end));
-}
-
-/** The next day the studio is open. */
-export function nextOpenDay(studio: Schedule) {
-  const today = todayISO();
-  for (let i = 1; i <= 14; i++) {
-    const iso = addDaysISO(today, i);
-    if (hoursForDate(studio, iso)) return iso;
+/** The first day with a free time, or null. */
+export function nextFreeDay(studio: Schedule, busy: BusyTime[], now: Moment) {
+  for (let i = 0; i <= studio.advanceWindowDays; i++) {
+    const date = addDaysISO(now.date, i);
+    if (isFreeDay(studio, date, busy, now)) return date;
   }
   return null;
 }

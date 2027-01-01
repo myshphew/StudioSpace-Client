@@ -6,6 +6,7 @@ import useSWR from "swr";
 import { api, errorMessage } from "@/lib/api";
 import type { StudioSummary, User } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
+import { useMyBookings } from "@/lib/bookings";
 import { useDemoData } from "@/lib/hooks";
 import { IMAGE_HOST_HINT, isAllowedImage } from "@/lib/images";
 import { Avatar } from "@/components/avatar";
@@ -17,10 +18,10 @@ export function ProfileContent() {
   const { user } = useSession();
   const data = useDemoData();
   const mine = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
+  const bookings = useMyBookings().data?.bookings;
 
   if (!user) return null;
 
-  const myBookingCount = data.bookings.filter((b) => b.creatorId === user.id).length;
   const favoritesCount = (data.favorites[user.id] ?? []).length;
 
   return (
@@ -32,7 +33,7 @@ export function ProfileContent() {
         <p className="eyebrow">At a glance</p>
         <dl className="flex flex-col gap-4 text-sm">
           <Stat label="Studios" value={mine.data ? String(mine.data.studios.length) : "–"} />
-          <Stat label="Bookings" value={String(myBookingCount)} />
+          <Stat label="Bookings" value={bookings ? String(bookings.length) : "–"} />
           <Stat label="Favorites" value={String(favoritesCount)} />
         </dl>
       </aside>

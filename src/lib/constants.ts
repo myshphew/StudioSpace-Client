@@ -1,4 +1,4 @@
-import type { StudioCategory, ListingStatus, BookingDisplayStatus } from "@/lib/types";
+import type { StudioCategory, ListingStatus, BookingStatus } from "@/lib/types";
 
 export const CATEGORY_META: Record<
   StudioCategory,
@@ -78,22 +78,22 @@ export const LISTING_STATUS_META: Record<
 };
 
 export const BOOKING_STATUS_META: Record<
-  BookingDisplayStatus,
+  BookingStatus,
   { label: string; description: string; tone: "success" | "warning" | "muted" | "error" | "info" }
 > = {
   pending: {
     label: "Pending",
-    description: "Your request is waiting for the host's approval.",
+    description: "Waiting for the host's answer.",
     tone: "warning",
   },
   confirmed: {
     label: "Confirmed",
-    description: "Your host approved the request. Your booking is confirmed.",
+    description: "The host confirmed this booking.",
     tone: "success",
   },
   completed: {
     label: "Completed",
-    description: "Your booking has been completed.",
+    description: "The booked time is over.",
     tone: "muted",
   },
   cancelled: {
@@ -108,7 +108,7 @@ export const BOOKING_STATUS_META: Record<
   },
   expired: {
     label: "Expired",
-    description: "This request expired before it was approved.",
+    description: "The start time passed before the host answered.",
     tone: "muted",
   },
 };

@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BOOKING_STATUS_META, LISTING_STATUS_META } from "@/lib/constants";
-import type { BookingDisplayStatus, ListingStatus } from "@/lib/types";
+import type { BookingStatus, ListingStatus } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 
 export function StarRating({
@@ -56,7 +56,7 @@ const TONE_MAP: Record<MetaTone, BadgeTone> = {
 };
 
 /** Booking status badge — never color-only; the label text carries the state. */
-export function BookingStatusBadge({ status }: { status: BookingDisplayStatus }) {
+export function BookingStatusBadge({ status }: { status: BookingStatus }) {
   const meta = BOOKING_STATUS_META[status];
   return (
     <Badge tone={TONE_MAP[meta.tone] ?? "neutral"} title={meta.description}>

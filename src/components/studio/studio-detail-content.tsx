@@ -197,9 +197,8 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                     Find a time that works.
                   </h2>
                   <p className="max-w-xl text-sm leading-relaxed text-neutral-700">
-                    Choose your preferred date and time in the booking panel to
-                    send a request. Your reservation is confirmed once the host
-                    approves it.
+                    Choose a date and time in the booking panel and send a request. The time is
+                    yours once the host confirms it.
                   </p>
                 </div>
                 <div className="grid max-w-xl gap-4 sm:grid-cols-2">
@@ -272,7 +271,6 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                 studio={studio}
                 hostName={host.name}
                 weeklyHours={weeklyRows}
-                unavailableDates={studio.unavailableDates}
               />
             </div>
           </div>
