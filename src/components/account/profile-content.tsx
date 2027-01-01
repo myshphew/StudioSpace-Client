@@ -7,7 +7,7 @@ import { api, errorMessage } from "@/lib/api";
 import type { StudioSummary, User } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import { useMyBookings } from "@/lib/bookings";
-import { useDemoData } from "@/lib/hooks";
+import { useFavorites } from "@/lib/favorites";
 import { IMAGE_HOST_HINT, isAllowedImage } from "@/lib/images";
 import { Avatar } from "@/components/avatar";
 import { PhotoUpload } from "@/components/photo-upload";
@@ -16,13 +16,11 @@ import { Field, Input, Textarea } from "@/components/ui/input";
 
 export function ProfileContent() {
   const { user } = useSession();
-  const data = useDemoData();
   const mine = useSWR<{ studios: StudioSummary[] }>("/studios/mine");
   const bookings = useMyBookings().data?.bookings;
+  const favorites = useFavorites().data?.studios;
 
   if (!user) return null;
-
-  const favoritesCount = (data.favorites[user.id] ?? []).length;
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -34,7 +32,7 @@ export function ProfileContent() {
         <dl className="flex flex-col gap-4 text-sm">
           <Stat label="Studios" value={mine.data ? String(mine.data.studios.length) : "–"} />
           <Stat label="Bookings" value={bookings ? String(bookings.length) : "–"} />
-          <Stat label="Favorites" value={String(favoritesCount)} />
+          <Stat label="Favorites" value={favorites ? String(favorites.length) : "–"} />
         </dl>
       </aside>
     </div>

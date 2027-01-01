@@ -2,18 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import useSWR from "swr";
-import * as store from "@/lib/demo/store";
-import type { DemoData } from "@/lib/demo/store";
 import { dhakaClock, minutesOf, todayISO } from "@/lib/format";
 import type { Moment } from "@/lib/schedule";
-
-/**
- * Read the demo data store with SSR-safe semantics: prerender/first paint see
- * the empty snapshot, and real persisted values replace it after hydration.
- */
-export function useDemoData(): DemoData {
-  return useSyncExternalStore(store.subscribe, store.getSnapshot, () => store.EMPTY_DATA);
-}
 
 /**
  * Today in Dhaka as `yyyy-mm-dd`, or "" until the page runs in the browser.

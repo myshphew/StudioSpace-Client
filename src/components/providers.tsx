@@ -13,6 +13,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
     return () => lenis.destroy();
   }, []);
 
+  useEffect(clearOldDemoData, []);
+
   return (
     <DataProvider>
       <SessionProvider>
@@ -21,6 +23,19 @@ export function Providers({ children }: { children: React.ReactNode }) {
       </SessionProvider>
     </DataProvider>
   );
+}
+
+/**
+ * The first version of this site kept accounts, with readable passwords, and
+ * bookings in the browser. Clears what it left behind.
+ */
+function clearOldDemoData() {
+  try {
+    for (const key of Object.keys(window.localStorage))
+      if (key.startsWith("studiospace.demo.")) window.localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked, so nothing was left behind either.
+  }
 }
 
 const toastClasses = {

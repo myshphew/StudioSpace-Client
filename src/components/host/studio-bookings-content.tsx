@@ -69,7 +69,7 @@ function NoPermission() {
         </p>
       </div>
       <Button asChild variant="secondary">
-        <Link href="/my-listings">Back to My Listings</Link>
+        <Link href="/my-listings">Back to My Studio Listings</Link>
       </Button>
     </div>
   );
