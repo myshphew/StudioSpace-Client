@@ -7,25 +7,26 @@ How StudioSpace looks and behaves, so new screens match the ones already built.
 
 ## The feeling
 
-A studio by day: warm paper, black ink, and the lamp from the logo hanging in the room. Where the lamp shines is where to look. The photos of the studios bring the colour, so everything around them stays quiet.
+A studio by day: warm paper, black ink, and on a few pages the lamp from the logo hanging in the room. The photos of the studios bring the colour, so everything around them stays quiet.
 
 1. **Photos first.** Large images, few decorations.
-2. **One light.** Orange is the glow of the lamp, and the one main button in an area. If everything is orange, nothing stands out.
+2. **One light.** Orange is for the lamp and the one main button in an area. If everything is orange, nothing stands out.
 3. **Big headings, plain text.** Headings have character. Instructions stay short and simple.
-4. **Honest states.** Always show whether something is pending, confirmed or unavailable, in words as well as with the lamp.
+4. **Honest states.** Always show whether something is pending, confirmed or unavailable, in words as well as with a colour.
 
 ## The lamp
 
-Use the [Lamp component](src/components/lamp.tsx). It always means the same thing, and the words beside it always say it too.
+The lamp belongs to the logo, so it is rare. Use the [Lamp component](src/components/lamp.tsx) only for these large scenes:
 
-| Lamp | Means | Where |
-| --- | --- | --- |
-| Lit | Yes: free, confirmed, open | Studio cards, next free day, Confirmed and Active badges, the next booking on the Dashboard, a request you just confirmed, the last booking steps |
-| Unlit | Not now: waiting, full, paused, empty, not found | Pending and Paused badges, request sent or declined, empty states, errors, 404 |
+| Scene | Lamp |
+| --- | --- |
+| Top of the home page | Lit, over the headline and the search |
+| "List your space" band on the home page | Large, in black and cream on the orange |
+| Login pages and the 404 page | A real switch ([room.tsx](src/components/room.tsx)). Lit on the login pages, off on the 404 |
+| Dashboard | Lit over the next booking. With nothing coming up, off and a switch |
+| Error page and a studio that is gone | Off, above the message ([dark-room.tsx](src/components/dark-room.tsx)) |
 
-- The big lamp lights the home page search, and the form on the login pages.
-- On the login pages, the 404 page and an empty Dashboard it is a real switch ([room.tsx](src/components/room.tsx)).
-- The glow on its own marks where you are: the current page in the header and the account menu, the open tab, the chosen day and time. Use the `glow-mark` class, or `glow-mark-side` for a link in a column.
+Never use it as a small mark: not in tabs, menus, badges, cards, lists or empty states, and not for the steps of a process. Before adding a new scene, take one away.
 
 ### The rooms
 
@@ -49,6 +50,7 @@ A hanging studio lamp, switched on, next to the name. It meets the brief's reque
 - Use the [Logo component](src/components/logo.tsx). Set its size with a text class such as `text-3xl`. The letters follow the theme by themselves.
 - Keep it the same size in the header on every page.
 - Only the glow is orange. Don't recolour the lamp or the letters.
+- The round stamp sits on the microphone photo on the home page, and nowhere else.
 - The full set (stamp, icons, PNG files) is in the `branding` folder next to this project.
 
 ## Colour
@@ -76,7 +78,7 @@ Every other colour is named by its job, so `bg-surface` or `text-muted` is right
 | `surface` | `#FBFAF7` | `#1D1D1A` | Cards, inputs, dialogs |
 | `quiet` | `#F0ECE4` | `#272723` | Quiet fills, image placeholders |
 | `line` | `#E8E3D9` | `#3A3A34` | Card borders, dividers |
-| `edge` | `#D8D4C9` | `#55554E` | The unlit glow, lines between rows |
+| `edge` | `#D8D4C9` | `#55554E` | The lamp when it is off, lines between rows |
 | `field` | `#8A8980` | `#77776E` | Borders of inputs, buttons and chips |
 | `room` | `#F0ECE4` | `#0C0C0B` | The wall behind the big lamp |
 | `beam` | `#FBFAF7` | `#272723` | The light it throws |
@@ -92,12 +94,12 @@ The footer, the category band on the home page and the 404 page are dark in both
 
 ### Status
 
-Booking and studio badges use the lamp, not a colour:
+Booking and studio badges:
 
 | Badge | Looks like |
 | --- | --- |
-| Confirmed, Active | Lit lamp and the word |
-| Pending, Paused | Unlit lamp and the word |
+| Confirmed, Active | A check mark and the word, in the success colours |
+| Pending, Paused | A small clock and the word, with an outline |
 | Completed, Cancelled, Expired, Draft, Archived | The word on `quiet` |
 | Declined | The word in the error colours |
 
@@ -105,7 +107,7 @@ Messages use these colours:
 
 | Status | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| Success | `#347652` on `#E8F2E9` | `#7FC79C` on `#1D3026` | Toasts, a message that was sent, switches that are on |
+| Success | `#347652` on `#E8F2E9` | `#7FC79C` on `#1D3026` | Badges, toasts, a message that was sent, switches that are on |
 | Warning | `#8A5612` | `#E6B15C` | A requested time that is already taken |
 | Error | `#B84336` on `#F9E9E5` | `#F08A7C` on `#3A201B` | Form errors |
 | Info | `#426C8C` on `#E8F0F5` | `#8DB8D8` on `#1B2A36` | Neutral notices |
@@ -177,11 +179,13 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Form fields** ([input.tsx](src/components/ui/input.tsx)): label above, hint below. An error replaces the hint and the field turns red. Required fields have a star. Read-only fields, such as host name and email, use the greyed-out style.
 
-**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo with a heart button, then name, rating, category, location, price, the lamp with the availability, and a full-width "View Details" button. It has no box around it. All cards in a row have equal height, and the whole card can be clicked.
+**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo with a heart button, then name, rating, category, location, price, the availability in words, and a full-width "View Details" button. It has no box around it. All cards in a row have equal height, and the whole card can be clicked.
 
 **Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
 
-**Booking steps** ([lamp-steps.tsx](src/components/marketing/lamp-steps.tsx)): one lamp for each step. They light up from the step where the host says yes.
+**Steps** ([steps.tsx](src/components/marketing/steps.tsx)): a line, a large number, a title and a sentence for each step. Only for things that happen in that order.
+
+**Selected tab, page or category:** bold text with a thin line under it. Use the `line-mark` class. In the account menu beside the page, the current one has a quiet background instead.
 
 **Login pages** ([layout.tsx](src/app/(auth)/layout.tsx)): the room from the 404 page with the lamp on, set up for a shoot. The form is the paper backdrop.
 
@@ -189,7 +193,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Account menu** ([account-nav.tsx](src/components/layout/account-nav.tsx)): on the Dashboard, My Bookings, Booking Requests, My Studio Listings, Favorites and My Profile. It shows how many requests are waiting. On phones the names are shorter and the row scrolls to the current page. New account pages go in the [(account) folder](src/app/(main)/(account)/) and get it by themselves.
 
-**Next booking** ([next-booking.tsx](src/components/account/next-booking.tsx)): the day and time in large type, the studio, and its room. The small photo opens the whole one. Without space for the room, only the lamp stays.
+**Next booking** ([next-booking.tsx](src/components/account/next-booking.tsx)): the day and time in large type, the studio, and its room. The small photo opens the whole one. On phones and tablets there is no space for the room, so it is left out.
 
 **Filter buttons** ([filter-pills.tsx](src/components/filter-pills.tsx)): choose which part of a list to show, each with its count. The choice is kept in the address ([address.ts](src/lib/address.ts)), so links, reloading and the back button work.
 
@@ -203,13 +207,13 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Photo upload** ([photo-upload.tsx](src/components/photo-upload.tsx)): a dashed box for a click or a dropped file. It says the accepted types and size first.
 
-**Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just the lamp or a colour.
+**Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just an icon or a colour.
 
 **Dialogs:** for booking, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
 
 **Toasts** (Sonner, bottom right): short news after an action, such as "Booking request sent." Form mistakes belong next to the field, not in a toast.
 
-**Empty states** ([empty-state.tsx](src/components/empty-state.tsx)): an unlit lamp, a friendly title, one sentence and a button that leads somewhere useful.
+**Empty states** ([empty-state.tsx](src/components/empty-state.tsx)): no picture, only a friendly title, one sentence and a button that leads somewhere useful.
 
 **Loading:** grey placeholder shapes that match the final layout. Buttons show what is happening ("Logging in...") and can't be pressed twice.
 
