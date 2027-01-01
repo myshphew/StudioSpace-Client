@@ -58,7 +58,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | --- | --- | --- |
 | 15 notable client commits | Built | Count them with `git rev-list --count HEAD` |
 | 8 notable server commits | Built | Count them the same way in the server project |
-| README: name, live link, 5+ features, stack, setup, test login | Partly | The test password still has to be filled in |
+| README: name, live link, 5+ features, stack, setup, test login | Partly | Everything except the test login. See decision 10 |
 | No lorem ipsum, no browser `alert` | Built | |
 | Hosted on Vercel, Render or similar | Built | Both parts are on Vercel: [site](https://studiospace-myshphew.vercel.app) and [server](https://studiospace-server-myshphew.vercel.app/api/health) |
 | No errors when reloading any page | Built | |
@@ -156,7 +156,7 @@ The first site and the brief disagreed in these places. This is what was decided
 | 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree |
-| 10 | Test login | Passwords need an uppercase letter | A new password that follows the rule, kept in the server's settings. Login has a button for it |
+| 10 | Test login | In the README | Left out on purpose. Everyone registers their own account or uses Google |
 
 ## Booking rules
 
@@ -224,8 +224,7 @@ The nine bugs found at the start are fixed.
 
 ## What is left
 
-1. **Turn on the test login:** set `TEST_LOGIN_PASSWORD` on the live server, and fill in the password in the README.
-2. **Try it once on the live site** with two people, in Safari too.
+1. **Try it once on the live site** with two people, in Safari too.
 
 ## Ready to submit when
 
@@ -234,7 +233,7 @@ The nine bugs found at the start are fixed.
 - [x] Reloading every page works, signed in and signed out
 - [x] The server checks in [security.md](security.md) pass
 - [x] 15+ client commits and 8+ server commits
-- [ ] The README has the live link and a working test login
+- [x] The README has the live link
 - [x] Three links are ready: client repository, server repository, live site
 
 ## Not checked

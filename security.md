@@ -276,10 +276,6 @@ React shows text safely by default. Keep it that way, and never use `dangerously
 - To share a list of names without values, use the `.env.example` file in each project. Git keeps that file and ignores the real `.env`.
 - Give the MongoDB user access to this one database only, and limit which addresses can connect if your host allows it.
 
-### The test login
-
-The brief wants test credentials in the README, so that account is public. Make it an ordinary account with sample data only, use its password nowhere else, and expect strangers to log in and change things. Have a quick way to reset it.
-
 ## Limits and headers
 
 **Request limits.** Passwords here can be short, so slowing down guessing matters. Login, register, bookings, new studios, uploads, contact and newsletter all have limits. Signed-in people are counted by account, everyone else by address. The server's README lists the numbers and explains `TRUST_PROXY`, which tells visitors apart on the live site.
