@@ -1,5 +1,5 @@
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { RequestsQueueContent } from "@/components/host/requests-queue-content";
 
 export const metadata = {
@@ -9,16 +9,16 @@ export const metadata = {
 
 export default function BookingRequestsPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
+    <>
+      <AccountHeader
         title="Booking Requests."
         description="Confirm what fits and decline what doesn't. A request only becomes a booking once you confirm it."
       />
-      <div className="mt-14">
+      <div className="mt-8">
         <RequireAuth>
           <RequestsQueueContent />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }

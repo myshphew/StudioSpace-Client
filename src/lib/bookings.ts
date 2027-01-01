@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import { useSession } from "@/lib/auth/session";
 import type { Booking } from "@/lib/types";
 import { overlaps } from "@/lib/schedule";
 
@@ -7,6 +8,13 @@ export const useMyBookings = () => useSWR<{ bookings: Booking[] }>("/bookings/mi
 
 /** Bookings of the signed-in person's studios. */
 export const useRequests = () => useSWR<{ bookings: Booking[] }>("/bookings/requests");
+
+/** How many requests still need the signed-in person's answer. */
+export function useWaitingCount() {
+  const { user } = useSession();
+  const { data } = useSWR<{ bookings: Booking[] }>(user ? "/bookings/requests" : null);
+  return data?.bookings.filter((booking) => booking.status === "pending").length ?? 0;
+}
 
 /** True when another booking of the same studio was already confirmed for this time. */
 export const isTaken = (request: Booking, all: Booking[]) =>

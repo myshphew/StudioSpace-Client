@@ -45,16 +45,10 @@ export function GuestOnly({ children }: { children: React.ReactNode }) {
 
 function AuthGateSkeleton() {
   return (
-    <div className="container-page" aria-busy="true">
-      <div className="flex flex-col gap-6 py-20">
-        <div className="skeleton h-6 w-40" />
-        <div className="skeleton h-24 w-full max-w-xl" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="skeleton h-64" />
-          <div className="skeleton h-64" />
-          <div className="skeleton h-64" />
-        </div>
-      </div>
+    <div className="flex flex-col gap-4" aria-busy="true">
+      <div className="skeleton h-6 w-full max-w-md rounded-sm" />
+      <div className="skeleton mt-4 h-72 w-full rounded-lg" />
+      <div className="skeleton h-32 w-full rounded-md" />
     </div>
   );
 }

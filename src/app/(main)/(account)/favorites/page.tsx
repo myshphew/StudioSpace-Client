@@ -1,5 +1,5 @@
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { FavoritesGrid } from "@/components/account/favorites-grid";
 
 export const metadata = {
@@ -9,16 +9,16 @@ export const metadata = {
 
 export default function FavoritesPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
+    <>
+      <AccountHeader
         title="Favorites."
         description="Keep the spaces you like in one place, on every device, and compare them before you book."
       />
-      <div className="mt-14">
+      <div className="mt-8">
         <RequireAuth>
           <FavoritesGrid />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }
