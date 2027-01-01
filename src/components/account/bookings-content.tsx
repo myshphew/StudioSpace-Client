@@ -11,6 +11,7 @@ import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
 import { refreshBookings } from "@/lib/refresh";
 import { EmptyState } from "@/components/empty-state";
 import { LoadError } from "@/components/load-error";
+import { InvoiceButton } from "@/components/booking/invoice-button";
 import { BookingStatusBadge } from "@/components/status";
 import { StudioImage } from "@/components/studio/studio-image";
 import { Button } from "@/components/ui/button";
@@ -155,17 +156,19 @@ function BookingRow({ booking }: { booking: Booking }) {
         </p>
       </div>
 
-      {canCancel ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          className="shrink-0 self-start sm:self-center"
-          aria-label={`Cancel booking at ${booking.studioName}`}
-          onClick={() => setIsCancelling(true)}
-        >
-          Cancel Booking
-        </Button>
-      ) : null}
+      <div className="flex shrink-0 flex-wrap gap-2.5 empty:hidden sm:flex-col sm:items-stretch">
+        <InvoiceButton booking={booking} label={`Download invoice for ${booking.studioName}`} />
+        {canCancel ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            aria-label={`Cancel booking at ${booking.studioName}`}
+            onClick={() => setIsCancelling(true)}
+          >
+            Cancel Booking
+          </Button>
+        ) : null}
+      </div>
 
       <CancelDialog booking={booking} open={isCancelling} onOpenChange={setIsCancelling} />
     </li>
