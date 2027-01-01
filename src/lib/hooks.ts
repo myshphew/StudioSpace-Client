@@ -28,6 +28,5 @@ function watchDay(onChange: () => void) {
 
 /** The optional parts the server has switched on. Undefined while loading. */
 export function useSettings() {
-  return useSWR<{ googleLogin: boolean; testLogin: boolean; photoUpload: boolean }>("/settings")
-    .data;
+  return useSWR<{ googleLogin: boolean; photoUpload: boolean }>("/settings").data;
 }

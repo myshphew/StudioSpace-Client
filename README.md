@@ -5,17 +5,6 @@ A marketplace where people rent creative spaces from each other by the hour: pho
 - **Live site:** https://studiospace-myshphew.vercel.app
 - **Server:** [StudioSpace-Server](https://github.com/myshphew/StudioSpace-Server), a separate project
 
-## Try it
-
-On the Login page, choose **Use the test account**. It needs no password. To log in by hand:
-
-| | |
-| --- | --- |
-| Email | `demo@studiospace.app` |
-| Password | Add the live site's test password here |
-
-The test account is shared, so don't put anything private in it.
-
 ## Features
 
 - **Explore studios:** search, filters for category, price, size, rating, amenities and free dates, and sorting
@@ -68,7 +57,7 @@ The server's README has the full list of steps, in order, for MongoDB Atlas, the
 1. Import this repository. Vercel recognises Next.js by itself.
 2. Add both settings above, with the live addresses.
 3. Deploy, then open `/api/health` on the live site. It should say `"database":"connected"`.
-4. Put the live link and the test password at the top of this file.
+4. Put the live link at the top of this file.
 
 ## Where things are
 
