@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { safeNext, withNext } from "@/lib/safe-next";
+import { withNext } from "@/lib/safe-next";
 
 /** Moves between Login and Register without forgetting the page the person wanted. */
 export function AuthLink({
@@ -12,10 +12,9 @@ export function AuthLink({
   page: "/login" | "/register";
   children: React.ReactNode;
 }) {
+  // Passed on as it is. GuestOnly checks it when it's time to open the page.
   const next = useSearchParams().get("next");
-  return (
-    <AuthLinkLook href={next ? withNext(page, safeNext(next)) : page}>{children}</AuthLinkLook>
-  );
+  return <AuthLinkLook href={withNext(page, next)}>{children}</AuthLinkLook>;
 }
 
 /** The same link for while the address is still unknown. */
