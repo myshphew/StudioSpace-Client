@@ -28,7 +28,7 @@ export function AccountNav() {
     <nav
       ref={nav}
       aria-label="Your account"
-      className="relative -mx-5 mb-6 overflow-x-auto px-5 pb-2.5 [scrollbar-width:none] md:-mx-8 md:px-8 xl:m-0 xl:overflow-visible xl:p-0"
+      className="relative -mx-5 mb-8 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-8 md:px-8 xl:m-0 xl:overflow-visible xl:p-0"
     >
       <ul className="flex w-max gap-6 xl:w-auto xl:flex-col xl:gap-0.5">
         {ACCOUNT_LINKS.map((link) => {
@@ -42,7 +42,7 @@ export function AccountNav() {
                 className={cn(
                   "relative flex h-11 items-center gap-2 whitespace-nowrap rounded-sm text-[15px] text-body transition-colors hover:text-ink focus-visible:-outline-offset-2 xl:gap-3 xl:px-3.5",
                   isCurrent &&
-                    "font-semibold text-ink max-xl:glow-mark xl:glow-mark-side xl:bg-quiet",
+                    "font-semibold text-ink max-xl:line-mark xl:bg-quiet",
                 )}
               >
                 <Icon className="hidden size-[18px] shrink-0 text-muted xl:block" aria-hidden />

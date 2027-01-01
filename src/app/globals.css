@@ -220,34 +220,15 @@
   line-height: 1.2;
 }
 
-/* The lamp's glow, used as the mark for "you are here". The element needs
-   `relative`, and a little room underneath. */
-@utility glow-mark {
+/* A line under the page, tab or category you are on. The element needs `relative`. */
+@utility line-mark {
   &::after {
     content: "";
     position: absolute;
-    bottom: -5px;
-    left: 50%;
-    width: 18px;
-    height: 9px;
-    margin-left: -9px;
-    border-radius: 0 0 9px 9px;
-    background-color: var(--color-brand-orange);
-  }
-}
-
-/* The same mark, on the left of a link in a column. */
-@utility glow-mark-side {
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 9px;
-    height: 18px;
-    margin-top: -9px;
-    border-radius: 0 9px 9px 0;
-    background-color: var(--color-brand-orange);
+    inset-inline: 0;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--color-ink);
   }
 }
 
@@ -292,7 +273,7 @@
   }
 }
 
-/* The lamp switches on once, when the page opens or when it scrolls into view. */
+/* The lamp switches on once, when the page opens. */
 @keyframes lamp-on {
   from {
     fill: var(--color-edge);
@@ -309,19 +290,10 @@
 .light-on {
   animation: light-on 320ms var(--ease-standard) 380ms backwards;
 }
-.lamp-waits {
-  transition: fill 260ms var(--ease-standard) 420ms;
-}
-.reveal:not(.is-inview) .lamp-waits {
-  fill: var(--color-edge);
-}
 @media (prefers-reduced-motion: reduce) {
   .lamp-on,
   .light-on {
     animation: none;
-  }
-  .lamp-waits {
-    transition: none;
   }
 }
 

@@ -344,7 +344,7 @@ export function StudiosBrowser() {
         ref={categoryRow}
         role="group"
         aria-label="Studio category"
-        className="relative -mx-5 flex gap-7 overflow-x-auto px-5 pb-2.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:gap-y-1 sm:px-0"
+        className="relative -mx-5 flex gap-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:gap-y-1 sm:px-0"
       >
         {[{ id: "all", label: "All spaces" }, ...(lists.categories ?? [])].map((tab) => {
           const isActive = filters.category === tab.id;
@@ -356,7 +356,7 @@ export function StudiosBrowser() {
               onClick={() => patch({ category: tab.id })}
               className={cn(
                 "relative h-11 shrink-0 whitespace-nowrap font-display text-xl font-bold tracking-[-0.02em] transition-colors focus-visible:-outline-offset-2",
-                isActive ? "glow-mark text-ink" : "text-muted hover:text-ink",
+                isActive ? "line-mark text-ink" : "text-muted hover:text-ink",
               )}
             >
               {tab.label}

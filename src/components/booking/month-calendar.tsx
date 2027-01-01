@@ -94,23 +94,12 @@ export function MonthCalendar({
                 !isSelected && !isFree && "text-faint line-through",
               )}
             >
-              {isSelected ? <SelectedMark /> : null}
               {Number(date.slice(-2))}
             </button>
           );
         })}
       </div>
     </div>
-  );
-}
-
-/** The lamp's glow at the top of the chosen day or time. */
-export function SelectedMark() {
-  return (
-    <span
-      aria-hidden
-      className="absolute left-1/2 top-0 h-1.5 w-3 -translate-x-1/2 rounded-b-full bg-brand-orange"
-    />
   );
 }
 

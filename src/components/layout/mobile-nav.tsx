@@ -85,7 +85,11 @@ export function MobileNav() {
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="border-b border-line py-3.5 font-display text-xl font-bold tracking-[-0.03em] text-ink"
                   >
-                    <span className={cn("relative", pathname === link.href && "glow-mark")}>
+                    <span
+                      className={cn(
+                        pathname === link.href && "underline decoration-2 underline-offset-8",
+                      )}
+                    >
                       {link.label}
                     </span>
                   </Link>

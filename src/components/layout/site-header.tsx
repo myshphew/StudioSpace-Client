@@ -72,7 +72,7 @@ export function SiteHeader() {
                 href={link.href}
                 className={cn(
                   "relative inline-flex h-11 items-center whitespace-nowrap text-[15px] text-body transition-colors hover:text-ink",
-                  active && "glow-mark font-semibold text-ink",
+                  active && "line-mark font-semibold text-ink",
                 )}
                 aria-current={active ? "page" : undefined}
               >

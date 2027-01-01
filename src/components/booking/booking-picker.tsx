@@ -4,7 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import type { Studio } from "@/lib/types";
 import { formatMinutes } from "@/lib/format";
 import type { BookingChoice } from "@/components/booking/use-booking-choice";
-import { MonthCalendar, SelectedMark } from "@/components/booking/month-calendar";
+import { MonthCalendar } from "@/components/booking/month-calendar";
 import { LoadError } from "@/components/load-error";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,6 @@ export function BookingPicker({ studio, choice }: { studio: Studio; choice: Book
                         : "border-field text-ink hover:border-ink hover:bg-quiet",
                   )}
                 >
-                  {isSelected ? <SelectedMark /> : null}
                   {formatMinutes(slot.startMin)}
                 </button>
               );
