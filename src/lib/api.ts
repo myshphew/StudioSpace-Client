@@ -22,13 +22,17 @@ export async function api<T>(
   path: string,
   options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown } = {},
 ): Promise<T> {
+  const { method = "GET", body } = options;
+  // A file goes as it is, with its own type. Everything else goes as JSON.
+  const isFile = body instanceof Blob;
   let res: Response;
   let data: unknown;
   try {
     res = await fetch(`/api${path}`, {
-      method: options.method ?? "GET",
-      headers: options.body === undefined ? undefined : { "content-type": "application/json" },
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      method,
+      headers:
+        body === undefined || isFile ? undefined : { "content-type": "application/json" },
+      body: body === undefined || isFile ? body : JSON.stringify(body),
     });
     // The server always answers in JSON. Anything else means it isn't running.
     data = await res.json();

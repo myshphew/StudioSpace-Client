@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import useSWR from "swr";
 import * as store from "@/lib/demo/store";
 import type { DemoData } from "@/lib/demo/store";
 import { todayISO } from "@/lib/format";
@@ -25,4 +26,10 @@ export function useToday() {
 function watchDay(onChange: () => void) {
   const timer = setInterval(onChange, 60_000);
   return () => clearInterval(timer);
+}
+
+/** The optional parts the server has switched on. Undefined while loading. */
+export function useSettings() {
+  return useSWR<{ googleLogin: boolean; testLogin: boolean; photoUpload: boolean }>("/settings")
+    .data;
 }

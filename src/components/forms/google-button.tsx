@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
 import { api, errorMessage } from "@/lib/api";
+import { useSettings } from "@/lib/hooks";
 import { safeNext, withNext } from "@/lib/safe-next";
 import { Button } from "@/components/ui/button";
 
 /** Google login. It switches on by itself once the server has its Google keys. */
 export function GoogleButton() {
-  const { data: settings } = useSWR<{ googleLogin: boolean }>("/settings");
+  const settings = useSettings();
   const [busy, setBusy] = useState(false);
   const isOff = settings?.googleLogin === false;
 
