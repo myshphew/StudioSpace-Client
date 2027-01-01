@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="StudioSpace">
+  <title>StudioSpace</title>
   <rect width="64" height="64" rx="14" fill="#111111"/>
-  <text x="9" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="25" fill="#F7F4EE" letter-spacing="-1">std</text>
-  <rect x="47" y="38" width="9" height="7" fill="#FF6B35"/>
+  <path fill="#F7F4EE" d="M10 38.5A22 22 0 0 1 29.6 16.63V0H34.4V16.63A22 22 0 0 1 54 38.5Z"/>
+  <path fill="#FF6B35" d="M20.8 42.7H43.2A11.2 11.2 0 0 1 20.8 42.7Z"/>
 </svg>
