@@ -105,7 +105,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Add studio at `/add-studio`, then a toast and `/my-listings` | Built | A 5-step form. It can also save an unfinished draft |
-| Image upload with imgbb or postimage | Missing | Only sample photos or a pasted link |
+| Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; until then the site says it is off and accepts photo links. Not tried with a real key yet |
 | Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Partly | The gallery has thumbnails and "View All Photos", but no previous/next carousel |
 | "Book Workspace Now" button that opens a booking dialog | Partly | The dialog works; the button says "Request to Book" |
@@ -219,7 +219,6 @@ All of these were reproduced in a browser. Fixed ones are removed from the list;
 | 3 | A newly created account can't cancel its sample bookings | Sample booking ids repeat between accounts in [store.ts](src/lib/demo/store.ts) |
 | 6 | Times that have already passed today can be booked | [schedule.ts](src/lib/schedule.ts) never checks the current time |
 | 7 | Choosing a long duration can hide the duration picker, leaving no way back | [booking-panel.tsx](src/components/booking/booking-panel.tsx) |
-| 8 | Photo links from most websites break the page or don't load | [next.config.ts](next.config.ts) allows only two image hosts |
 
 Small visual issues: page titles end with "— StudioSpace" twice, the studio page breadcrumb sits too far left, and the phone menu shows two close buttons on top of each other.
 
@@ -227,9 +226,9 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Fix the bugs that will stay:** 6 and 7. Bug 3 goes away once real bookings replace the samples, and bug 8 is fixed with image upload.
+1. **Fix the bugs that will stay:** 6 and 7. Bug 3 goes away once real bookings replace the samples.
 2. **Finish login:** done. Google login only needs its keys.
-3. **Move studios to the server:** done, except image upload.
+3. **Move studios to the server:** done.
 4. **Move bookings to the server:** including the double-booking check.
 5. **Add the missing parts:** hero slider, 6 featured studios, footer items, dashboard, host guarantee, 404 illustration.
 6. **Add the dark theme.**

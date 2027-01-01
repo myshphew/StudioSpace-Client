@@ -253,9 +253,9 @@ React shows text safely by default. Keep it that way, and never use `dangerously
 ## Photos
 
 - Upload through the server, so the imgbb key never reaches the browser.
-- Accept JPG, PNG and WebP up to 5 MB. Check the file's real contents, not just its name.
-- Studio photos must come from approved hosts. Add the address that imgbb or postimage really returns to `images.remotePatterns` in [next.config.ts](next.config.ts). Don't allow every host.
-- Apply the same rule to profile photo links. The header loads that image from any address today, which would let its owner see visitors' IP addresses.
+- Accept JPG, PNG and WebP. People can choose files up to 20 MB, and the site shrinks them before sending. The server accepts up to 4 MB, because Vercel refuses requests over 4.5 MB. It checks the file's real contents, not just its name.
+- Shrinking also removes the location that phones save inside photos, which could give away a studio's private address.
+- Studio and profile photos must come from the approved hosts in [images.ts](src/lib/images.ts), which the server checks too. Don't allow every host: a photo's owner could see visitors' IP addresses.
 
 ## Secrets
 
