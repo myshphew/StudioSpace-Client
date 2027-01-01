@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
+import { DataProvider } from "@/components/data-provider";
 import { SessionProvider } from "@/lib/auth/session";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -13,10 +14,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <SessionProvider>
-      {children}
-      <Toaster position="bottom-right" toastOptions={{ classNames: toastClasses }} />
-    </SessionProvider>
+    <DataProvider>
+      <SessionProvider>
+        {children}
+        <Toaster position="bottom-right" toastOptions={{ classNames: toastClasses }} />
+      </SessionProvider>
+    </DataProvider>
   );
 }
 

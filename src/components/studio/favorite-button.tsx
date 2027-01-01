@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth/session";
 import * as store from "@/lib/demo/store";
+import { withNext } from "@/lib/safe-next";
 import { cn } from "@/lib/utils";
 
 export function FavoriteButton({
@@ -33,7 +34,7 @@ export function FavoriteButton({
       toast("Log in to save this studio", {
         description: "Favorites are tied to your StudioSpace account.",
       });
-      router.push("/login?next=/studios");
+      router.push(withNext("/login", window.location.pathname + window.location.search));
       return;
     }
     const next = store.toggleFavorite(studioId, user.id);

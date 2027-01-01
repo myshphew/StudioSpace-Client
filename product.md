@@ -8,9 +8,9 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 ## Where things stand
 
-The website works from end to end, but only inside one browser. Accounts, studios and bookings are saved in the browser's local storage. Two people on different devices can't see each other's studios or bookings.
+Accounts are on the server: registering, logging in, logging out and editing your profile all use the real database. Studios, bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's studios or bookings yet.
 
-The server now has its own project, in the `server` folder next to this one. Its database and email login work, but the website doesn't use them yet, and it has no studios or bookings. That is the biggest remaining piece. After it come a few missing screens and parts, listed below.
+The server has its own project, in the `server` folder next to this one. Moving studios and bookings to it is the biggest remaining piece. After it come a few missing screens and parts, listed below.
 
 ## What StudioSpace is
 
@@ -61,8 +61,8 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | README: name, live link, 5+ features, stack, setup, test login | Partly | Live link is missing |
 | No lorem ipsum, no browser `alert` | Built | |
 | Hosted on Vercel, Render or similar | Missing | No live link in the README |
-| No errors when reloading any page | Partly | See bug 1 |
-| Reloading a private page never sends a signed-in user to Login | Partly | Fails some of the time. See bug 1 |
+| No errors when reloading any page | Built | |
+| Reloading a private page never sends a signed-in user to Login | Built | The site waits for the server's answer. If the server can't be reached, it says so and offers "Try again" |
 
 ### Header and footer
 
@@ -71,7 +71,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Logo with an aperture or spotlight icon on the left | Built | The studio lamp logo |
 | Links: Home, Explore Studios, How It Works, About Us | Partly | No "Home" link; only the logo goes home |
 | Login and Register buttons for guests | Built | Labelled "Log in" and "Get started" |
-| Avatar menu: user name, Dashboard, Add New Studio, My Studio Listings, My Bookings, Logout | Partly | No Dashboard. The name isn't in the menu. The avatar shows initials because nothing sets a photo |
+| Avatar menu: user name, Dashboard, Add New Studio, My Studio Listings, My Bookings, Logout | Partly | No Dashboard. The name isn't in the menu |
 | Sticky header that marks the current page | Built | |
 | Footer: logo, mission, copyright, terms, quick links | Built | |
 | Footer: popular categories, newsletter box, social links with the new X logo | Missing | |
@@ -92,11 +92,11 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Login with email and password, with errors shown | Built | |
-| "Forgot Password" on the login form | Missing | See decision 8 |
-| After login, go to the page the user wanted, or Home | Partly | Always goes to Profile. See bug 2 |
-| Google login | Missing | The button only shows a message. The server is ready for it once it has Google keys |
-| Register with name, email, photo URL and password | Partly | No photo URL field |
-| Password: uppercase, lowercase, at least 6 characters | Partly | Only the length is checked |
+| "Forgot Password" on the login form | Built | Says that reset isn't available yet. See decision 8 |
+| After login, go to the page the user wanted, or Home | Built | Only pages on this site are accepted |
+| Google login | Partly | Built on both sides. The button turns itself on once the server has its Google keys, and says it is off until then. Not tried with real Google keys yet |
+| Register with name, email, photo URL and password | Built | The photo is optional and must come from an [approved website](src/lib/images.ts) |
+| Password: uppercase, lowercase, at least 6 characters | Built | The form shows the rules as you type. The server checks them too |
 | After registering, go to Login | Built | |
 | No email verification and no password reset | Built | The brief asks to leave these out |
 
@@ -210,12 +210,10 @@ Reviews are sample text today. The brief asks to show them, not to let people wr
 
 ## Known bugs
 
-All of these were reproduced in a browser. None are fixed yet.
+All of these were reproduced in a browser. Fixed ones are removed from the list; the numbers stay the same.
 
 | # | What happens | Where |
 | --- | --- | --- |
-| 1 | Reloading a private page while signed in sometimes goes to Login and then Profile. It depends on timing: 1 of 5 reloads in the latest test | [session.tsx](src/lib/auth/session.tsx) says "ready, not signed in" before it has read the saved session |
-| 2 | Logging in always opens Profile, not the page the user wanted | `GuestOnly` in [gates.tsx](src/components/gates.tsx) redirects first |
 | 3 | A newly created account can't cancel its sample bookings | Sample booking ids repeat between accounts in [store.ts](src/lib/demo/store.ts) |
 | 4 | Published studios never appear in Explore | [studios-browser.tsx](src/components/studio/studios-browser.tsx) lists only the sample studios |
 | 5 | The "Available on" filter changes nothing | Same file. The date is never used |
@@ -230,8 +228,8 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Fix the bugs that will stay:** 1, 2, 5, 6, 7 and 9. Bugs 3 and 4 go away once real data replaces the samples, and bug 8 is fixed with image upload.
-2. **Finish login:** the server side works for email. Connect the site's Login and Register forms to it, then add Google.
+1. **Fix the bugs that will stay:** 5, 6, 7 and 9. Bugs 3 and 4 go away once real data replaces the samples, and bug 8 is fixed with image upload.
+2. **Finish login:** done. Google login only needs its keys.
 3. **Move studios to the server:** add, list, view, update and delete, plus image upload.
 4. **Move bookings to the server:** including the double-booking check.
 5. **Add the missing parts:** hero slider, 6 featured studios, footer items, dashboard, host guarantee, 404 illustration.

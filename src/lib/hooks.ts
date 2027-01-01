@@ -19,7 +19,6 @@ export function useDemoData(): DemoData {
 }
 
 const EMPTY: DemoData = {
-  users: [],
   bookings: [],
   listings: [],
   favorites: {},
