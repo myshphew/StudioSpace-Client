@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Lamp } from "@/components/lamp";
 import { CategoryGrid } from "@/components/marketing/category-grid";
@@ -6,11 +5,10 @@ import { FeaturedStudios } from "@/components/marketing/featured-studios";
 import { Hero } from "@/components/marketing/hero";
 import { HomeSteps } from "@/components/marketing/home-steps";
 import { HostGuarantee } from "@/components/marketing/host-guarantee";
-import stamp from "@/components/marketing/stamp-on-dark.svg";
+import { PhotoPrints } from "@/components/marketing/photo-prints";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section";
 import { Button } from "@/components/ui/button";
-import { IMG } from "@/lib/photos";
 
 export default function HomePage() {
   return (
@@ -56,20 +54,7 @@ function WhyStudioSpace() {
       aria-labelledby="why-heading"
       className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16"
     >
-      <Reveal className="relative min-h-96 overflow-hidden rounded-xl bg-night lg:min-h-[560px]">
-        <Image
-          src={IMG.stageMic}
-          alt="A microphone on stage in warm light"
-          fill
-          sizes="(min-width: 1024px) 46vw, 92vw"
-          className="object-cover"
-        />
-        <Image
-          src={stamp}
-          alt="StudioSpace, spaces for ideas"
-          className="absolute bottom-6 left-6 size-36 sm:bottom-7 sm:left-7"
-        />
-      </Reveal>
+      <PhotoPrints className="w-full self-center" />
       <div className="flex flex-col justify-between gap-10">
         <Reveal>
           <SectionHeading

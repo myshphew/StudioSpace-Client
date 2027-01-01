@@ -50,7 +50,7 @@ A hanging studio lamp, switched on, next to the name. It meets the brief's reque
 - Use the [Logo component](src/components/logo.tsx). Set its size with a text class such as `text-3xl`. The letters follow the theme by themselves.
 - Keep it the same size in the header on every page.
 - Only the glow is orange. Don't recolour the lamp or the letters.
-- The round stamp sits on the microphone photo on the home page, and nowhere else.
+- The round stamp sits on the printed photos on the home page, and nowhere else.
 - The full set (stamp, icons, PNG files) is in the `branding` folder next to this project.
 
 ## Colour
@@ -182,6 +182,8 @@ Reuse these before making something new. They live in [src/components](src/compo
 **Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo with a heart button, then name, rating, category, location, price, the availability in words, and a full-width "View Details" button. It has no box around it. All cards in a row have equal height, and the whole card can be clicked.
 
 **Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
+
+**Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme.
 
 **Steps** ([steps.tsx](src/components/marketing/steps.tsx)): a line, a large number, a title and a sentence for each step. Only for things that happen in that order.
 
