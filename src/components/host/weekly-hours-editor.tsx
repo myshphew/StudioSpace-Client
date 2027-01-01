@@ -21,29 +21,29 @@ export function WeeklyHoursEditor({
   };
 
   return (
-    <div className="overflow-hidden rounded-md border border-neutral-200 bg-neutral-50">
+    <div className="overflow-hidden rounded-md border border-line bg-surface">
       <table className="w-full text-sm">
         <caption className="sr-only">Weekly opening hours</caption>
         <thead>
-          <tr className="border-b border-neutral-200 text-left">
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+          <tr className="border-b border-line text-left">
+            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
               Day
             </th>
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
               Open
             </th>
-            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+            <th scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
               Hours
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-200">
+        <tbody className="divide-y divide-line">
           {[0, 1, 2, 3, 4, 5, 6].map((day) => {
             const dayHours = value[day] ?? null;
             const closed = dayHours === null;
             return (
-              <tr key={day} className={cn(closed && "bg-neutral-100/60")}>
-                <th scope="row" className="px-4 py-3 text-left font-medium text-neutral-950">
+              <tr key={day} className={cn(closed && "bg-quiet/60")}>
+                <th scope="row" className="px-4 py-3 text-left font-medium text-ink">
                   {WEEKDAYS[day]}
                 </th>
                 <td className="px-4 py-3">
@@ -57,7 +57,7 @@ export function WeeklyHoursEditor({
                 </td>
                 <td className="px-4 py-3">
                   {closed ? (
-                    <span className="text-neutral-500">Closed</span>
+                    <span className="text-muted">Closed</span>
                   ) : (
                     <div className="flex items-center gap-2">
                       <TimeInput
@@ -65,7 +65,7 @@ export function WeeklyHoursEditor({
                         onChange={(v) => setDay(day, { open: v, close: dayHours.close })}
                         ariaLabel={`${WEEKDAYS[day]} opening time`}
                       />
-                      <span className="text-neutral-500">–</span>
+                      <span className="text-muted">–</span>
                       <TimeInput
                         value={dayHours.close}
                         onChange={(v) => setDay(day, { open: dayHours.open, close: v })}
@@ -79,7 +79,7 @@ export function WeeklyHoursEditor({
           })}
         </tbody>
       </table>
-      <p className="border-t border-neutral-200 px-4 py-3 text-xs leading-relaxed text-neutral-600">
+      <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-muted">
         Bookable times follow these hours exactly — the calendar shown to
         creators mirrors what you set here.
       </p>
@@ -109,7 +109,7 @@ function TimeInput({
         if (v) onChange(v);
       }}
       aria-label={ariaLabel}
-      className="h-10 rounded-sm border border-neutral-300 bg-neutral-50 px-2.5 text-sm text-neutral-950 outline-none hover:border-neutral-400 focus:border-neutral-950"
+      className="h-10 rounded-sm border border-field bg-surface px-2.5 text-sm text-ink outline-none hover:border-muted focus:border-ink"
     />
   );
 }

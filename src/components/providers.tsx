@@ -40,8 +40,9 @@ function clearOldDemoData() {
 
 const toastClasses = {
   toast:
-    "!bg-neutral-50 !border !border-neutral-200 !rounded-md !text-neutral-950 !shadow-dropdown !font-sans !text-sm",
-  description: "!text-neutral-600",
+    "!bg-surface !border !border-line !rounded-md !text-ink !shadow-dropdown !font-sans !text-sm",
+  description: "!text-muted",
+  actionButton: "!bg-strong !text-on-strong",
   success: "[&_svg]:text-success",
   error: "[&_svg]:text-error",
 };

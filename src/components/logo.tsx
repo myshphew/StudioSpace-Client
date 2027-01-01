@@ -5,15 +5,14 @@ import { cn } from "@/lib/utils";
  * outlined Satoshi Bold and everything scales with font size, so 1em here
  * equals 1em of type. Source files live in the top-level `branding/` folder.
  */
-export function Logo({ className, dark = false }: { className?: string; dark?: boolean }) {
+export function Logo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 624.84 110.2"
       role="img"
       aria-label="StudioSpace"
       className={cn(
-        "block h-[1.102em] w-[6.248em] shrink-0 select-none text-2xl",
-        dark ? "text-brand-canvas" : "text-neutral-950",
+        "block h-[1.102em] w-[6.248em] shrink-0 select-none text-2xl text-ink",
         className,
       )}
     >

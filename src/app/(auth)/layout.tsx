@@ -9,13 +9,13 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[5fr_7fr]">
       {/* Brand panel — storytelling side of the page on larger screens */}
-      <aside className="dark-section hidden flex-col justify-between bg-neutral-950 p-10 text-brand-canvas lg:flex xl:p-14">
+      <aside className="dark-section hidden flex-col justify-between p-10 lg:flex xl:p-14">
         <Link
           href="/"
           aria-label="StudioSpace — home"
           className="w-fit rounded-xs outline-offset-4 focus-visible:outline-2"
         >
-          <Logo dark className="text-3xl" />
+          <Logo className="text-3xl" />
         </Link>
 
         <figure className="flex flex-col gap-8">
@@ -30,22 +30,22 @@ export default function AuthLayout({
             />
           </div>
           <blockquote className="flex max-w-md flex-col gap-4">
-            <p className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-brand-canvas">
+            <p className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-ink">
               &ldquo;Every idea needs a place to come alive.&rdquo;
             </p>
-            <figcaption className="text-sm text-neutral-400">
+            <figcaption className="text-sm text-muted">
               Found in every studio we list — and every room waiting to become one.
             </figcaption>
           </blockquote>
         </figure>
 
-        <p className="text-xs leading-relaxed text-neutral-500">
+        <p className="text-xs leading-relaxed text-muted">
           One account lets you book studios and list your own space.
         </p>
       </aside>
 
       {/* Form side */}
-      <main id="main" className="flex flex-1 flex-col bg-brand-canvas">
+      <main id="main" className="flex flex-1 flex-col bg-page">
         {children}
       </main>
     </div>

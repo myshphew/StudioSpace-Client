@@ -22,7 +22,7 @@ export function AuthLinkLook({ href, children }: { href: string; children: React
   return (
     <Link
       href={href}
-      className="font-semibold text-neutral-950 underline underline-offset-4 hover:text-brand-orange"
+      className="font-semibold text-ink underline underline-offset-4 hover:text-link"
     >
       {children}
     </Link>

@@ -169,7 +169,7 @@ export function StudiosBrowser() {
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Search
-            className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-neutral-500"
+            className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted"
             aria-hidden
           />
           <Input
@@ -215,7 +215,7 @@ export function StudiosBrowser() {
       </div>
 
       {panelOpen ? (
-        <div className="grid gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+        <div className="grid gap-5 rounded-md border border-line bg-surface p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
           <div className="flex flex-col gap-2">
             <Label htmlFor="filter-location">Location</Label>
             <Input
@@ -281,9 +281,9 @@ export function StudiosBrowser() {
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 aria-valuetext={maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
-                className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-neutral-200 accent-neutral-950"
+                className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-ink"
               />
-              <span className="w-20 text-right text-sm font-semibold text-neutral-950">
+              <span className="w-20 text-right text-sm font-semibold text-ink">
                 {maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
               </span>
             </div>
@@ -321,7 +321,7 @@ export function StudiosBrowser() {
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <p className="text-[13px] font-medium text-neutral-800">Amenities and equipment</p>
+            <p className="text-[13px] font-medium text-body">Amenities and equipment</p>
             <div
               className="mt-2 flex flex-wrap gap-2"
               role="group"
@@ -344,8 +344,8 @@ export function StudiosBrowser() {
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
                       active
-                        ? "border-neutral-950 bg-neutral-950 text-brand-canvas"
-                        : "border-neutral-300 bg-transparent text-neutral-700 hover:border-neutral-500",
+                        ? "border-ink bg-strong text-on-strong"
+                        : "border-edge bg-transparent text-body hover:border-muted",
                     )}
                   >
                     {tag}
@@ -364,7 +364,7 @@ export function StudiosBrowser() {
       ) : null}
 
       {data ? (
-        <p className="text-sm font-medium text-neutral-600" role="status">
+        <p className="text-sm font-medium text-muted" role="status">
           {pluralize(total, "space")} to explore
           {filters.date ? `, free on ${formatDate(filters.date)}` : ""}
         </p>

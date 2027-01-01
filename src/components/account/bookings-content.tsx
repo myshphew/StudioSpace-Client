@@ -52,7 +52,7 @@ export function BookingsContent() {
         {TABS.map((t) => (
           <TabsTrigger key={t.value} value={t.value}>
             {t.label}
-            <span className="ml-1.5 text-xs text-neutral-500">{inTab(t.statuses).length}</span>
+            <span className="ml-1.5 text-xs text-muted">{inTab(t.statuses).length}</span>
           </TabsTrigger>
         ))}
       </TabsList>
@@ -95,12 +95,12 @@ function BookingRow({ booking }: { booking: Booking }) {
   const canCancel = booking.status === "pending" || booking.status === "confirmed";
 
   return (
-    <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+    <li className="flex flex-col gap-5 rounded-md border border-line bg-surface p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
       <Link
         href={`/studios/${booking.studioId}`}
         tabIndex={-1}
         aria-hidden
-        className="relative aspect-[4/3] overflow-hidden rounded-sm bg-neutral-100 sm:aspect-auto sm:size-24 sm:shrink-0"
+        className="relative aspect-[4/3] overflow-hidden rounded-sm bg-quiet sm:aspect-auto sm:size-24 sm:shrink-0"
       >
         <StudioImage
           src={booking.studioImage}
@@ -114,24 +114,24 @@ function BookingRow({ booking }: { booking: Booking }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={`/studios/${booking.studioId}`}
-            className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 underline-offset-4 hover:underline"
+            className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-ink underline-offset-4 hover:underline"
           >
             {booking.studioName}
           </Link>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="text-sm text-neutral-700">
+        <p className="text-sm text-body">
           {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         {booking.hostName ? (
-          <p className="flex items-start gap-2 text-sm text-neutral-700">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-neutral-500" aria-hidden />
+          <p className="flex items-start gap-2 text-sm text-body">
+            <MapPin className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             {booking.address || booking.studioArea}
           </p>
         ) : null}
         {booking.hostEmail ? (
-          <p className="flex items-start gap-2 text-sm text-neutral-700">
-            <Mail className="mt-0.5 size-4 shrink-0 text-neutral-500" aria-hidden />
+          <p className="flex items-start gap-2 text-sm text-body">
+            <Mail className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <span className="min-w-0 break-words">
               {booking.hostName},{" "}
               <a href={`mailto:${booking.hostEmail}`} className="underline underline-offset-4">
@@ -141,14 +141,14 @@ function BookingRow({ booking }: { booking: Booking }) {
           </p>
         ) : null}
         {booking.closedReason ? (
-          <p className="text-sm text-neutral-700">{booking.closedReason}</p>
+          <p className="text-sm text-body">{booking.closedReason}</p>
         ) : null}
         {booking.message ? (
-          <p className="max-w-xl truncate text-sm text-neutral-600" title={booking.message}>
+          <p className="max-w-xl truncate text-sm text-muted" title={booking.message}>
             “{booking.message}”
           </p>
         ) : null}
-        <p className="text-xs text-neutral-600">
+        <p className="text-xs text-muted">
           {booking.reference} · {formatMoney(booking.total)}
           {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
           paid directly to the host
@@ -213,7 +213,7 @@ function CancelDialog({
         <DialogHeader>
           <DialogTitle>Cancel this booking?</DialogTitle>
           <DialogDescription>
-            <strong className="font-semibold text-neutral-950">{booking.studioName}</strong>,{" "}
+            <strong className="font-semibold text-ink">{booking.studioName}</strong>,{" "}
             {formatShortDate(booking.date)}, {formatRange(booking)}.{" "}
             {booking.status === "pending"
               ? "The host hasn't answered yet, so this only takes your request back."

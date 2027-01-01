@@ -62,28 +62,28 @@ function WhyStudioSpace() {
         <Eyebrow>Made for creators</Eyebrow>
         <h2
           id="why-heading"
-          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl"
+          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
         >
           More than four walls. A place to make things happen.
         </h2>
-        <p className="max-w-xl text-base text-neutral-700">
+        <p className="max-w-xl text-base text-body">
           We bring creative people and creative spaces closer together, making it
           easier to find the right environment for every project.
         </p>
       </Reveal>
 
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {features.map((f, i) => (
           <Reveal key={f.n} delay={i * 60} className="h-full">
-            <div className="flex h-full flex-col gap-5 bg-neutral-50 p-6 sm:p-8">
-              <p className="font-display text-4xl font-black tracking-[-0.04em] text-neutral-300">
+            <div className="flex h-full flex-col gap-5 bg-surface p-6 sm:p-8">
+              <p className="font-display text-4xl font-black tracking-[-0.04em] text-field">
                 {f.n}
               </p>
               <div className="flex flex-col gap-2">
-                <dt className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950">
+                <dt className="font-display text-lg font-bold tracking-[-0.025em] text-ink">
                   {f.title}
                 </dt>
-                <dd className="text-sm leading-relaxed text-neutral-700">{f.copy}</dd>
+                <dd className="text-sm leading-relaxed text-body">{f.copy}</dd>
               </div>
             </div>
           </Reveal>
@@ -104,7 +104,7 @@ function HostCta() {
           *
         </p>
         <div className="relative flex max-w-3xl flex-col items-start gap-5">
-          <p className="eyebrow text-brand-charcoal/70">Have a creative space?</p>
+          <p className="eyebrow !text-brand-charcoal/85">Have a creative space?</p>
           <h2
             id="host-cta-heading"
             className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-brand-charcoal sm:text-5xl"
@@ -142,14 +142,14 @@ function HostCta() {
 function FinalCta() {
   return (
     <section aria-labelledby="final-cta-heading" className="container-page">
-      <Reveal className="flex flex-col items-center gap-5 border-y border-neutral-200 py-20 text-center sm:py-24">
+      <Reveal className="flex flex-col items-center gap-5 border-y border-line py-20 text-center sm:py-24">
         <h2
           id="final-cta-heading"
-          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl"
+          className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
         >
           Your next idea needs a place.
         </h2>
-        <p className="max-w-md text-base text-neutral-700">
+        <p className="max-w-md text-base text-body">
           Explore creative spaces, find your fit and start making something
           memorable.
         </p>

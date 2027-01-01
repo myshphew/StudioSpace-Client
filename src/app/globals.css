@@ -9,23 +9,35 @@
   --color-brand-sage: #7e8b6e;
   --color-brand-sunshine: #ffc533;
 
-  /* Neutral palette */
-  --color-neutral-950: #111111;
-  --color-neutral-900: #20201d;
-  --color-neutral-800: #383832;
-  --color-neutral-700: #55554e;
-  --color-neutral-600: #77776e;
-  --color-neutral-500: #96958c;
-  --color-neutral-400: #b8b5aa;
-  --color-neutral-300: #d8d4c9;
-  --color-neutral-200: #e8e3d9;
-  --color-neutral-100: #f0ece4;
-  --color-neutral-50: #fbfaf7;
+  /* Every other colour is named by its job, so that it can change with the theme. */
+  --color-neutral-*: initial;
 
-  /* Semantic */
-  --color-success: #367a55;
+  /* Backgrounds and lines */
+  --color-page: #f7f4ee;
+  --color-surface: #fbfaf7;
+  --color-quiet: #f0ece4;
+  --color-line: #e8e3d9;
+  --color-edge: #d8d4c9;
+  --color-field: #8a8980;
+
+  /* Text */
+  --color-ink: #111111;
+  --color-body: #55554e;
+  --color-muted: #6b6b62;
+  --color-faint: #96958c;
+  --color-link: #b8431a;
+
+  /* Inverted: selected days, dark badges, avatars */
+  --color-strong: #111111;
+  --color-on-strong: #f7f4ee;
+
+  /* Sections that are dark in both themes */
+  --color-night: #111111;
+
+  /* Status */
+  --color-success: #347652;
   --color-success-soft: #e8f2e9;
-  --color-warning: #a66a17;
+  --color-warning: #8a5612;
   --color-warning-soft: #fbf0d9;
   --color-error: #b84336;
   --color-error-soft: #f9e9e5;
@@ -57,6 +69,40 @@
   --container-page: 1440px;
 }
 
+/* Dark sections look the same in both themes, so they always use these values. */
+.dark-section {
+  --color-page: #141412;
+  --color-surface: #1d1d1a;
+  --color-quiet: #272723;
+  --color-line: #3a3a34;
+  --color-edge: #55554e;
+  --color-field: #77776e;
+  --color-ink: #f7f4ee;
+  --color-body: #d8d4c9;
+  --color-muted: #b8b5aa;
+  --color-faint: #77776e;
+  --color-link: #ff6b35;
+  --color-strong: #f7f4ee;
+  --color-on-strong: #111111;
+  --color-success: #7fc79c;
+  --color-success-soft: #1d3026;
+  --color-warning: #e6b15c;
+  --color-warning-soft: #35290f;
+  --color-error: #f08a7c;
+  --color-error-soft: #3a201b;
+  --color-info: #8db8d8;
+  --color-info-soft: #1b2a36;
+  --shadow-card: 0 4px 20px rgb(0 0 0 / 0.3);
+  --shadow-dropdown: 0 12px 36px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
+  --shimmer: rgb(255 255 255 / 0.06);
+}
+
+.dark-section {
+  background-color: var(--color-night);
+  color: var(--color-ink);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -77,8 +123,8 @@
   }
 
   body {
-    background-color: var(--color-brand-canvas);
-    color: var(--color-neutral-950);
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -90,7 +136,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-charcoal);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
   }
 
@@ -129,7 +175,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-neutral-600);
+  color: var(--color-muted);
 }
 
 @utility link-underline {
@@ -171,26 +217,20 @@
 .skeleton {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-neutral-100);
+  background-color: var(--color-quiet);
 }
 .skeleton::after {
   content: "";
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  background: linear-gradient(90deg, transparent, var(--shimmer, rgb(255 255 255 / 0.55)), transparent);
   animation: shimmer 1.6s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton::after {
     animation: none;
   }
-}
-
-/* Dark section selection */
-.dark-section ::selection {
-  background-color: var(--color-brand-orange);
-  color: var(--color-brand-charcoal);
 }
 
 /* Modal/dropdown open animation (radix data-state driven) */

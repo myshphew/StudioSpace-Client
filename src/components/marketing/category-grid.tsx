@@ -30,11 +30,11 @@ export function CategoryGrid() {
         <Eyebrow>Find your creative space</Eyebrow>
         <h2
           id="categories-heading"
-          className="max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl"
+          className="max-w-xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl"
         >
           What are you creating?
         </h2>
-        <p className="max-w-md text-base text-neutral-700">
+        <p className="max-w-md text-base text-body">
           Every idea has its own setting. Find a space that fits yours.
         </p>
       </Reveal>
@@ -46,9 +46,9 @@ export function CategoryGrid() {
             <Reveal as="li" key={category} delay={i * 50}>
               <Link
                 href={`/studios?category=${category}`}
-                className="group block h-full overflow-hidden rounded-md border border-neutral-200 bg-neutral-50 outline-offset-4 transition-shadow duration-300 hover:shadow-card focus-visible:outline-2"
+                className="group block h-full overflow-hidden rounded-md border border-line bg-surface outline-offset-4 transition-shadow duration-300 hover:shadow-card focus-visible:outline-2"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
+                <div className="relative aspect-[4/5] overflow-hidden bg-quiet">
                   <Image
                     src={CATEGORY_IMAGE[category]}
                     alt={CATEGORY_ALT[category]}
@@ -56,15 +56,15 @@ export function CategoryGrid() {
                     sizes="(min-width: 1024px) 19vw, (min-width: 640px) 45vw, 92vw"
                     className="object-cover transition-transform duration-500 ease-[var(--ease-standard)] group-hover:scale-[1.03]"
                   />
-                  <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-neutral-50/90 text-neutral-950 opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100">
+                  <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-surface/90 text-ink opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100">
                     <ArrowRight className="size-4" aria-hidden />
                   </span>
                 </div>
                 <div className="flex flex-col gap-1 p-4">
-                  <p className="font-display text-base font-bold tracking-[-0.025em] text-neutral-950">
+                  <p className="font-display text-base font-bold tracking-[-0.025em] text-ink">
                     {meta.label}
                   </p>
-                  <p className="text-[13px] leading-snug text-neutral-600">{meta.blurb}</p>
+                  <p className="text-[13px] leading-snug text-muted">{meta.blurb}</p>
                 </div>
               </Link>
             </Reveal>
@@ -74,7 +74,7 @@ export function CategoryGrid() {
 
       <Link
         href="/studios"
-        className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-950 hover:underline"
+        className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
       >
         Browse Categories
         <ArrowRight className="size-4" aria-hidden />

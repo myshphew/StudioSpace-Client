@@ -104,7 +104,7 @@ export function DeleteStudioDialog({
         <DialogHeader>
           <DialogTitle>Delete this studio?</DialogTitle>
           <DialogDescription>
-            <strong className="font-semibold text-neutral-950">{studio.name}</strong> and its
+            <strong className="font-semibold text-ink">{studio.name}</strong> and its
             reviews will be removed for good, and requests still waiting for an answer will be
             cancelled. This can&rsquo;t be undone.
           </DialogDescription>

@@ -13,7 +13,7 @@ function AccordionItem({
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
   return (
     <AccordionPrimitive.Item
-      className={cn("border-b border-neutral-200", className)}
+      className={cn("border-b border-line", className)}
       {...props}
     />
   );
@@ -33,10 +33,10 @@ function AccordionTrigger({
         )}
         {...props}
       >
-        <span className="font-display text-lg font-bold tracking-[-0.025em] text-neutral-950 transition-colors group-hover:text-brand-orange sm:text-xl">
+        <span className="font-display text-lg font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-link sm:text-xl">
           {children}
         </span>
-        <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition-colors group-hover:border-neutral-950 group-hover:text-neutral-950 group-data-[state=open]:rotate-45">
+        <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-edge text-body transition-colors group-hover:border-ink group-hover:text-ink group-data-[state=open]:rotate-45">
           <Plus className="size-4" />
         </span>
       </AccordionPrimitive.Trigger>
@@ -51,7 +51,7 @@ function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden text-sm leading-relaxed text-neutral-700"
+      className="overflow-hidden text-sm leading-relaxed text-body"
       {...props}
     >
       <div className={cn("max-w-2xl pb-6", className)}>{children}</div>

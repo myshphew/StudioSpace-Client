@@ -27,7 +27,7 @@ export function ProfileContent() {
       {/* Keyed by user id, so another account starts with its own details. */}
       <ProfileForm key={user.id} user={user} />
 
-      <aside className="flex h-fit flex-col gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+      <aside className="flex h-fit flex-col gap-6 rounded-lg border border-line bg-surface p-6">
         <p className="eyebrow">At a glance</p>
         <dl className="flex flex-col gap-4 text-sm">
           <Stat label="Studios" value={mine.data ? String(mine.data.studios.length) : "–"} />
@@ -105,10 +105,10 @@ function ProfileForm({ user }: { user: User }) {
           className="size-16 text-xl"
         />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="break-words font-display text-lg font-bold tracking-[-0.02em] text-neutral-950">
+          <p className="break-words font-display text-lg font-bold tracking-[-0.02em] text-ink">
             {user.name}
           </p>
-          <p className="text-sm text-neutral-600">Member since {memberSince}</p>
+          <p className="text-sm text-muted">Member since {memberSince}</p>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ function ProfileForm({ user }: { user: User }) {
       </Field>
 
       <div className="flex flex-col gap-2">
-        <p className="text-[13px] font-medium text-neutral-800">Profile photo</p>
+        <p className="text-[13px] font-medium text-body">Profile photo</p>
         <PhotoUpload
           id="profile-upload"
           onUploaded={(image) => {
@@ -181,7 +181,7 @@ function ProfileForm({ user }: { user: User }) {
             setForm(fromUser(user));
             setErrors({});
           }}
-          className="py-2 text-sm text-neutral-600 underline-offset-4 hover:text-neutral-950 hover:underline"
+          className="py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
         >
           Reset
         </button>
@@ -193,8 +193,8 @@ function ProfileForm({ user }: { user: User }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <dt className="text-neutral-600">{label}</dt>
-      <dd className="font-display text-lg font-bold text-neutral-950">{value}</dd>
+      <dt className="text-muted">{label}</dt>
+      <dd className="font-display text-lg font-bold text-ink">{value}</dd>
     </div>
   );
 }

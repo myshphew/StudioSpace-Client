@@ -50,7 +50,7 @@ export function MonthCalendar({
         >
           <ChevronLeft className="size-4" aria-hidden />
         </MonthButton>
-        <p className="text-sm font-semibold text-neutral-950" aria-live="polite">
+        <p className="text-sm font-semibold text-ink" aria-live="polite">
           {label}
         </p>
         <MonthButton
@@ -70,7 +70,7 @@ export function MonthCalendar({
         {WEEKDAYS.map((day, i) => (
           <p
             key={i}
-            className="pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500"
+            className="pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted"
             aria-hidden
           >
             {day}
@@ -91,11 +91,11 @@ export function MonthCalendar({
               style={i === 0 ? { gridColumnStart: weekdayOf(date) + 1 } : undefined}
               className={cn(
                 "flex h-9 items-center justify-center rounded-xs text-sm transition-colors",
-                isSelected && "bg-neutral-950 font-semibold text-brand-canvas",
+                isSelected && "bg-strong font-semibold text-on-strong",
                 !isSelected &&
                   isFree &&
-                  "border border-neutral-200 text-neutral-950 hover:bg-neutral-100",
-                !isSelected && !isFree && "text-neutral-400 line-through decoration-neutral-300",
+                  "border border-line text-ink hover:bg-quiet",
+                !isSelected && !isFree && "text-faint line-through decoration-edge",
               )}
             >
               {Number(date.slice(-2))}
@@ -104,9 +104,9 @@ export function MonthCalendar({
         })}
       </div>
 
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
-        <Legend swatch="bg-neutral-950" label="Selected" />
-        <Legend swatch="border border-neutral-300" label="Free" />
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
+        <Legend swatch="bg-strong" label="Selected" />
+        <Legend swatch="border border-edge" label="Free" />
         <span>
           <s>12</s> Unavailable
         </span>
@@ -132,7 +132,7 @@ function MonthButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="flex size-8 items-center justify-center rounded-xs text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-30"
+      className="flex size-8 items-center justify-center rounded-xs text-body transition-colors hover:bg-quiet disabled:opacity-30"
     >
       {children}
     </button>

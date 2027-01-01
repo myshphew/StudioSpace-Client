@@ -41,7 +41,7 @@ export function MobileNav() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button
-          className="flex size-10 items-center justify-center rounded-xs text-neutral-950 lg:hidden"
+          className="flex size-10 items-center justify-center rounded-xs text-ink lg:hidden"
           aria-label="Open navigation"
         >
           <span className="flex flex-col gap-1.5" aria-hidden>
@@ -52,24 +52,26 @@ export function MobileNav() {
       </DialogTrigger>
       <DialogContent
         showClose={false}
-        className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-neutral-200 p-0 sm:max-w-sm"
+        className="data-[state=open]:anim-sheet right-0 left-auto top-0 h-dvh max-h-dvh max-w-sm translate-x-0 translate-y-0 rounded-none border-l border-line p-0 sm:max-w-sm"
       >
         <DialogTitle className="sr-only">Navigation</DialogTitle>
         <div className="flex min-h-full flex-col">
-          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-neutral-200 px-5">
+          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-5">
             <DialogClose asChild>
               <Link href="/" aria-label="StudioSpace — home">
                 <Logo />
               </Link>
             </DialogClose>
-            <DialogClose asChild>
-              <button
-                className="flex size-9 items-center justify-center rounded-xs text-neutral-700 hover:bg-neutral-100"
-                aria-label="Close navigation"
-              >
-                <X className="size-5" />
-              </button>
-            </DialogClose>
+            <div className="flex items-center gap-1">
+              <DialogClose asChild>
+                <button
+                  className="flex size-9 items-center justify-center rounded-xs text-body hover:bg-quiet"
+                  aria-label="Close navigation"
+                >
+                  <X className="size-5" />
+                </button>
+              </DialogClose>
+            </div>
           </div>
 
           <div className="flex flex-1 flex-col px-5 py-6">
@@ -80,8 +82,8 @@ export function MobileNav() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "border-b border-neutral-200 py-3.5 font-display text-xl font-bold tracking-[-0.03em] text-neutral-950",
-                      pathname === link.href && "text-brand-orange",
+                      "border-b border-line py-3.5 font-display text-xl font-bold tracking-[-0.03em] text-ink",
+                      pathname === link.href && "text-link",
                     )}
                   >
                     {link.label}
@@ -95,8 +97,8 @@ export function MobileNav() {
                 <div className="mt-8 flex items-center gap-3">
                   <Avatar name={user.name} image={user.image} className="size-11 text-base" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-neutral-950">{user.name}</p>
-                    <p className="truncate text-[13px] text-neutral-600">{user.email}</p>
+                    <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+                    <p className="truncate text-[13px] text-muted">{user.email}</p>
                   </div>
                 </div>
                 <nav className="mt-3 flex flex-col" aria-label="Account">
@@ -104,9 +106,9 @@ export function MobileNav() {
                     <DialogClose asChild key={href}>
                       <Link
                         href={href}
-                        className="flex items-center gap-3 border-b border-neutral-200 py-3 text-sm font-medium text-neutral-800"
+                        className="flex items-center gap-3 border-b border-line py-3 text-sm font-medium text-body"
                       >
-                        <Icon className="size-4 text-neutral-500" aria-hidden />
+                        <Icon className="size-4 text-muted" aria-hidden />
                         {label}
                       </Link>
                     </DialogClose>
@@ -116,7 +118,7 @@ export function MobileNav() {
             ) : null}
           </div>
 
-          <div className="border-t border-neutral-200 p-5">
+          <div className="border-t border-line p-5">
             {user ? (
               <div className="flex flex-col gap-2.5">
                 <DialogClose asChild>

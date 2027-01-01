@@ -42,8 +42,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 bg-brand-canvas/95 backdrop-blur transition-[box-shadow] duration-200",
-        scrolled ? "shadow-[0_1px_0_0_var(--color-neutral-200)]" : "shadow-[0_1px_0_0_transparent]",
+        "sticky top-0 z-40 bg-page/95 backdrop-blur transition-[box-shadow] duration-200",
+        scrolled ? "shadow-[0_1px_0_0_var(--color-line)]" : "shadow-[0_1px_0_0_transparent]",
       )}
     >
       <div className="container-page relative flex h-[68px] items-center justify-between gap-6 lg:h-20">
@@ -70,8 +70,8 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm text-neutral-700 underline-offset-8 transition-colors hover:text-neutral-950 hover:underline",
-                  active && "font-semibold text-neutral-950",
+                  "text-sm text-body underline-offset-8 transition-colors hover:text-ink hover:underline",
+                  active && "font-semibold text-ink",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -82,7 +82,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link href="/add-studio" className="hidden xl:block">
+          <Link href="/add-studio" className="hidden min-[1360px]:block">
             <Button variant="secondary" size="sm">
               <Plus className="size-4" aria-hidden />
               List your space
@@ -121,20 +121,20 @@ function ProfileMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="flex items-center gap-2.5 rounded-full outline-offset-2 outline-neutral-950 transition-opacity hover:opacity-80 focus-visible:outline-2"
+          className="flex items-center gap-2.5 rounded-full outline-offset-2 outline-ink transition-opacity hover:opacity-80 focus-visible:outline-2"
           aria-label="Open account menu"
         >
           <Avatar name={user.name} image={user.image} />
-          <span className="hidden max-w-28 truncate text-sm font-medium xl:block">{user.name}</span>
-          <ChevronsUpDown className="size-3.5 text-neutral-500" aria-hidden />
+          <span className="hidden max-w-28 truncate text-sm font-medium 2xl:block">{user.name}</span>
+          <ChevronsUpDown className="size-3.5 text-muted" aria-hidden />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)]">
         <div className="flex items-center gap-3 px-3 py-2.5">
           <Avatar name={user.name} image={user.image} className="size-11 text-base" />
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-neutral-950">{user.name}</p>
-            <p className="truncate text-[13px] text-neutral-600">{user.email}</p>
+            <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+            <p className="truncate text-[13px] text-muted">{user.email}</p>
           </div>
         </div>
         {[MAIN_LINKS, MORE_LINKS].map((links) => (
@@ -143,7 +143,7 @@ function ProfileMenu() {
             {links.map(({ href, label, icon: Icon }) => (
               <DropdownMenuItem key={href} asChild>
                 <Link href={href}>
-                  <Icon className="size-4 text-neutral-500" aria-hidden />
+                  <Icon className="size-4 text-muted" aria-hidden />
                   {label}
                 </Link>
               </DropdownMenuItem>
@@ -152,7 +152,7 @@ function ProfileMenu() {
         ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={logOut} className="data-[highlighted]:text-error">
-          <LogOut className="size-4 text-neutral-500" aria-hidden />
+          <LogOut className="size-4 text-muted" aria-hidden />
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>

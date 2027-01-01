@@ -19,19 +19,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-md border border-dashed border-neutral-300 bg-neutral-100/60 px-8 py-16 text-center",
+        "flex flex-col items-center justify-center gap-4 rounded-md border border-dashed border-edge bg-quiet/60 px-8 py-16 text-center",
         className,
       )}
     >
       {icon ? (
-        <div className="mb-1 flex size-12 items-center justify-center rounded-full bg-neutral-50 text-neutral-500 shadow-card">
+        <div className="mb-1 flex size-12 items-center justify-center rounded-full bg-surface text-muted shadow-card">
           {icon}
         </div>
       ) : null}
-      <p className="font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+      <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
         {title}
       </p>
-      <p className="max-w-md text-sm leading-relaxed text-neutral-600">{description}</p>
+      <p className="max-w-md text-sm leading-relaxed text-muted">{description}</p>
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
@@ -40,7 +40,7 @@ export function EmptyState({
 /** Marked-duplicate guard: availability/price shown on cards lives with the card. */
 export function DemoDataNote({ className }: { className?: string }) {
   return (
-    <p className={cn("text-[11px] uppercase tracking-[0.08em] text-neutral-500", className)}>
+    <p className={cn("text-[11px] uppercase tracking-[0.08em] text-muted", className)}>
       Demo data — fictional spaces for design review
     </p>
   );

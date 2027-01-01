@@ -35,49 +35,49 @@ export function BookingRequestCard({
   const [asking, setAsking] = useState<Answer | null>(null);
 
   return (
-    <li className="flex flex-col gap-5 rounded-md border border-neutral-200 bg-neutral-50 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
+    <li className="flex flex-col gap-5 rounded-md border border-line bg-surface p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
       <Avatar name={booking.creatorName} className="size-11" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="min-w-0 break-words font-display text-base font-bold tracking-[-0.02em] text-neutral-950">
+          <p className="min-w-0 break-words font-display text-base font-bold tracking-[-0.02em] text-ink">
             {booking.creatorName}
           </p>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="min-w-0 break-words text-[13px] text-neutral-600">
+        <p className="min-w-0 break-words text-[13px] text-muted">
           <a href={`mailto:${booking.creatorEmail}`} className="underline underline-offset-4">
             {booking.creatorEmail}
           </a>
         </p>
         {showStudio ? (
-          <p className="text-sm text-neutral-700">
+          <p className="text-sm text-body">
             for{" "}
             <Link
               href={`/studios/${booking.studioId}`}
-              className="font-medium text-neutral-950 underline-offset-4 hover:underline"
+              className="font-medium text-ink underline-offset-4 hover:underline"
             >
               {booking.studioName}
             </Link>
           </p>
         ) : null}
-        <p className="text-sm font-medium text-neutral-950">
+        <p className="text-sm font-medium text-ink">
           {formatShortDate(booking.date)} · {formatRange(booking)}
         </p>
         {booking.message ? (
-          <blockquote className="max-w-xl whitespace-pre-line break-words rounded-sm bg-neutral-100 px-3.5 py-2.5 text-sm leading-relaxed text-neutral-800">
+          <blockquote className="max-w-xl whitespace-pre-line break-words rounded-sm bg-quiet px-3.5 py-2.5 text-sm leading-relaxed text-body">
             “{booking.message}”
           </blockquote>
         ) : null}
         {booking.closedReason ? (
-          <p className="text-sm text-neutral-700">{booking.closedReason}</p>
+          <p className="text-sm text-body">{booking.closedReason}</p>
         ) : null}
         {taken ? (
           <p className="text-sm text-warning">
             You already confirmed another booking for this time, so only one of them can go ahead.
           </p>
         ) : null}
-        <p className="text-xs text-neutral-600">
+        <p className="text-xs text-muted">
           {booking.reference} · {formatMoney(booking.total)}
           {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
           paid directly to you
@@ -159,7 +159,7 @@ function AnswerDialog({
         <DialogHeader>
           <DialogTitle>{words.title}</DialogTitle>
           <DialogDescription>
-            <strong className="font-semibold text-neutral-950">{booking.creatorName}</strong>,{" "}
+            <strong className="font-semibold text-ink">{booking.creatorName}</strong>,{" "}
             {booking.studioName}, {formatShortDate(booking.date)}, {formatRange(booking)}.{" "}
             {words.text}
           </DialogDescription>

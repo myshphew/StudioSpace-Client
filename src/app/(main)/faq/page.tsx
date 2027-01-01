@@ -30,7 +30,7 @@ export default function FaqPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="w-fit rounded-xs text-sm text-neutral-700 underline-offset-4 hover:text-neutral-950 hover:underline"
+                className="w-fit rounded-xs text-sm text-body underline-offset-4 hover:text-ink hover:underline"
               >
                 {s.title}
               </a>
@@ -41,7 +41,7 @@ export default function FaqPage() {
         <div className="flex flex-col gap-16">
           {SECTIONS.map((s) => (
             <Reveal as="section" key={s.id} className="scroll-mt-28" >
-              <h2 id={s.id} className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950">
+              <h2 id={s.id} className="font-display text-3xl font-bold tracking-[-0.035em] text-ink">
                 {s.title}
               </h2>
               <div className="mt-4">

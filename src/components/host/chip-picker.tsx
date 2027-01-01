@@ -47,8 +47,8 @@ export function ChipPicker({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <p className="text-[13px] font-medium text-neutral-800">{label}</p>
-        {hint ? <p className="text-[13px] leading-relaxed text-neutral-600">{hint}</p> : null}
+        <p className="text-[13px] font-medium text-body">{label}</p>
+        {hint ? <p className="text-[13px] leading-relaxed text-muted">{hint}</p> : null}
       </div>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
@@ -89,13 +89,13 @@ export function ChipPicker({
           value={custom}
           onChange={(e) => setCustom(e.target.value)}
           placeholder="Add your own..."
-          className="h-10 w-full max-w-56 rounded-sm border border-neutral-300 bg-neutral-50 px-3 text-sm text-neutral-950 outline-none hover:border-neutral-400 focus:border-neutral-950"
+          className="h-10 w-full max-w-56 rounded-sm border border-field bg-surface px-3 text-sm text-ink placeholder:text-muted outline-none hover:border-muted focus:border-ink"
         />
         <button
           type="button"
           onClick={addCustom}
           disabled={!custom.trim()}
-          className="h-10 shrink-0 rounded-sm border border-neutral-300 px-4 text-sm font-semibold text-neutral-950 transition-colors hover:border-neutral-950 disabled:opacity-50"
+          className="h-10 shrink-0 rounded-sm border border-edge px-4 text-sm font-semibold text-ink transition-colors hover:border-ink disabled:opacity-50"
         >
           {addLabel}
         </button>
@@ -108,7 +108,7 @@ function cnChip(active: boolean) {
   return [
     "rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
     active
-      ? "border-neutral-950 bg-neutral-950 text-brand-canvas"
-      : "border-neutral-300 bg-transparent text-neutral-700 hover:border-neutral-500",
+      ? "border-ink bg-strong text-on-strong"
+      : "border-edge bg-transparent text-body hover:border-muted",
   ].join(" ");
 }

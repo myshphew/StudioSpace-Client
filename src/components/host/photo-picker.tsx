@@ -59,10 +59,10 @@ export function PhotoPicker({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <p className="text-[13px] font-medium text-neutral-800">
-          Photos <span className="text-neutral-600">({value.length} of {MAX_PHOTOS})</span>
+        <p className="text-[13px] font-medium text-body">
+          Photos <span className="text-muted">({value.length} of {MAX_PHOTOS})</span>
         </p>
-        <p className="text-[13px] leading-relaxed text-neutral-600">
+        <p className="text-[13px] leading-relaxed text-muted">
           Show the room first, then the details. The first photo is the cover.
         </p>
         {error ? (
@@ -76,7 +76,7 @@ export function PhotoPicker({
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5" aria-label="Chosen photos">
           {value.map((url, i) => (
             <li key={url} className="flex flex-col gap-1.5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-quiet">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={smallPhoto(url)}
@@ -87,18 +87,18 @@ export function PhotoPicker({
                   type="button"
                   onClick={() => onChange(value.filter((v) => v !== url))}
                   aria-label={`Remove photo ${i + 1}`}
-                  className="absolute right-1.5 top-1.5 flex size-8 items-center justify-center rounded-full bg-neutral-50/90 text-neutral-900 transition-colors hover:bg-error hover:text-brand-canvas"
+                  className="absolute right-1.5 top-1.5 flex size-8 items-center justify-center rounded-full bg-surface/90 text-ink transition-colors hover:bg-error hover:text-on-strong"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
               </div>
               {i === 0 ? (
-                <p className="py-1 text-[13px] font-semibold text-neutral-950">Cover</p>
+                <p className="py-1 text-[13px] font-semibold text-ink">Cover</p>
               ) : (
                 <button
                   type="button"
                   onClick={() => onChange([url, ...value.filter((v) => v !== url)])}
-                  className="self-start py-1 text-[13px] text-neutral-700 underline underline-offset-4 hover:text-neutral-950"
+                  className="self-start py-1 text-[13px] text-body underline underline-offset-4 hover:text-ink"
                 >
                   Make cover
                 </button>
@@ -148,8 +148,8 @@ export function PhotoPicker({
         </div>
       </Field>
 
-      <details className="group rounded-md border border-neutral-200 bg-neutral-50 p-4">
-        <summary className="cursor-pointer text-[13px] font-medium text-neutral-800">
+      <details className="group rounded-md border border-line bg-surface p-4">
+        <summary className="cursor-pointer text-[13px] font-medium text-body">
           Or use a sample photo
         </summary>
         <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">
@@ -160,7 +160,7 @@ export function PhotoPicker({
               onClick={() => add(url)}
               disabled={isFull}
               aria-label={`Add sample photo ${SAMPLES.indexOf(url) + 1}`}
-              className="relative aspect-[4/3] overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100 transition-opacity hover:opacity-80 disabled:opacity-40"
+              className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-quiet transition-opacity hover:opacity-80 disabled:opacity-40"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

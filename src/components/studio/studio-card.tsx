@@ -12,7 +12,7 @@ import { StudioImage } from "@/components/studio/studio-image";
 const AVAILABILITY: Record<Availability, { label: string; className: string }> = {
   available: { label: "Available", className: "text-success" },
   limited: { label: "Limited availability", className: "text-warning" },
-  full: { label: "Full this week", className: "text-neutral-600" },
+  full: { label: "Full this week", className: "text-muted" },
 };
 
 export function StudioCard({
@@ -30,18 +30,18 @@ export function StudioCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-md border border-neutral-200 bg-neutral-50 transition-shadow duration-300 hover:shadow-card",
+        "group relative flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface transition-shadow duration-300 hover:shadow-card",
         className,
       )}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
+      <div className="relative aspect-[4/5] overflow-hidden bg-quiet">
         <StudioImage
           src={studio.image}
           alt={`${studio.name}: ${meta.label.toLowerCase()} in ${studio.area}, ${studio.city}`}
           priority={priority}
           className="object-cover transition-transform duration-500 ease-[var(--ease-standard)] group-hover:scale-[1.03]"
         />
-        <span className="absolute left-3 top-3 rounded-xs bg-neutral-50/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-800 backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-xs bg-surface/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-body backdrop-blur">
           {meta.label}
         </span>
       </div>
@@ -55,7 +55,7 @@ export function StudioCard({
 
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="min-w-0 break-words font-display text-lg font-bold leading-snug tracking-[-0.025em] text-neutral-950">
+          <h3 className="min-w-0 break-words font-display text-lg font-bold leading-snug tracking-[-0.025em] text-ink">
             <Link
               href={`/studios/${studio.id}`}
               className="rounded-xs outline-offset-4 before:absolute before:inset-0 focus-visible:outline-2"
@@ -66,17 +66,17 @@ export function StudioCard({
           {studio.rating > 0 ? (
             <StarRating rating={studio.rating} showCount={false} className="mt-0.5 shrink-0" />
           ) : (
-            <span className="mt-1 shrink-0 text-xs font-semibold text-neutral-600">New</span>
+            <span className="mt-1 shrink-0 text-xs font-semibold text-muted">New</span>
           )}
         </div>
-        <p className="flex items-center gap-1.5 text-sm text-neutral-600">
+        <p className="flex items-center gap-1.5 text-sm text-muted">
           <MapPin className="size-3.5 shrink-0" aria-hidden />
           {studio.area}, {studio.city}
         </p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-2">
-          <p className="text-sm text-neutral-950">
+          <p className="text-sm text-ink">
             <span className="font-display text-base font-bold">{formatMoney(studio.hourlyRate)}</span>
-            <span className="text-neutral-600"> / hr</span>
+            <span className="text-muted"> / hr</span>
           </p>
           {availability ? (
             <p className={cn("text-right text-xs font-semibold", availability.className)}>

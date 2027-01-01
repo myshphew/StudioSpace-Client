@@ -29,9 +29,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
     default: "StudioSpace — Spaces for ideas. Built by creators.",
     template: "%s — StudioSpace",
@@ -51,15 +49,13 @@ export const viewport: Viewport = {
   themeColor: "#F7F4EE",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       className={`${satoshi.variable} ${instrumentSans.variable} ${instrumentSerif.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-dvh bg-brand-canvas text-neutral-950">
+      <body suppressHydrationWarning className="min-h-dvh bg-page text-ink">
         <Providers>{children}</Providers>
       </body>
     </html>

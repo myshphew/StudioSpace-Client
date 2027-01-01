@@ -117,11 +117,11 @@ export function Hero() {
         ))}
       </Swiper>
 
-      <div className="absolute bottom-4 right-4 z-10 flex items-center rounded-full bg-neutral-50/90 p-1 backdrop-blur">
+      <div className="absolute bottom-4 right-4 z-10 flex items-center rounded-full bg-surface/90 p-1 backdrop-blur">
         <Control label="Previous slide" onClick={() => swiper?.slidePrev()}>
           <ChevronLeft className="size-4" aria-hidden />
         </Control>
-        <span className="min-w-9 text-center text-xs font-semibold tabular-nums text-neutral-950">
+        <span className="min-w-9 text-center text-xs font-semibold tabular-nums text-ink">
           {current + 1} / {SLIDES.length}
         </span>
         <Control label="Next slide" onClick={() => swiper?.slideNext()}>
@@ -151,13 +151,13 @@ function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
     <div className="grid h-full grid-rows-[1fr_auto] gap-8 lg:grid-cols-[7fr_5fr] lg:grid-rows-1 lg:gap-12">
       <div className="flex max-w-3xl flex-col items-start gap-6">
         <Eyebrow>A creative space marketplace</Eyebrow>
-        <Title className="text-display text-[clamp(3.25rem,8vw,6.5rem)] text-neutral-950">
+        <Title className="text-display text-[clamp(3.25rem,8vw,6.5rem)] text-ink">
           {line}
           <br />
           {start}{" "}
           <span className="font-editorial font-normal italic tracking-[-0.02em]">{lastWord}</span>
         </Title>
-        <p className="max-w-lg text-base leading-relaxed text-neutral-700 sm:text-lg">
+        <p className="max-w-lg text-base leading-relaxed text-body sm:text-lg">
           {slide.text}
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -170,7 +170,7 @@ function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
         </div>
       </div>
 
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200 lg:aspect-auto lg:min-h-[420px]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line lg:aspect-auto lg:min-h-[420px]">
         <Image
           src={slide.image}
           alt={slide.alt}
@@ -181,7 +181,7 @@ function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
         />
         <Link
           href={`/studios?category=${slide.category}`}
-          className="absolute bottom-4 left-4 hidden rounded-full bg-neutral-50/90 px-4 py-2.5 text-xs font-semibold text-neutral-950 backdrop-blur transition-colors hover:bg-neutral-50 sm:block"
+          className="absolute bottom-4 left-4 hidden rounded-full bg-surface/90 px-4 py-2.5 text-xs font-semibold text-ink backdrop-blur transition-colors hover:bg-surface sm:block"
         >
           {CATEGORY_META[slide.category].label}
         </Link>
@@ -204,7 +204,7 @@ function Control({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-9 items-center justify-center rounded-full text-neutral-950 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-neutral-950"
+      className="flex size-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-quiet focus-visible:outline-2 focus-visible:outline-ink"
     >
       {children}
     </button>

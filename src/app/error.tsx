@@ -21,10 +21,10 @@ export default function GlobalError({
     <div className="container-page flex min-h-dvh flex-col items-center justify-center text-center">
       <Logo className="text-4xl sm:text-5xl" />
       <p className="eyebrow mt-12 text-error">Something went wrong</p>
-      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-neutral-950 sm:text-6xl">
+      <h1 className="mt-4 max-w-xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl">
         Let&rsquo;s try that again.
       </h1>
-      <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-700">
+      <p className="mt-5 max-w-md text-base leading-relaxed text-body">
         An unexpected error interrupted the page. Retrying usually does the
         trick — your listing and session data stay right where they are.
       </p>

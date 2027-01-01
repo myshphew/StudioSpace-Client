@@ -249,7 +249,7 @@ export function PricingFields({ form, patch, errors }: FieldsProps) {
         </Select>
       </Field>
 
-      <p className="text-sm leading-relaxed text-neutral-600 sm:col-span-2">
+      <p className="text-sm leading-relaxed text-muted sm:col-span-2">
         Creators pay you directly. StudioSpace never handles the money.
       </p>
     </div>
@@ -291,8 +291,8 @@ export function AvailabilityFields({ form, patch, errors }: FieldsProps) {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-[13px] font-medium text-neutral-800">Weekly opening hours</p>
-          <p className="text-[13px] text-neutral-600">
+          <p className="text-[13px] font-medium text-body">Weekly opening hours</p>
+          <p className="text-[13px] text-muted">
             When the space can be booked, week after week. Times are Dhaka time.
           </p>
           {errors.weeklyHours ? (
@@ -309,8 +309,8 @@ export function AvailabilityFields({ form, patch, errors }: FieldsProps) {
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-[13px] font-medium text-neutral-800">Dates to block</p>
-          <p className="text-[13px] text-neutral-600">
+          <p className="text-[13px] font-medium text-body">Dates to block</p>
+          <p className="text-[13px] text-muted">
             Maintenance, private shoots and holidays.
           </p>
           {errors.unavailableDates ? (
@@ -403,7 +403,7 @@ function NumberInput({
   return (
     <div className="relative">
       {prefix ? (
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-neutral-600">
+        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted">
           {prefix}
         </span>
       ) : null}
@@ -418,7 +418,7 @@ function NumberInput({
         aria-invalid={invalid}
       />
       {unit ? (
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-neutral-600">
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-muted">
           {unit}
         </span>
       ) : null}

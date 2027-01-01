@@ -49,17 +49,17 @@ const SOCIAL = [
 
 export function SiteFooter() {
   return (
-    <footer className="dark-section mt-24 bg-neutral-950 text-brand-canvas">
+    <footer className="dark-section mt-24 text-ink">
       <div className="container-page pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
           <div className="flex flex-col gap-8">
-            <Logo dark />
-            <p className="max-w-sm font-display text-2xl font-bold leading-[1.15] tracking-[-0.03em] text-brand-canvas sm:text-3xl">
+            <Logo />
+            <p className="max-w-sm font-display text-2xl font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-3xl">
               Spaces for ideas.
               <br />
-              <span className="text-brand-orange">Built by creators.</span>
+              <span className="text-link">Built by creators.</span>
             </p>
-            <p className="max-w-sm text-sm leading-relaxed text-neutral-400">
+            <p className="max-w-sm text-sm leading-relaxed text-muted">
               A peer-to-peer creative workspace marketplace connecting creators with inspiring,
               bookable production spaces.
             </p>
@@ -69,7 +69,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-6">
             {COLUMNS.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
-                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
                   {col.heading}
                 </p>
                 <ul className="flex flex-col gap-3">
@@ -77,7 +77,7 @@ export function SiteFooter() {
                     <li key={`${col.heading}-${link.label}`}>
                       <Link
                         href={link.href}
-                        className="text-sm text-neutral-300 underline-offset-4 transition-colors hover:text-brand-canvas hover:underline"
+                        className="text-sm text-body underline-offset-4 transition-colors hover:text-ink hover:underline"
                       >
                         {link.label}
                       </Link>
@@ -89,7 +89,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-neutral-800 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <FooterYear /> StudioSpace. Dhaka, Bangladesh.
           </p>
@@ -101,7 +101,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${site.label} (opens in a new tab)`}
-                  className="flex size-10 items-center justify-center rounded-full text-neutral-300 transition-colors hover:bg-neutral-800 hover:text-brand-canvas"
+                  className="flex size-10 items-center justify-center rounded-full text-body transition-colors hover:bg-quiet hover:text-ink"
                 >
                   <BrandIcon name={site.icon} className="size-4" />
                 </a>

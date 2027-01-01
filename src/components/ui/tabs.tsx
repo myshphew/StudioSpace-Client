@@ -13,7 +13,7 @@ function TabsList({
   return (
     <TabsPrimitive.List
       className={cn(
-        "flex w-fit max-w-full items-center gap-6 overflow-x-auto border-b border-neutral-200",
+        "flex w-fit max-w-full items-center gap-6 overflow-x-auto border-b border-line",
         className,
       )}
       {...props}
@@ -28,9 +28,9 @@ function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "relative -mb-px whitespace-nowrap border-b-2 border-transparent pb-3 pt-1 text-sm font-medium text-neutral-600 transition-colors outline-none",
-        "hover:text-neutral-950",
-        "data-[state=active]:border-neutral-950 data-[state=active]:text-neutral-950 data-[state=active]:font-semibold",
+        "relative -mb-px whitespace-nowrap border-b-2 border-transparent pb-3 pt-1 text-sm font-medium text-muted transition-colors outline-none",
+        "hover:text-ink",
+        "data-[state=active]:border-ink data-[state=active]:text-ink data-[state=active]:font-semibold",
         "disabled:pointer-events-none disabled:opacity-50",
         className,
       )}

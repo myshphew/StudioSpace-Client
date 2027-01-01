@@ -16,7 +16,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        "fixed inset-0 z-50 bg-neutral-950/40 backdrop-blur-[2px] [data-state=open]:anim-overlay",
+        "fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] [data-state=open]:anim-overlay",
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ function DialogContent({
         // Lets long dialogs scroll by themselves. See providers.tsx.
         data-lenis-prevent
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-neutral-200 bg-neutral-50 p-6 shadow-dropdown outline-none data-[state=open]:anim-pop sm:max-w-xl",
+          "fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-line bg-surface p-6 shadow-dropdown outline-none data-[state=open]:anim-pop sm:max-w-xl",
           className,
         )}
         {...props}
@@ -48,7 +48,7 @@ function DialogContent({
         {children}
         {showClose ? (
           <DialogPrimitive.Close
-            className="absolute right-4 top-4 inline-flex size-8 items-center justify-center rounded-xs text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-neutral-950"
+            className="absolute right-4 top-4 inline-flex size-8 items-center justify-center rounded-xs text-muted transition-colors hover:bg-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
             aria-label="Close"
           >
             <X className="size-4" />
@@ -67,7 +67,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       className={cn(
-        "font-display text-xl font-bold tracking-[-0.025em] text-neutral-950",
+        "font-display text-xl font-bold tracking-[-0.025em] text-ink",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn("text-sm leading-relaxed text-neutral-700", className)}
+      className={cn("text-sm leading-relaxed text-body", className)}
       {...props}
     />
   );

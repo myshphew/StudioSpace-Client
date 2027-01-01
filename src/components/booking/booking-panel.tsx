@@ -57,20 +57,20 @@ export function BookingPanel({
   if (sent) {
     return (
       <aside
-        className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 shadow-card"
+        className="rounded-lg border border-line bg-surface p-6 shadow-card"
         aria-live="polite"
       >
         <p className="eyebrow w-fit rounded-xs bg-success-soft px-2 py-1 !text-success">
           Request sent
         </p>
-        <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-neutral-950">
+        <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-ink">
           Your creative plans are in motion.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+        <p className="mt-2 text-sm leading-relaxed text-body">
           {hostName} has your request now. You&rsquo;ll see the answer in My Bookings. Until
           it&rsquo;s confirmed, the time isn&rsquo;t held for you.
         </p>
-        <dl className="mt-5 flex flex-col gap-3 border-t border-neutral-200 pt-5 text-sm">
+        <dl className="mt-5 flex flex-col gap-3 border-t border-line pt-5 text-sm">
           <Row label="Status">
             <BookingStatusBadge status={sent.status} />
           </Row>
@@ -87,20 +87,20 @@ export function BookingPanel({
             Book Another Time
           </Button>
         </div>
-        <p className="mt-4 text-center text-xs text-neutral-500">Reference {sent.reference}</p>
+        <p className="mt-4 text-center text-xs text-muted">Reference {sent.reference}</p>
       </aside>
     );
   }
 
   return (
-    <aside className="flex flex-col gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-5 shadow-card sm:p-7">
+    <aside className="flex flex-col gap-6 rounded-lg border border-line bg-surface p-5 shadow-card sm:p-7">
       <div className="flex flex-col gap-1">
-        <p className="font-display text-xl font-bold tracking-[-0.025em] text-neutral-950">
+        <p className="font-display text-xl font-bold tracking-[-0.025em] text-ink">
           {formatMoney(studio.hourlyRate)}{" "}
-          <span className="text-sm font-medium text-neutral-600">/ hr</span>
+          <span className="text-sm font-medium text-muted">/ hr</span>
         </p>
         {studio.securityDeposit > 0 ? (
-          <p className="text-xs text-neutral-600">
+          <p className="text-xs text-muted">
             Plus a {formatMoney(studio.securityDeposit)} security deposit
           </p>
         ) : null}
@@ -111,9 +111,9 @@ export function BookingPanel({
       {isActive ? <PriceSummary studio={studio} hours={choice.hours} total={choice.total} /> : null}
 
       <div className="overflow-hidden rounded-md">
-        <dl className="text-xs leading-relaxed text-neutral-600">{weeklyHours}</dl>
+        <dl className="text-xs leading-relaxed text-muted">{weeklyHours}</dl>
         {closed.length > 0 ? (
-          <p className="mt-2 text-xs text-neutral-600">
+          <p className="mt-2 text-xs text-muted">
             Closed on{" "}
             {closed
               .slice(0, 3)
@@ -122,12 +122,12 @@ export function BookingPanel({
             {closed.length > 3 ? " and other dates." : "."}
           </p>
         ) : null}
-        <p className="mt-2 text-xs text-neutral-600">All times are Dhaka time.</p>
+        <p className="mt-2 text-xs text-muted">All times are Dhaka time.</p>
       </div>
 
       {isOwn ? (
         <div className="flex flex-col gap-3">
-          <p className="rounded-sm bg-neutral-100 p-3 text-sm text-neutral-800">
+          <p className="rounded-sm bg-quiet p-3 text-sm text-body">
             This is your studio, so you can&rsquo;t book it.
           </p>
           <Button asChild variant="secondary">
@@ -139,19 +139,19 @@ export function BookingPanel({
           Book Workspace Now
         </Button>
       ) : (
-        <p className="rounded-sm bg-neutral-100 p-3 text-sm text-neutral-800">
+        <p className="rounded-sm bg-quiet p-3 text-sm text-body">
           This studio isn&rsquo;t taking booking requests right now.
         </p>
       )}
 
-      <div className="flex items-start gap-2 rounded-sm bg-warning-soft p-3 text-xs leading-relaxed text-neutral-800">
+      <div className="flex items-start gap-2 rounded-sm bg-warning-soft p-3 text-xs leading-relaxed text-body">
         <Info className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
         <p>
           You send a request first. It stays pending until the host confirms it, and only then is
           the time yours.
         </p>
       </div>
-      <p className="text-xs leading-relaxed text-neutral-600">
+      <p className="text-xs leading-relaxed text-muted">
         You pay the host directly. StudioSpace never handles the money.
       </p>
 

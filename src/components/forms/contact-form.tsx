@@ -72,16 +72,16 @@ export function ContactForm() {
   if (state === "sent") {
     return (
       <div
-        className="flex flex-col items-start gap-5 rounded-lg border border-neutral-200 bg-neutral-50 p-8 sm:p-10"
+        className="flex flex-col items-start gap-5 rounded-lg border border-line bg-surface p-8 sm:p-10"
         aria-live="polite"
       >
         <span className="flex size-12 items-center justify-center rounded-full bg-success-soft">
           <CheckCircle2 className="size-6 text-success" aria-hidden />
         </span>
-        <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-neutral-950">
+        <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-ink">
           Message sent.
         </h2>
-        <p className="max-w-md text-sm leading-relaxed text-neutral-700">
+        <p className="max-w-md text-sm leading-relaxed text-body">
           Thanks for writing in. The StudioSpace team has your message and will answer by email.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
@@ -161,7 +161,7 @@ export function ContactForm() {
       </Field>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-neutral-500">We answer by email.</p>
+        <p className="text-xs text-muted">We answer by email.</p>
         <Button type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Send Message"}
         </Button>

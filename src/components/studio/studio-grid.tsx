@@ -34,7 +34,7 @@ export function StudioGrid({
 
 function StudioCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-neutral-200 bg-neutral-50">
+    <div className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
       <div className="skeleton aspect-[4/5] w-full rounded-none" />
       <div className="flex flex-col gap-3 p-5">
         <div className="skeleton h-5 w-3/4" />

@@ -30,8 +30,8 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
       <tbody>
         {openDays(studio).map((day) => (
           <tr key={day.day} className="flex justify-between gap-4 py-0.5">
-            <td className="text-neutral-600">{day.day}</td>
-            <td className="font-medium text-neutral-950">
+            <td className="text-muted">{day.day}</td>
+            <td className="font-medium text-ink">
               {day.open}–{day.close}
             </td>
           </tr>
@@ -43,23 +43,23 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
   return (
     <>
       <div className="container-page pt-6">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-neutral-600">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <Link href="/" className="hover:text-neutral-950 hover:underline">
+              <Link href="/" className="hover:text-ink hover:underline">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link href="/studios" className="hover:text-neutral-950 hover:underline">
+              <Link href="/studios" className="hover:text-ink hover:underline">
                 Studios
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>{meta.label}</li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-neutral-950">
+            <li aria-current="page" className="font-medium text-ink">
               {studio.name}
             </li>
           </ol>
@@ -73,7 +73,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             <div className="flex items-start justify-between gap-6">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="rounded-xs bg-neutral-100 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-700">
+                  <span className="rounded-xs bg-quiet px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-body">
                     {meta.label}
                   </span>
                   {studio.status !== "active" ? (
@@ -86,10 +86,10 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                     </span>
                   ) : null}
                 </div>
-                <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-neutral-950 sm:text-6xl">
+                <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-ink sm:text-6xl">
                   {studio.name}
                 </h1>
-                <p className="max-w-2xl text-lg leading-relaxed text-neutral-700">
+                <p className="max-w-2xl text-lg leading-relaxed text-body">
                   {studio.tagline}
                 </p>
               </div>
@@ -98,18 +98,18 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-700">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-body">
               <span className="flex items-center gap-1.5">
-                <MapPin className="size-4 text-neutral-500" aria-hidden />
+                <MapPin className="size-4 text-muted" aria-hidden />
                 {studio.area}, {studio.city}, Bangladesh
               </span>
               {studio.rating > 0 ? (
                 <span className="flex items-center gap-1.5">
-                  <span className="font-semibold text-neutral-950">{studio.rating.toFixed(1)}</span>
+                  <span className="font-semibold text-ink">{studio.rating.toFixed(1)}</span>
                   <span>({pluralize(studio.reviewCount, "review")})</span>
                 </span>
               ) : (
-                <span className="text-neutral-500">No reviews yet</span>
+                <span className="text-muted">No reviews yet</span>
               )}
             </div>
           </Reveal>
@@ -123,11 +123,11 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             <section aria-labelledby="about-heading" className="flex flex-col gap-5">
               <h2
                 id="about-heading"
-                className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
               >
                 A blank canvas for your best ideas.
               </h2>
-              <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-neutral-700">
+              <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-body">
                 {studio.description.split(/\n\s*\n/).map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -137,22 +137,22 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             <section aria-labelledby="specs-heading" className="flex flex-col gap-6">
               <h2
                 id="specs-heading"
-                className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
               >
                 The space at a glance.
               </h2>
-              <dl className="grid max-w-2xl gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
+              <dl className="grid max-w-2xl gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
                 {specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between gap-4 bg-neutral-50 px-5 py-4"
+                    className="flex items-center justify-between gap-4 bg-surface px-5 py-4"
                   >
-                    <dt className="text-sm text-neutral-600">{spec.label}</dt>
-                    <dd className="text-sm font-semibold text-neutral-950">{spec.value}</dd>
+                    <dt className="text-sm text-muted">{spec.label}</dt>
+                    <dd className="text-sm font-semibold text-ink">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="max-w-xl text-sm leading-relaxed text-neutral-600">
+              <p className="max-w-xl text-sm leading-relaxed text-muted">
                 {CANCELLATION_POLICY_LABEL[studio.cancellationPolicy]}
               </p>
             </section>
@@ -160,7 +160,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             <section aria-labelledby="equipment-heading" className="flex flex-col gap-6">
               <h2
                 id="equipment-heading"
-                className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
               >
                 Everything you need to get started.
               </h2>
@@ -173,21 +173,21 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             <section aria-labelledby="host-heading" className="flex flex-col gap-6">
               <h2
                 id="host-heading"
-                className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
               >
                 Meet your host.
               </h2>
               <div className="flex max-w-2xl items-start gap-5">
                 <Avatar name={host.name} image={host.image} className="size-14 text-lg" />
                 <div className="flex min-w-0 flex-col gap-1.5">
-                  <p className="font-display text-lg font-bold tracking-[-0.02em] text-neutral-950">
+                  <p className="font-display text-lg font-bold tracking-[-0.02em] text-ink">
                     {host.name}
                   </p>
-                  <p className="text-sm text-neutral-600">
+                  <p className="text-sm text-muted">
                     Studio owner · Member since {formatMonth(host.memberSince)}
                   </p>
                   {host.bio ? (
-                    <p className="mt-1 break-words text-sm leading-relaxed text-neutral-700">
+                    <p className="mt-1 break-words text-sm leading-relaxed text-body">
                       {host.bio}
                     </p>
                   ) : null}
@@ -199,41 +199,41 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
               <div className="flex flex-col gap-3">
                 <h2
                   id="availability-heading"
-                  className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                  className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
                 >
                   Find a time that works.
                 </h2>
-                <p className="max-w-xl text-sm leading-relaxed text-neutral-700">
+                <p className="max-w-xl text-sm leading-relaxed text-body">
                   Choose a date and time in the booking panel and send a request. The time is yours
                   once the host confirms it.
                 </p>
               </div>
               <div className="grid max-w-xl gap-4 sm:grid-cols-2">
-                <div className="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-sm">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                <div className="rounded-md border border-line bg-surface p-4 text-sm">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
                     Weekly opening hours
                   </p>
                   {weeklyRows}
                 </div>
-                <div className="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-sm">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                <div className="rounded-md border border-line bg-surface p-4 text-sm">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
                     Unavailable dates
                   </p>
                   {studio.unavailableDates.length === 0 ? (
-                    <p className="text-neutral-700">Only closed weekdays listed.</p>
+                    <p className="text-body">Only closed weekdays listed.</p>
                   ) : (
-                    <ul className="flex flex-col gap-1 text-neutral-700">
+                    <ul className="flex flex-col gap-1 text-body">
                       {studio.unavailableDates.slice(0, 5).map((d) => (
                         <li key={d}>{formatDate(d)}</li>
                       ))}
                       {studio.unavailableDates.length > 5 ? (
-                        <li className="text-neutral-500">
+                        <li className="text-muted">
                           And {studio.unavailableDates.length - 5} more dates…
                         </li>
                       ) : null}
                     </ul>
                   )}
-                  <p className="mt-3 text-xs text-neutral-600">
+                  <p className="mt-3 text-xs text-muted">
                     Up to {studio.advanceWindowDays} days ahead.
                   </p>
                 </div>
@@ -245,23 +245,23 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                 <div className="flex flex-col gap-3">
                   <h2
                     id="reviews-heading"
-                    className="font-display text-3xl font-bold tracking-[-0.035em] text-neutral-950"
+                    className="font-display text-3xl font-bold tracking-[-0.035em] text-ink"
                   >
                     Creators have been here.
                   </h2>
-                  <p className="max-w-xl text-sm text-neutral-700">
+                  <p className="max-w-xl text-sm text-body">
                     These are sample reviews, written to show what this part looks like.
                   </p>
                 </div>
-                <ul className="flex flex-col gap-px overflow-hidden rounded-md border border-neutral-200 bg-neutral-200">
+                <ul className="flex flex-col gap-px overflow-hidden rounded-md border border-line bg-line">
                   {reviews.map((r) => (
-                    <li key={r.id} className="flex flex-col gap-3 bg-neutral-50 p-5 sm:p-6">
+                    <li key={r.id} className="flex flex-col gap-3 bg-surface p-5 sm:p-6">
                       <StarRow value={r.rating} />
-                      <blockquote className="max-w-2xl text-[15px] leading-relaxed text-neutral-800">
+                      <blockquote className="max-w-2xl text-[15px] leading-relaxed text-body">
                         “{r.text}”
                       </blockquote>
-                      <p className="text-sm text-neutral-600">
-                        <span className="font-semibold text-neutral-950">{r.author}</span>
+                      <p className="text-sm text-muted">
+                        <span className="font-semibold text-ink">{r.author}</span>
                         {" · "}
                         {r.context} · {formatDate(r.date)}
                       </p>
@@ -290,14 +290,14 @@ function ChipRows({ label, items }: { label: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div>
-      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
         {label}
       </p>
       <ul className="flex flex-wrap gap-2">
         {items.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-[13px] text-neutral-800"
+            className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] text-body"
           >
             {item}
           </li>

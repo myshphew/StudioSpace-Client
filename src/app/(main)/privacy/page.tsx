@@ -18,14 +18,14 @@ export default function PrivacyPage() {
       />
 
       <Reveal className="mt-16">
-        <p className="rounded-md bg-warning-soft px-5 py-4 text-sm leading-relaxed text-neutral-800">
+        <p className="rounded-md bg-warning-soft px-5 py-4 text-sm leading-relaxed text-body">
           <strong>Preview copy.</strong> This demo ships with placeholder privacy
           text. Have a definitive policy drafted against your real data
           practices — and reviewed by a qualified legal adviser — before launch.
         </p>
       </Reveal>
 
-      <Reveal as="div" className="mt-14 flex flex-col gap-3 text-sm leading-relaxed text-neutral-700">
+      <Reveal as="div" className="mt-14 flex flex-col gap-3 text-sm leading-relaxed text-body">
         <p>
           StudioSpace works with the least data a marketplace can run on: who
           you are, how to reach you, what you list or book. We don&rsquo;t run
@@ -34,18 +34,18 @@ export default function PrivacyPage() {
         <p>Last updated: January 2026 · Version 1.0 (demo)</p>
       </Reveal>
 
-      <div className="mt-16 flex flex-col divide-y divide-neutral-200 border-y border-neutral-200">
+      <div className="mt-16 flex flex-col divide-y divide-line border-y border-line">
         {SECTIONS.map((s, i) => (
           <Reveal as="section" key={s.id} className="scroll-mt-28 grid gap-4 py-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
             <div>
               <Eyebrow>{`Section ${String(i + 1).padStart(2, "0")}`}</Eyebrow>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-neutral-950">
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-ink">
                 {s.title}
               </h2>
             </div>
-            <div className="max-w-2xl flex flex-col gap-4 text-sm leading-relaxed text-neutral-700">
+            <div className="max-w-2xl flex flex-col gap-4 text-sm leading-relaxed text-body">
               {s.paragraphs.map((p, j) => (
-                <p key={j} className={j === 0 ? "font-medium text-neutral-950" : undefined}>
+                <p key={j} className={j === 0 ? "font-medium text-ink" : undefined}>
                   {p}
                 </p>
               ))}

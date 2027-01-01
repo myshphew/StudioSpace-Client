@@ -23,17 +23,17 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal delay={80} className="flex flex-col gap-8">
-          <aside className="flex flex-col gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-6 sm:p-7">
+          <aside className="flex flex-col gap-6 rounded-lg border border-line bg-surface p-6 sm:p-7">
             <div className="flex flex-col gap-2">
               <Eyebrow>Where your message goes</Eyebrow>
-              <p className="text-sm leading-relaxed text-neutral-700">
+              <p className="text-sm leading-relaxed text-body">
                 Straight to the StudioSpace team in Dhaka. The form is open day and night, and we
                 answer by email.
               </p>
             </div>
-            <div className="flex flex-col gap-2 border-t border-neutral-200 pt-6">
+            <div className="flex flex-col gap-2 border-t border-line pt-6">
               <Eyebrow>Before you write</Eyebrow>
-              <p className="text-sm leading-relaxed text-neutral-700">
+              <p className="text-sm leading-relaxed text-body">
                 Questions about one studio are best asked in your booking request. The host gets
                 your message right away.
               </p>

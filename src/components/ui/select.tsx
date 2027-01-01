@@ -18,17 +18,17 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "flex h-12 w-full items-center justify-between gap-2 rounded-sm border border-neutral-300 bg-neutral-50 px-4 text-sm text-neutral-950 transition-colors duration-150 outline-none",
-        "data-placeholder:text-neutral-500",
-        "hover:border-neutral-400 focus:border-neutral-950 focus-visible:outline-none",
-        "disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-600",
+        "flex h-12 w-full items-center justify-between gap-2 rounded-sm border border-field bg-surface px-4 text-sm text-ink transition-colors duration-150 outline-none",
+        "data-placeholder:text-muted",
+        "hover:border-muted focus:border-ink focus-visible:outline-none",
+        "disabled:cursor-not-allowed disabled:bg-quiet disabled:text-muted",
         className,
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown className="size-4 shrink-0 text-neutral-600" />
+        <ChevronDown className="size-4 shrink-0 text-muted" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -45,7 +45,7 @@ function SelectContent({
         position="popper"
         sideOffset={6}
         className={cn(
-          "z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-y-auto rounded-sm border border-neutral-200 bg-neutral-50 p-1 text-sm text-neutral-950 shadow-dropdown",
+          "z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-y-auto rounded-sm border border-line bg-surface p-1 text-sm text-ink shadow-dropdown",
           "data-[state=open]:anim-pop",
           className,
         )}
@@ -65,14 +65,14 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex cursor-pointer items-center rounded-xs py-2 pl-4 pr-9 text-sm outline-none data-[highlighted]:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex cursor-pointer items-center rounded-xs py-2 pl-4 pr-9 text-sm outline-none data-[highlighted]:bg-quiet data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className,
       )}
       {...props}
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-3 inline-flex items-center">
-        <Check className="size-4 text-brand-orange" />
+        <Check className="size-4 text-link" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -85,7 +85,7 @@ function SelectLabel({
   return (
     <SelectPrimitive.Label
       className={cn(
-        "px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500",
+        "px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted",
         className,
       )}
       {...props}

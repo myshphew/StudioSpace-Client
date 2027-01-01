@@ -15,7 +15,7 @@ export default function LoginPage() {
       <div className="container-page flex flex-1 flex-col py-10 sm:py-14">
         <Link
           href="/"
-          className="w-fit text-sm text-neutral-600 underline-offset-4 hover:text-neutral-950 hover:underline"
+          className="w-fit text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
         >
           ← Back home
         </Link>
@@ -23,10 +23,10 @@ export default function LoginPage() {
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-14">
           <header className="flex flex-col gap-4">
             <p className="eyebrow">Welcome back</p>
-            <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-neutral-950">
+            <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-ink">
               Log in.
             </h1>
-            <p className="text-base leading-relaxed text-neutral-700">
+            <p className="text-base leading-relaxed text-body">
               Your next session, your listings and your requests are waiting.
             </p>
           </header>
@@ -35,7 +35,7 @@ export default function LoginPage() {
               <LoginForm />
             </Suspense>
           </div>
-          <p className="mt-10 text-sm text-neutral-700">
+          <p className="mt-10 text-sm text-body">
             New here?{" "}
             <Suspense fallback={<AuthLinkLook href="/register">Create an account</AuthLinkLook>}>
               <AuthLink page="/register">Create an account</AuthLink>
