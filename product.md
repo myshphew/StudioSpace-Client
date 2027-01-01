@@ -10,7 +10,7 @@ What StudioSpace is, what it must do, and how much of it exists today.
 
 Accounts and studios are on the server. Registering, logging in and editing your profile use the real database, and so do Explore, the studio page, Add Studio, My Listings and Update Studio. Bookings and favourites are still saved in the browser's local storage, so two people on different devices can't see each other's bookings yet.
 
-The server has its own project, in the `server` folder next to this one. Moving bookings to it is the biggest remaining piece. After it come a few missing screens and parts, listed below.
+The server has its own project, in the `server` folder next to this one. It can also take, confirm, decline and cancel bookings, but the pages here don't use that yet. After it come a few missing screens and parts, listed below.
 
 ## What StudioSpace is
 
@@ -135,8 +135,8 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Partly | The server sets the cookies and answers `401`. The studio routes are protected too. Booking requests still need building. See [security.md](security.md) |
-| Challenge 2: no double bookings | Partly | Checked in the browser only, so two people can still clash |
+| Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Built | Every private route answers `401`, and the server's tests check each one. See [security.md](security.md) |
+| Challenge 2: no double bookings | Partly | Built and tested on the server, in a database transaction. The pages don't use it yet |
 | Challenge 3: light and dark theme | Missing | Plan in [design.md](design.md) |
 | Optional: PDF invoice for confirmed bookings | Missing | |
 | Optional: saved studios | Partly | Favourites work, but only in the browser |
@@ -152,7 +152,7 @@ The site and the brief disagree in these places. The recommendation follows the 
 | 3 | Edit address | `/studios/edit/[id]` | The same. The old address leads there | Done |
 | 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive | Done |
 | 5 | Cancelling | Pending bookings | Pending and confirmed | Keep both. The brief doesn't rule it out |
-| 6 | What blocks a time slot | Confirmed bookings only | Pending and confirmed | Follow the brief: only confirmed bookings block a slot |
+| 6 | What blocks a time slot | Confirmed bookings only | The same, on the server | Done on the server |
 | 7 | Dashboard | In the avatar menu | Left out on purpose (README) | Add a small `/dashboard` with counts and links to listings, bookings and requests |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | Not shown | Show the link. Clicking it says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | Terms say StudioSpace isn't liable | Add the section, and change either its wording or the Terms so they agree |
@@ -164,7 +164,7 @@ These apply to both the site and the server. The server has the final say.
 
 1. Start times run every hour from the studio's opening time. Bookings last a whole number of hours.
 2. A booking must fit inside the studio's opening hours, its minimum and maximum length, and its book-ahead window.
-3. Closed dates and times that have already passed can't be booked.
+3. Closed dates and times that have already passed can't be booked. "Now" is always Dhaka time.
 4. Hosts can't book their own studio.
 5. Total = hours × hourly rate. The security deposit is shown separately and isn't part of the total.
 6. The hourly rate is copied into the booking, so later price changes don't affect it.
@@ -177,8 +177,10 @@ These apply to both the site and the server. The server has the final say.
 | New | Pending | Creator |
 | Pending | Confirmed or Declined | Host |
 | Pending or Confirmed | Cancelled | Creator |
-| Pending, date has passed | Expired | Worked out from the date, not saved |
-| Confirmed, date has passed | Completed | Worked out from the date, not saved |
+| Pending, start time has passed | Expired | Worked out from the clock, not saved |
+| Confirmed, end time has passed | Completed | Worked out from the clock, not saved |
+
+A booking can't be cancelled, confirmed or declined once its start time has passed.
 
 **Deleting a studio:** not possible while it has upcoming confirmed bookings. Otherwise it is deleted with its reviews, and its pending requests are cancelled.
 
@@ -198,9 +200,10 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 **`bookings`**
 
 - Links: `reference`, `studioId`, `hostId`, `creatorId`, `creatorName`, `creatorEmail`
+- Copied from the studio: `studioName`, `studioImage`, `studioArea`, so the booking still reads well after changes
 - Time: `date`, `startMin`, `endMin`, `hours`. Saving the start and end as minutes makes the overlap check simple.
 - Money: `hourlyRate`, `securityDeposit`, `total`
-- State: `status` (`pending`, `confirmed`, `declined`, `cancelled`), `message`, `createdAt`
+- State: `status` (`pending`, `confirmed`, `declined`, `cancelled`), `message`, `closedReason`, `createdAt`, `updatedAt`
 
 **`favorites`**
 

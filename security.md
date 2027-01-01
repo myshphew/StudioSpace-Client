@@ -130,11 +130,12 @@ The server decides this on every request. Hiding a button is helpful, but it is 
 | `GET /api/studios` | Everyone | Active studios only |
 | `GET /api/studios/:id` | Everyone | Draft and archived: owner only |
 | `GET /api/studios/mine` | Signed in | Own studios only |
+| `GET /api/studios/:id/availability` | Everyone | Busy times only, never by whom. Draft and archived: owner only |
 | `POST /api/studios` | Signed in | The owner is always the signed-in user |
 | `PATCH /api/studios/:id` | Owner | Can't change the owner, rating or review count |
 | `DELETE /api/studios/:id` | Owner | Blocked while there are upcoming confirmed bookings |
 | `POST /api/bookings` | Signed in | Not your own studio. All booking rules checked |
-| `GET /api/bookings/mine` | Signed in | Own bookings only |
+| `GET /api/bookings/mine` | Signed in | Own bookings only. The exact address and the host's email appear once it is confirmed |
 | `GET /api/bookings/requests` | Signed in | Only for studios you own |
 | `PATCH /api/bookings/:id/confirm` or `/decline` | Host of that studio | Pending bookings only |
 | `PATCH /api/bookings/:id/cancel` | Creator of that booking | Pending or confirmed only |
@@ -194,10 +195,11 @@ await client.withSession((session) =>
     if (!booking) throw new HttpError(404, "Booking request not found.");
 
     // Both requests must change this one record, so MongoDB runs them in turn.
-    await studioDays.updateOne(
-      { _id: `${booking.studioId}:${booking.date}` },
-      { $inc: { version: 1 } },
-      { upsert: true, session },
+    // Sending a request and deleting the studio change it too.
+    await studios.updateOne(
+      { _id: booking.studioId },
+      { $inc: { bookingTurns: 1 } },
+      { session },
     );
 
     const clash = await bookings.findOne(
