@@ -65,7 +65,7 @@ const SECTIONS = [
     id: "about-these-terms",
     title: "About these terms",
     paragraphs: [
-      "StudioSpace is a peer-to-peer marketplace: hosts list creative production spaces, creators send booking requests, and the host's approval confirms the booking.",
+      "StudioSpace is a peer-to-peer marketplace: hosts list creative production spaces, creators send booking requests, and a booking only exists once the host confirms it.",
       "We provide the platform, profiles, listings, request flow and records. We are not the owner, operator or manager of any listed studio, and we don't take part in any booking beyond operating the marketplace itself.",
     ],
   },
@@ -87,10 +87,10 @@ const SECTIONS = [
   },
   {
     id: "booking-requests",
-    title: "Booking requests & approvals",
+    title: "Booking requests",
     paragraphs: [
-      "Every booking starts as a request and stays pending until the host approves. Nothing is reserved in the meantime — a slot stays open to other requests until confirmed.",
-      "Hosts approve or decline at their discretion and aren't required to explain a decline. A confirmed booking locks the slot; later requests for that time can't also be confirmed.",
+      "Every booking starts as a request and stays pending until the host confirms it. Nothing is held in the meantime: others can ask for the same time until one request is confirmed.",
+      "Hosts confirm or decline as they see fit and don't have to explain why. Once a booking is confirmed, no other booking can be confirmed for the same studio and time.",
     ],
   },
   {
@@ -105,8 +105,8 @@ const SECTIONS = [
     id: "cancellations",
     title: "Cancellations",
     paragraphs: [
-      "Creators can cancel pending or confirmed requests from My Bookings. Hosts can decline pending requests. When either side cancels a confirmed booking, follow the cancellation policy listed on the studio.",
-      "A cancelled session releases its slot to other requests. Repeated cancellations, by either side, can affect standing.",
+      "Creators can cancel a pending or confirmed booking in My Bookings until its start time. Hosts can decline pending requests. The studio's cancellation policy says what the host expects when a confirmed booking is cancelled.",
+      "A cancelled booking frees the time for others.",
     ],
   },
   {
@@ -129,7 +129,7 @@ const SECTIONS = [
     id: "what-we-guarantee",
     title: "What we guarantee — and don't",
     paragraphs: [
-      "We work hard to keep the platform available, correct and secure, but we don't guarantee uninterrupted service, that every request gets a host's approval, or that listing details are accurate — hosts write them.",
+      "We work hard to keep the platform available, correct and secure, but we don't guarantee uninterrupted service, that a host will confirm every request, or that listing details are accurate — hosts write them.",
       "StudioSpace provides the meeting place; the session itself and everything that happens inside a host's four walls is the host's and creator's affair.",
     ],
   },
