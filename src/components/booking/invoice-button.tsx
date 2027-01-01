@@ -8,7 +8,15 @@ import { download, errorMessage } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 
 /** Downloads the PDF invoice. Only confirmed bookings have one, also after the session. */
-export function InvoiceButton({ booking, label }: { booking: Booking; label: string }) {
+export function InvoiceButton({
+  booking,
+  label,
+  className,
+}: {
+  booking: Booking;
+  label: string;
+  className?: string;
+}) {
   const [busy, setBusy] = useState(false);
   if (booking.status !== "confirmed" && booking.status !== "completed") return null;
 
@@ -24,7 +32,14 @@ export function InvoiceButton({ booking, label }: { booking: Booking; label: str
   };
 
   return (
-    <Button variant="secondary" size="sm" disabled={busy} onClick={save} aria-label={label}>
+    <Button
+      variant="secondary"
+      size="sm"
+      disabled={busy}
+      onClick={save}
+      aria-label={label}
+      className={className}
+    >
       <Download className="size-4" aria-hidden />
       {busy ? "Preparing..." : "Download Invoice"}
     </Button>
