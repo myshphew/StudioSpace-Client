@@ -51,6 +51,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 - **Built:** works on the site today, with everything saved on the server.
 - **Partly:** some of it works. The notes say what is missing.
 - **Missing:** not there yet.
+- **Left out:** decided against. The notes say which decision.
 
 ### Project rules
 
@@ -80,7 +81,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Hero slider with at least 3 slides | Built | Photography, podcast and music, with previous, next and pause. It stays still when the device asks for reduced motion |
+| Hero slider with at least 3 slides | Left out | The home page opens with one still hero instead: the lamp, the search and five photos. See decision 11 |
 | 6 top-rated or newest studios from MongoDB | Built | The 6 best rated |
 | Studio card: image, category, title, `$XX / hr`, rating, location, "View Details" button | Built | |
 | Category cards that open `/studios` already filtered | Built | Names, texts and photos come from the database |
@@ -106,7 +107,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | --- | --- | --- |
 | Add studio at `/add-studio`, then a toast and `/my-listings` | Built | A 5-step form. It can also save an unfinished draft |
 | Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; without it, the site says it is off and accepts photo links. Tried with a real key |
-| Explore page shows all available studios | Built | 12 at a time. Search, filters and sorting run on the server and stay in the address |
+| Explore page shows all available studios | Built | 12 at a time. Categories are a row of tabs. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Built | The gallery has previous and next, a counter, arrow keys, swiping and "View All Photos" |
 | "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
 | My Studio Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
@@ -126,7 +127,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Branded loading states | Built | |
-| 404 page with a studio illustration and "Return to Home" | Built | An empty studio with the lamp switched off |
+| 404 page with a studio illustration and "Return to Home" | Built | An empty studio with the lamp switched off. Press the lamp to turn it on |
 | Toasts for studio, account and booking actions | Built | |
 | Friendly empty states with a button | Built | |
 | Works on phone, tablet and desktop | Built | |
@@ -157,6 +158,7 @@ The first site and the brief disagreed in these places. This is what was decided
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree |
 | 10 | Test login | In the README | Left out on purpose. Everyone registers their own account or uses Google |
+| 11 | Home page hero | A slider with at least 3 slides | One still hero with the lamp, the search and five photos. Chosen with the redesign |
 
 ## Booking rules
 

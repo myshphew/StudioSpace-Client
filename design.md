@@ -7,12 +7,25 @@ How StudioSpace looks and behaves, so new screens match the ones already built.
 
 ## The feeling
 
-A calm, printed-magazine look: warm paper, black ink and one bright signal colour. The photos of the studios bring the energy, so everything around them stays quiet.
+A studio by day: warm paper, black ink, and the lamp from the logo hanging in the room. Where the lamp shines is where to look. The photos of the studios bring the colour, so everything around them stays quiet.
 
 1. **Photos first.** Large images, few decorations.
-2. **One accent.** Orange marks the main action on a screen. If everything is orange, nothing stands out.
+2. **One light.** Orange is the glow of the lamp, and the one main button in an area. If everything is orange, nothing stands out.
 3. **Big headings, plain text.** Headings have character. Instructions stay short and simple.
-4. **Honest states.** Always show whether something is pending, confirmed or unavailable, in words as well as colour.
+4. **Honest states.** Always show whether something is pending, confirmed or unavailable, in words as well as with the lamp.
+
+## The lamp
+
+Use the [Lamp component](src/components/lamp.tsx). It always means the same thing, and the words beside it always say it too.
+
+| Lamp | Means | Where |
+| --- | --- | --- |
+| Lit | Yes: free, confirmed, open | Studio cards, next free day, Confirmed and Active badges, the last booking steps |
+| Unlit | Not now: waiting, full, paused, empty, not found | Pending and Paused badges, request sent, empty states, errors, 404 |
+
+- The big lamp lights the home page search, and the form on the login pages.
+- On the login pages and the 404 page it is a real switch ([room.tsx](src/components/room.tsx)).
+- The glow on its own marks where you are: the current page in the header, the open tab, the chosen day and time. Use the `glow-mark` class.
 
 ## Logo
 
@@ -34,8 +47,8 @@ These never change with the theme.
 | Name | Value | Use |
 | --- | --- | --- |
 | Charcoal | `#111111` | Text on orange |
-| Canvas cream | `#F7F4EE` | Buttons on dark and orange backgrounds |
-| Signal orange | `#FF6B35` | Main buttons, small highlights |
+| Canvas cream | `#F7F4EE` | Buttons on dark backgrounds and photos |
+| Signal orange | `#FF6B35` | The glow of the lamp, main buttons, the "list your space" band |
 | Sunshine | `#FFC533` | Rating stars |
 
 ### Colours by job
@@ -48,33 +61,44 @@ Every other colour is named by its job, so `bg-surface` or `text-muted` is right
 | `surface` | `#FBFAF7` | `#1D1D1A` | Cards, inputs, dialogs |
 | `quiet` | `#F0ECE4` | `#272723` | Quiet fills, image placeholders |
 | `line` | `#E8E3D9` | `#3A3A34` | Card borders, dividers |
-| `edge` | `#D8D4C9` | `#55554E` | Borders of buttons and chips |
-| `field` | `#8A8980` | `#77776E` | Borders of inputs |
+| `edge` | `#D8D4C9` | `#55554E` | The unlit glow, lines between rows |
+| `field` | `#8A8980` | `#77776E` | Borders of inputs, buttons and chips |
+| `room` | `#F0ECE4` | `#0C0C0B` | The wall behind the big lamp |
+| `beam` | `#FBFAF7` | `#272723` | The light it throws |
 | `ink` | `#111111` | `#F7F4EE` | Headings, main text |
 | `body` | `#55554E` | `#D8D4C9` | Body text |
 | `muted` | `#6B6B62` | `#B8B5AA` | Secondary text, hints, icons |
 | `faint` | `#96958C` | `#77776E` | Crossed-out days and times only |
-| `link` | `#B8431A` | `#FF6B35` | Orange text |
 | `strong`, `on-strong` | `#111111`, `#F7F4EE` | `#F7F4EE`, `#111111` | The selected day, dark buttons, initials |
 | `night` | `#111111` | `#0C0C0B` | Sections that are dark in both themes |
 
-Footer, "How booking works", the login side panel and the 404 page are dark in both themes. Give such a part the class `dark-section`, and everything inside it uses the dark values.
+The footer, the category band on the home page and the 404 page are dark in both themes. Give such a part the class `dark-section`, and everything inside it uses the dark values.
 
 ### Status
 
+Booking and studio badges use the lamp, not a colour:
+
+| Badge | Looks like |
+| --- | --- |
+| Confirmed, Active | Lit lamp and the word |
+| Pending, Paused | Unlit lamp and the word |
+| Completed, Cancelled, Expired, Draft, Archived | The word on `quiet` |
+| Declined | The word in the error colours |
+
+Messages use these colours:
+
 | Status | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| Success | `#347652` on `#E8F2E9` | `#7FC79C` on `#1D3026` | Confirmed, Active, Available |
-| Warning | `#8A5612` on `#FBF0D9` | `#E6B15C` on `#35290F` | Pending, Paused, Limited |
-| Error | `#B84336` on `#F9E9E5` | `#F08A7C` on `#3A201B` | Declined, Archived, form errors |
+| Success | `#347652` on `#E8F2E9` | `#7FC79C` on `#1D3026` | Toasts, a message that was sent, switches that are on |
+| Warning | `#8A5612` | `#E6B15C` | A requested time that is already taken |
+| Error | `#B84336` on `#F9E9E5` | `#F08A7C` on `#3A201B` | Form errors |
 | Info | `#426C8C` on `#E8F0F5` | `#8DB8D8` on `#1B2A36` | Neutral notices |
-| Muted | `body` on `quiet` | `body` on `quiet` | Completed, Cancelled, Expired, Draft |
 
 ### Contrast
 
 Normal text needs a contrast of at least 4.5 to 1, and large text and input borders at least 3 to 1 (WCAG AA). Every page passes in both themes.
 
-Orange buttons use charcoal text, which is 6.7. Never put white text on orange, which is only 2.8.
+Never use orange for text. Orange buttons use charcoal text, which is 6.7. Never put white text on orange, which is only 2.8.
 
 ### How the theme works
 
@@ -87,23 +111,23 @@ Orange buttons use charcoal text, which is 6.7. Never put white text on orange, 
 
 | Font | Use |
 | --- | --- |
-| **Satoshi** (500, 700, 900) | Headings, prices, large numbers |
+| **Satoshi** (500, 700, 900) | Headings, prices, large numbers, tabs |
 | **Instrument Sans** | Everything else |
-| **Instrument Serif** italic | One emphasised word in the home page headline |
 
-| Style | Phone | Larger screens | Details |
+| Style | Class | Phone | Larger screens |
 | --- | --- | --- | --- |
-| Home headline | 52px | up to 104px | Satoshi 700, line height 0.98 |
-| Page title (`h1`) | 48px | 60px | Satoshi 700, line height 1.02 |
-| Section title (`h2`) | 36px | 48px | Satoshi 700, line height 1.05 |
-| Section on a studio page (`h2`) | 30px | 30px | Satoshi 700 |
-| Card title (`h3`) | 18px | 18px | Satoshi 700 |
-| Body | 16px | 16 to 18px | Instrument Sans, relaxed line height |
-| Small text | 14px | 14px | Card details, buttons |
-| Form label | 13px | 13px | Medium weight |
-| Eyebrow | 11px | 11px | Capitals, above section titles |
+| Home headline | `type-hero` | 44px | up to 80px |
+| Page title (`h1`) | `type-page` | 40px | up to 64px |
+| Section title (`h2`) | `type-section` | 34px | up to 48px |
+| Smaller section title | `type-block` | 28px | 28px |
+| Card title (`h3`), prices | `type-card` | 21px | 21px |
+| Body | | 16px | 16 to 18px |
+| Small text, labels, buttons | | 15px | 15px |
+| Smallest text | | 13px | 13px |
 
-Keep paragraphs narrow, around 60 to 70 characters per line. Use [PageHeader and SectionHeading](src/components/section.tsx) instead of styling headings by hand.
+- Use [PageHeader and SectionHeading](src/components/section.tsx) instead of styling headings by hand.
+- No small labels above titles, and no words in capitals.
+- Keep paragraphs narrow, around 60 to 70 characters per line.
 
 ## Layout
 
@@ -111,14 +135,13 @@ Keep paragraphs narrow, around 60 to 70 characters per line. Use [PageHeader and
 - **Space between home sections:** 96px, 112px, then 128px as the screen grows.
 - **Header:** 68px tall on phones, 80px on desktops. It stays at the top while scrolling.
 - **Corners:** 6px for buttons and inputs, 10px for cards, 14px for panels, 20px for large features.
-- **Shadows:** almost none. Cards use a border and gain a soft shadow on hover.
+- **Shadows:** almost none. Only panels you work in, such as search and booking, have a soft one.
 
 | Screen | Studio cards per row | Navigation |
 | --- | --- | --- |
 | Under 640px | 1 | Menu button |
 | 640 to 1023px | 2 | Menu button |
-| 1024 to 1279px | 2 | Full header |
-| 1280px and up | 3 | Full header |
+| 1024px and up | 3 | Full header |
 
 Check every new screen at 320px, 768px, 1024px and 1440px wide. Nothing should scroll sideways.
 
@@ -128,36 +151,43 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Buttons** ([button.tsx](src/components/ui/button.tsx))
 
-- **Primary**, orange with charcoal text: the one main action on a screen.
+- **Primary**, orange with charcoal text: the one main action in an area. Never repeat it in a list.
 - **Secondary**, outlined: the alternative.
-- **Dark**, charcoal: a strong action on an orange background or in a dialog.
+- **Dark**, charcoal: the main action in each row of a list, and in dialogs.
 - **Ghost**, no border: small actions such as Cancel.
-- Heights are 40, 48 or 52px. Labels say what happens: "Send Booking Request", not "Submit".
+- Heights are 44, 48 or 54px. Labels say what happens: "Send Booking Request", not "Submit".
 
 **Form fields** ([input.tsx](src/components/ui/input.tsx)): label above, hint below. An error replaces the hint and the field turns red. Required fields have a star. Read-only fields, such as host name and email, use the greyed-out style.
 
-**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo, category label, heart button, name, rating, location, price and a full-width "View Details" button. All cards in a row have equal height, and the whole card can be clicked.
+**Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo with a heart button, then name, rating, category, location, price, the lamp with the availability, and a full-width "View Details" button. It has no box around it. All cards in a row have equal height, and the whole card can be clicked.
 
-**Hero slider** ([hero.tsx](src/components/marketing/hero.tsx)): text on the left, photo on the right, and the previous, next and pause buttons on the photo. It doesn't move by itself when reduced motion is on.
+**Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
+
+**Booking steps** ([lamp-steps.tsx](src/components/marketing/lamp-steps.tsx)): one lamp for each step. They light up from the step where the host says yes.
+
+**Login pages** ([layout.tsx](src/app/(auth)/layout.tsx)): the room from the 404 page with the lamp on, set up for a shoot. The form is the paper backdrop.
+
+**Booking panel** ([booking-panel.tsx](src/components/booking/booking-panel.tsx)): price, calendar, start times, hours, total and "Book Workspace Now". It stays beside the page on desktops. On smaller screens it is further down, so the price and a "See Free Times" button sit under the photos.
 
 **Theme button** ([theme-button.tsx](src/components/theme-button.tsx)): a sun or moon in the header, in the phone menu and on the login pages.
 
-**Gallery** ([gallery.tsx](src/components/studio/gallery.tsx)): a large photo with previous, next and "2 of 5". Arrow keys and swiping work too.
+**Gallery** ([gallery.tsx](src/components/studio/gallery.tsx)): a large photo with previous, next and "2 of 5", and the next two photos beside it. Arrow keys and swiping work too.
 
 **Photo upload** ([photo-upload.tsx](src/components/photo-upload.tsx)): a dashed box for a click or a dropped file. It says the accepted types and size first.
 
-**Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just a colour.
+**Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just the lamp or a colour.
 
 **Dialogs:** for booking, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
 
 **Toasts** (Sonner, bottom right): short news after an action, such as "Booking request sent." Form mistakes belong next to the field, not in a toast.
 
-**Empty states** ([empty-state.tsx](src/components/empty-state.tsx)): a friendly title, one sentence and a button that leads somewhere useful.
+**Empty states** ([empty-state.tsx](src/components/empty-state.tsx)): an unlit lamp, a friendly title, one sentence and a button that leads somewhere useful.
 
 **Loading:** grey placeholder shapes that match the final layout. Buttons show what is happening ("Logging in...") and can't be pressed twice.
 
 ## Movement
 
+- The big lamp switches on once, just after the page opens.
 - Sections fade up 16px over about half a second the first time they appear.
 - Photos grow very slightly when hovered. Dialogs open in 200ms.
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
@@ -175,7 +205,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 - Every photo has a description. Decorative icons are hidden from screen readers.
 - Every field has a label, and icon buttons have a spoken name.
 - Colour is never the only signal.
-- Buttons and links are at least 40px tall on phones.
+- Buttons are at least 44px tall. Days and filter chips are 40px.
 
 ## How this meets the brief's design rules
 
@@ -183,7 +213,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 | --- | --- |
 | 1. Consistent headings | Shared heading styles |
 | 2. Balanced, readable paragraphs | Narrow text, body colour at 6.8 contrast |
-| 3. Uniform image sizes | Fixed shapes: 4:5 on cards, 16:10 in galleries |
+| 3. Uniform image sizes | Fixed shapes: 4:5 on cards, one height for a whole gallery |
 | 4. Same button style everywhere | One Button component |
 | 5. Good spacing and alignment | One page width and fixed section spacing |
 | 6. Same logo style and size in the navbar | One Logo component in one shared header |
