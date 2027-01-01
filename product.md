@@ -58,9 +58,9 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | --- | --- | --- |
 | 15 notable client commits | Built | Count them with `git rev-list --count HEAD` |
 | 8 notable server commits | Built | Count them the same way in the server project |
-| README: name, live link, 5+ features, stack, setup, test login | Partly | The live link and the test password still have to be filled in |
+| README: name, live link, 5+ features, stack, setup, test login | Partly | The test password still has to be filled in |
 | No lorem ipsum, no browser `alert` | Built | |
-| Hosted on Vercel, Render or similar | Missing | The steps are in the server's README |
+| Hosted on Vercel, Render or similar | Built | Both parts are on Vercel: [site](https://studiospace-myshphew.vercel.app) and [server](https://studiospace-server-myshphew.vercel.app/api/health) |
 | No errors when reloading any page | Built | |
 | Reloading a private page never sends a signed-in user to Login | Built | The site waits for the server's answer. If the server can't be reached, it says so and offers "Try again" |
 
@@ -224,9 +224,8 @@ The nine bugs found at the start are fixed.
 
 ## What is left
 
-1. **Put it online**, following the steps in the server's README.
-2. **Fill in the README:** the live link in both projects, and the test password.
-3. **Try it once on the live site** with two people, in Safari too.
+1. **Turn on the test login:** set `TEST_LOGIN_PASSWORD` on the live server, and fill in the password in the README.
+2. **Try it once on the live site** with two people, in Safari too.
 
 ## Ready to submit when
 
@@ -236,7 +235,7 @@ The nine bugs found at the start are fixed.
 - [x] The server checks in [security.md](security.md) pass
 - [x] 15+ client commits and 8+ server commits
 - [ ] The README has the live link and a working test login
-- [ ] Three links are ready: client repository, server repository, live site
+- [x] Three links are ready: client repository, server repository, live site
 
 ## Not checked
 
