@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Expand } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import type { Swiper as SwiperInstance } from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,48 +16,92 @@ import {
 import { StudioImage } from "@/components/studio/studio-image";
 import { cn } from "@/lib/utils";
 
-const IMAGE_LABELS = [
-  "Main studio",
-  "Shooting area",
-  "Equipment corner",
-  "Lounge area",
-  "Studio setup",
-];
-
-/** Main 16:9 photograph plus a secondary grid, with a lightbox. */
+/** The large photo with previous and next, small photos beside it, and all of them in a dialog. */
 export function Gallery({ images, studioName }: { images: string[]; studioName: string }) {
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [active, setActive] = useState(0);
-  const main = images[active];
-  const secondary = images.slice(0, 4);
+  const hasMany = images.length > 1;
+  const describe = (index: number) => `${studioName}, photo ${index + 1} of ${images.length}`;
+
+  // Goes around at both ends.
+  const show = (index: number) => swiper?.slideTo((index + images.length) % images.length);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    show(active + (e.key === "ArrowLeft" ? -1 : 1));
+  };
+
+  if (!hasMany) {
+    return (
+      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 lg:aspect-[21/9]">
+        <StudioImage
+          src={images[0]}
+          alt={`${studioName}, photo`}
+          priority
+          sizes="92vw"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-3 lg:grid-cols-[5fr_4fr]">
-      <figure className="relative aspect-[16/10] overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100">
-        <StudioImage
-          src={main}
-          alt={galleryAlt(studioName, active)}
-          priority
-          sizes="(min-width: 1024px) 55vw, 92vw"
-          className="object-cover"
-        />
-      </figure>
+      <section
+        aria-roledescription="carousel"
+        aria-label={`Photos of ${studioName}`}
+        onKeyDown={onKeyDown}
+        className="relative min-w-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100"
+      >
+        <Swiper onSwiper={setSwiper} onSlideChange={(instance) => setActive(instance.activeIndex)}>
+          {images.map((src, i) => (
+            <SwiperSlide key={`${src}-${i}`} aria-hidden={i !== active}>
+              <div className="relative aspect-[16/10]">
+                <StudioImage
+                  src={src}
+                  alt={describe(i)}
+                  priority={i === 0}
+                  sizes="(min-width: 1024px) 55vw, 92vw"
+                  className="object-cover"
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
 
-      <div className="relative grid grid-cols-2 gap-3 lg:grid-rows-2 lg:grid-cols-2">
-        {secondary.map((src, i) => (
+        <div className="absolute bottom-3 right-3 z-10 flex items-center rounded-full bg-neutral-50/90 p-1 backdrop-blur sm:bottom-4 sm:right-4">
+          <StepButton label="Previous photo" onClick={() => show(active - 1)}>
+            <ChevronLeft className="size-5" aria-hidden />
+          </StepButton>
+          <span
+            aria-live="polite"
+            className="min-w-12 text-center text-xs font-semibold tabular-nums text-neutral-950"
+          >
+            {active + 1} of {images.length}
+          </span>
+          <StepButton label="Next photo" onClick={() => show(active + 1)}>
+            <ChevronRight className="size-5" aria-hidden />
+          </StepButton>
+        </div>
+      </section>
+
+      <div className="relative grid grid-cols-2 gap-3 lg:grid-rows-2">
+        {images.slice(0, 4).map((src, i) => (
           <button
             key={`${src}-${i}`}
             type="button"
-            onClick={() => setActive(i)}
-            aria-label={`Show photo ${i + 1}: ${IMAGE_LABELS[i % IMAGE_LABELS.length]}`}
+            onClick={() => show(i)}
+            aria-label={`Show photo ${i + 1}`}
+            aria-pressed={active === i}
             className={cn(
-              "relative aspect-[4/3] overflow-hidden rounded-md border bg-neutral-100 outline-offset-2 outline-neutral-950",
-              "lg:aspect-auto",
+              "relative aspect-[4/3] overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 outline-offset-2 outline-neutral-950 lg:aspect-auto",
               active === i && "ring-2 ring-neutral-950",
             )}
           >
             <StudioImage
               src={src}
-              alt={galleryAlt(studioName, i)}
+              alt=""
               sizes="(min-width: 1024px) 22vw, 45vw"
               className="object-cover transition-opacity duration-200 hover:opacity-85"
             />
@@ -62,31 +110,32 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
 
         <Dialog>
           <DialogTrigger asChild>
-            <button
-              type="button"
-              className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-sm bg-neutral-950/85 px-4 py-2.5 text-sm font-semibold text-brand-canvas backdrop-blur transition-colors hover:bg-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+            <Button
+              variant="secondary"
+              size="sm"
+              className="absolute bottom-3 right-3 bg-neutral-50"
             >
               <Expand className="size-4" aria-hidden />
               View All Photos
-            </button>
+            </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl p-4 sm:p-6">
+          <DialogContent className="max-w-4xl sm:max-w-4xl">
             <DialogHeader>
-              <DialogTitle>{studioName} — photo gallery</DialogTitle>
+              <DialogTitle>Photos of {studioName}</DialogTitle>
             </DialogHeader>
-            <div className="grid max-h-[70vh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {images.map((src, i) => (
-                <figure key={`${src}-lg-${i}`} className="relative aspect-[16/10] overflow-hidden rounded-md bg-neutral-100">
+                <div
+                  key={`${src}-${i}`}
+                  className="relative aspect-[16/10] overflow-hidden rounded-md bg-neutral-100"
+                >
                   <StudioImage
                     src={src}
-                    alt={galleryAlt(studioName, i)}
-                              sizes="(min-width: 1024px) 38vw, 92vw"
+                    alt={describe(i)}
+                    sizes="(min-width: 1024px) 38vw, 92vw"
                     className="object-cover"
                   />
-                  <figcaption className="absolute bottom-2 left-2 rounded-xs bg-neutral-950/70 px-2 py-1 text-[11px] font-medium text-brand-canvas">
-                    {IMAGE_LABELS[i % IMAGE_LABELS.length]}
-                  </figcaption>
-                </figure>
+                </div>
               ))}
             </div>
           </DialogContent>
@@ -96,7 +145,23 @@ export function Gallery({ images, studioName }: { images: string[]; studioName: 
   );
 }
 
-function galleryAlt(studioName: string, index: number) {
-  const label = IMAGE_LABELS[index % IMAGE_LABELS.length];
-  return `${studioName} — ${label.toLowerCase()}`;
+function StepButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="flex size-10 items-center justify-center rounded-full text-neutral-950 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-neutral-950"
+    >
+      {children}
+    </button>
+  );
 }
