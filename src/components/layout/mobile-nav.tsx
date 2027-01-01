@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LogOut, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { useSession } from "@/lib/auth/session";
-import * as store from "@/lib/demo/store";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -34,14 +33,11 @@ const HOSTING_LINKS = [
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { user, refresh } = useSession();
-  const router = useRouter();
+  const { user, logOut } = useSession();
 
   const logout = () => {
-    store.signOut();
-    refresh();
     setOpen(false);
-    router.push("/");
+    void logOut();
   };
 
   return (

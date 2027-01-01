@@ -193,7 +193,7 @@ export function AddStudioWizard() {
 
   const buildStudio = (status: "draft" | "active"): Studio => {
     const id = `own-${Math.random().toString(36).slice(2, 10)}`;
-    const hostName = store.getSession().user?.name ?? "You";
+    const hostName = user?.name ?? "You";
     return {
       id,
       name: form.name.trim() || "Untitled studio",

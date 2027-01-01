@@ -69,14 +69,15 @@ export interface Review {
   text: string;
 }
 
+/** The signed-in person, as the server sends them. */
 export interface User {
   id: string;
   name: string;
   email: string;
-  avatar?: string;
-  location?: string;
-  bio?: string;
-  createdAt: number;
+  image?: string | null;
+  location?: string | null;
+  bio?: string | null;
+  createdAt: string;
 }
 
 export interface Booking {

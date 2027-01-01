@@ -40,8 +40,7 @@ export default function AuthLayout({
         </figure>
 
         <p className="text-xs leading-relaxed text-neutral-500">
-          Demo build — accounts, listings and bookings are fictional sample data
-          stored in your own browser.
+          One account lets you book studios and list your own space.
         </p>
       </aside>
 

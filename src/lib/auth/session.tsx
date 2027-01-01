@@ -1,56 +1,76 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore, useMemo } from "react";
-import * as store from "@/lib/demo/store";
+import { createContext, useContext, useEffect } from "react";
+import { toast } from "sonner";
+import useSWR from "swr";
+import { api, errorMessage } from "@/lib/api";
+import { ensureUserContent } from "@/lib/demo/store";
 import type { User } from "@/lib/types";
 
+const LOGGED_OUT_NOTE = "studiospace.logged-out";
+
 interface SessionValue {
-  /** Signed-in user or null. */
+  /** The signed-in person, or null. */
   user: User | null;
-  /** True once the client has hydrated the persisted session. */
+  /**
+   * True once the server has said who is signed in. Until then nobody knows,
+   * so never send anyone to Login while this is false.
+   */
   ready: boolean;
-  /** Kept for callers that mutate the account; the store subscription does the real refresh. */
-  refresh: () => void;
+  /** Set when the server couldn't be asked. That isn't the same as signed out. */
+  error: unknown;
+  /** Ask the server again, for example after logging in or editing the profile. */
+  refresh: () => Promise<unknown>;
+  logOut: () => Promise<void>;
 }
 
-const SessionContext = createContext<SessionValue>({
-  user: null,
-  ready: false,
-  refresh: () => {},
-});
-
-/** Prerender/hydration paint: nothing looks signed in until the store is read. */
-const SERVER_SESSION = { user: null, ready: false };
-
-const NOT_SIGNED_IN: SessionValue = { user: null, ready: true, refresh: () => {} };
+const SessionContext = createContext<SessionValue | null>(null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  // Seed the demo account + demo content once per page load.
+  const { data, error, mutate } = useSWR<{ user: User } | null>("/auth/get-session");
+  const user = data?.user;
+
+  const logOut = async () => {
+    try {
+      await api("/auth/sign-out", { method: "POST", body: {} });
+    } catch (problem) {
+      toast.error(errorMessage(problem));
+      return;
+    }
+    // A full page load, so nothing private stays in memory for the next person.
+    window.sessionStorage.setItem(LOGGED_OUT_NOTE, "1");
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/");
+  };
+
   useEffect(() => {
-    store.ensureDemoAccount();
+    if (!window.sessionStorage.getItem(LOGGED_OUT_NOTE)) return;
+    window.sessionStorage.removeItem(LOGGED_OUT_NOTE);
+    toast.success("You're logged out.");
   }, []);
 
-  // The store is the external system; its snapshot carries ready + user, so
-  // React reloads the session through its subscription — no setState-in-effect.
-  const session = useSyncExternalStore(
-    store.subscribe,
-    store.getSessionSnapshot,
-    () => SERVER_SESSION,
-  );
-
-  const value = useMemo<SessionValue>(
-    () =>
-      session.user
-        ? { user: session.user, ready: session.ready, refresh: () => {} }
-        : NOT_SIGNED_IN,
-    [session],
-  );
+  // Studios and bookings are still samples in the browser.
+  useEffect(() => {
+    if (user) ensureUserContent(user.id, user.name);
+  }, [user]);
 
   return (
-    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+    <SessionContext
+      value={{
+        user: user ?? null,
+        ready: data !== undefined,
+        error: data === undefined ? error : undefined,
+        refresh: () => mutate(),
+        logOut,
+      }}
+    >
+      {children}
+    </SessionContext>
   );
 }
 
 export function useSession() {
-  return useContext(SessionContext);
+  const session = useContext(SessionContext);
+  if (!session) throw new Error("useSession needs SessionProvider above it.");
+  return session;
 }

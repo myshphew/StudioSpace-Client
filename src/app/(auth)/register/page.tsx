@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { RegisterForm } from "@/components/forms/register-form";
+import { AuthLink, AuthLinkLook } from "@/components/forms/auth-link";
 import { GuestOnly } from "@/components/gates";
 
 export const metadata = {
@@ -33,9 +35,9 @@ export default function RegisterPage() {
           </div>
           <p className="mt-10 text-sm text-neutral-700">
             Already with us?{" "}
-            <Link href="/login" className="font-semibold text-neutral-950 underline underline-offset-4 hover:text-brand-orange">
-              Log in
-            </Link>
+            <Suspense fallback={<AuthLinkLook href="/login">Log in</AuthLinkLook>}>
+              <AuthLink page="/login">Log in</AuthLink>
+            </Suspense>
           </p>
         </div>
       </div>

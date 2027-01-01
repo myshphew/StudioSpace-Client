@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ChevronsUpDown, LogOut, Plus, Bookmark, ListChecks, CalendarCheck, User as UserIcon, Heart } from "lucide-react";
 import {
   DropdownMenu,
@@ -13,9 +13,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
 import { useSession } from "@/lib/auth/session";
-import * as store from "@/lib/demo/store";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
@@ -28,7 +28,7 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const { user } = useSession();
+  const { user, ready, error } = useSession();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -81,6 +81,9 @@ export function SiteHeader() {
           </Link>
           {user ? (
             <ProfileMenu />
+          ) : !ready && !error ? (
+            // Nobody knows yet who is signed in, so don't offer to log in.
+            <span className="skeleton size-9 rounded-full" aria-hidden />
           ) : (
             <>
               <Link href="/login" className="hidden lg:block">
@@ -101,17 +104,9 @@ export function SiteHeader() {
 }
 
 function ProfileMenu() {
-  const { user, refresh } = useSession();
-  const router = useRouter();
+  const { user, logOut } = useSession();
 
   if (!user) return null;
-  const initial = user.name.trim().charAt(0).toUpperCase() || "S";
-
-  const logout = () => {
-    store.signOut();
-    refresh();
-    router.push("/");
-  };
 
   return (
     <DropdownMenu>
@@ -120,14 +115,7 @@ function ProfileMenu() {
           className="flex items-center gap-2.5 rounded-full outline-offset-2 outline-neutral-950 transition-opacity hover:opacity-80 focus-visible:outline-2"
           aria-label="Open account menu"
         >
-          <span className="flex size-9 items-center justify-center rounded-full bg-neutral-950 font-display text-sm font-bold text-brand-canvas">
-            {user.avatar ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={user.avatar} alt="" className="size-9 rounded-full object-cover" />
-            ) : (
-              initial
-            )}
-          </span>
+          <Avatar name={user.name} image={user.image} />
           <span className="hidden max-w-28 truncate text-sm font-medium xl:block">{user.name}</span>
           <ChevronsUpDown className="size-3.5 text-neutral-500" aria-hidden />
         </button>
@@ -172,7 +160,7 @@ function ProfileMenu() {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => logout()} className="data-[highlighted]:text-error">
+        <DropdownMenuItem onSelect={logOut} className="data-[highlighted]:text-error">
           <LogOut className="size-4 text-neutral-500" aria-hidden />
           Log out
         </DropdownMenuItem>

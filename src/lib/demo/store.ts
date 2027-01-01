@@ -21,24 +21,15 @@ import { FICTIONAL_CREATORS, SEED_STUDIOS } from "@/lib/demo/studios";
 import { addDaysISO, minutesOf, todayISO } from "@/lib/format";
 import { hasOverlap } from "@/lib/schedule";
 
-const STORAGE_KEY = "studiospace.demo.v1";
-const SESSION_KEY = "studiospace.demo.session.v1";
-
-export const DEMO_ACCOUNT = {
-  email: "demo@studiospace.app",
-  password: "demo-1234",
-};
-
-interface DemoUser extends User {
-  password: string;
-}
+const STORAGE_KEY = "studiospace.demo.v2";
+/** Earlier versions kept accounts here, with readable passwords. Clear them. */
+const OLD_KEYS = ["studiospace.demo.v1", "studiospace.demo.session.v1"];
 
 export interface OwnedStudio extends Studio {
   ownerId: string;
 }
 
 export interface DemoData {
-  users: DemoUser[];
   bookings: Booking[];
   listings: OwnedStudio[];
   favorites: Record<string, string[]>;
@@ -47,7 +38,6 @@ export interface DemoData {
 }
 
 const EMPTY_DATA: DemoData = {
-  users: [],
   bookings: [],
   listings: [],
   favorites: {},
@@ -68,10 +58,9 @@ function ensureHydrated() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
   try {
+    for (const key of OLD_KEYS) window.localStorage.removeItem(key);
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) data = { ...EMPTY_DATA, ...(JSON.parse(raw) as DemoData) };
-    // Anything computed before hydration (like the session cache) is stale now.
-    sessionSnapshot = null;
   } catch {
     data = EMPTY_DATA;
   }
@@ -87,7 +76,6 @@ function persist() {
 }
 
 function emit() {
-  sessionSnapshot = null;
   persist();
   dataListeners.forEach((l) => l());
 }
@@ -104,142 +92,11 @@ export function getSnapshot(): DemoData {
   return data;
 }
 
-/* ------------------------------------------------------------------ */
-/* auth                                                                */
-/* ------------------------------------------------------------------ */
-
-let sessionUserId: string | null = null;
-let sessionChecked = false;
-/** Sticky object so useSyncExternalStore gets stable identity between emits. */
-let sessionSnapshot: { user: User | null; ready: boolean } | null = null;
-
-export type AuthError =
-  | "invalid_credentials"
-  | "email_taken"
-  | "weak_password"
-  | "unknown";
-
-function currentUserInternal(): User | null {
-  const id = readSessionId();
-  return id ? (getSnapshot().users.find((u) => u.id === id) ?? null) : null;
-}
-
-function readSessionId(): string | null {
-  if (!sessionChecked) {
-    sessionUserId = null;
-    sessionChecked = true;
-    if (typeof window !== "undefined") {
-      try {
-        sessionUserId = window.localStorage.getItem(SESSION_KEY);
-      } catch {
-        sessionUserId = null;
-      }
-    }
-    const existing = sessionUserId
-      ? getSnapshot().users.find((u) => u.id === sessionUserId)
-      : undefined;
-    if (!existing) sessionUserId = null;
-  }
-  return sessionUserId;
-}
-
-export function getSession(): { user: User | null } {
-  return { user: currentUserInternal() };
-}
-
-/**
- * External-store view of the session: identity stays stable between
- * mutations (which call emit), so React's own subscription machinery can
- * reload it without setState-in-effect.
- */
-export function getSessionSnapshot(): { user: User | null; ready: boolean } {
-  ensureHydrated();
-  if (sessionSnapshot === null) {
-    sessionSnapshot = { user: currentUserInternal(), ready: true };
-  }
-  return sessionSnapshot;
-}
-
-export function signIn(email: string, password: string): { user?: User; error?: AuthError } {
-  ensureHydrated();
-  const user = getSnapshot().users.find(
-    (u) => u.email.toLowerCase() === email.trim().toLowerCase(),
-  );
-  if (!user || user.password !== password) return { error: "invalid_credentials" };
-  sessionUserId = user.id;
-  sessionChecked = true;
-  try {
-    window.localStorage.setItem(SESSION_KEY, user.id);
-  } catch {
-    /* storage blocked */
-  }
-  emit();
-  ensureUserContent(user.id);
-  return { user: stripPassword(user) };
-}
-
-export function signUp(input: {
-  name: string;
-  email: string;
-  password: string;
-}): { user?: User; error?: AuthError } {
-  ensureHydrated();
-  const email = input.email.trim().toLowerCase();
-  if (getSnapshot().users.some((u) => u.email.toLowerCase() === email)) {
-    return { error: "email_taken" };
-  }
-  if (input.password.length < 6) return { error: "weak_password" };
-  const user: DemoUser = {
-    id: `usr-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e5).toString(36)}`,
-    name: input.name.trim(),
-    email,
-    password: input.password,
-    avatar: undefined,
-    location: "",
-    bio: "",
-    createdAt: Date.now(),
-  };
-  data = { ...getSnapshot(), users: [...getSnapshot().users, user] };
-  emit();
-  ensureUserContent(user.id);
-  return { user: stripPassword(user) };
-}
-
-export function signOut() {
-  sessionUserId = null;
-  sessionChecked = true;
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage.removeItem(SESSION_KEY);
-    } catch {
-      /* ignore */
-    }
-  }
-  emit();
-}
-
-export function updateProfile(
-  patch: Partial<Pick<User, "name" | "avatar" | "location" | "bio">>,
-) {
-  ensureHydrated();
-  const id = readSessionId();
-  if (!id) return;
-  data = {
-    ...getSnapshot(),
-    users: data.users.map((u) => (u.id === id ? { ...u, ...patch } : u)),
-  };
-  emit();
-}
-
 /** Shallow copy without one key — keeps type narrowing lint-clean. */
 function omitKey<T extends object, K extends keyof T>(obj: T, key: K): Omit<T, K> {
   const copy = { ...obj };
   delete copy[key];
   return copy;
-}
-
-function stripPassword(u: DemoUser): User {
-  return omitKey(u, "password");
 }
 
 /* ------------------------------------------------------------------ */
@@ -251,29 +108,6 @@ function makeRef(): string {
   data = { ...getSnapshot(), bookingSeq: seq };
   const year = new Date().getFullYear();
   return `SS-${year}-${String(seq).padStart(4, "0")}`;
-}
-
-export function ensureDemoAccount() {
-  ensureHydrated();
-  if (getSnapshot().users.some((u) => u.email === DEMO_ACCOUNT.email)) return;
-  data = {
-    ...getSnapshot(),
-    users: [
-      ...getSnapshot().users,
-      {
-        id: "demo-user",
-        name: "Farhana Islam",
-        email: DEMO_ACCOUNT.email,
-        password: DEMO_ACCOUNT.password,
-        avatar: undefined,
-        location: "Dhaka, Bangladesh",
-        bio: "Creator working across photography and film. This demo workspace is filled with fictional data.",
-        createdAt: Date.now(),
-      },
-    ],
-  };
-  emit();
-  ensureUserContent("demo-user");
 }
 
 function standardWeek(): Studio["weeklyHours"] {
@@ -288,16 +122,12 @@ function standardWeek(): Studio["weeklyHours"] {
   };
 }
 
-function seededHostName(userId: string) {
-  return getSnapshot().users.find((u) => u.id === userId)?.name ?? "You";
-}
-
 /**
  * Fill a freshly signed-in demo account with plausible content:
  * two owned listings (one active, one draft), bookings in every status,
  * incoming requests, and a few favorites.
  */
-function ensureUserContent(userId: string) {
+export function ensureUserContent(userId: string, hostName: string) {
   ensureHydrated();
   if (getSnapshot().seededFor.includes(userId)) return;
   const today = todayISO();
@@ -338,7 +168,7 @@ function ensureUserContent(userId: string) {
     status: "active",
     featured: false,
     host: {
-      name: seededHostName(userId),
+      name: hostName,
       memberSince: "January 2026",
       bio: "Your demo listing. Edit details, pricing and availability from the Edit Studio page.",
     },
@@ -378,7 +208,7 @@ function ensureUserContent(userId: string) {
     status: "draft",
     featured: false,
     host: {
-      name: seededHostName(userId),
+      name: hostName,
       memberSince: "January 2026",
       bio: "Draft listing for testing the publishing flow.",
     },
