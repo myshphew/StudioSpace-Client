@@ -138,7 +138,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Challenge 1: JWT in HttpOnly cookies, `401` for anyone not signed in | Built | Every private route answers `401`, and the server's tests check each one. See [security.md](security.md) |
 | Challenge 2: no double bookings | Built | Checked when a request is sent and again when it is confirmed, inside a database transaction. Tested with confirmations at the same moment |
 | Challenge 3: light and dark theme | Built | Starts with the device setting and remembers the visitor's choice |
-| Optional: PDF invoice for confirmed bookings | Missing | |
+| Optional: PDF invoice for confirmed bookings | Built | For the creator and the host, in My Bookings and Booking Requests |
 | Optional: saved studios | Built | The heart on every studio. Saved in MongoDB, so they follow the account |
 
 ## Decisions to confirm
@@ -221,8 +221,7 @@ The nine bugs found at the start are fixed.
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Add the PDF invoice.**
-2. **Put it online:** deploy both parts, then add the live link and the test login to the README.
+1. **Put it online:** deploy both parts, then add the live link and the test login to the README.
 
 ## Ready to submit when
 
