@@ -183,7 +183,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
 
-**Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme.
+**Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 
 **Steps** ([steps.tsx](src/components/marketing/steps.tsx)): a line, a large number, a title and a sentence for each step. Only for things that happen in that order.
 

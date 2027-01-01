@@ -1,26 +1,31 @@
 import Image from "next/image";
+import artStudio from "@/components/marketing/prints/art-studio.jpg";
+import photoStudio from "@/components/marketing/prints/photo-studio.jpg";
+import recordingStudio from "@/components/marketing/prints/recording-studio.jpg";
 import stamp from "@/components/marketing/stamp.svg";
 import { Reveal } from "@/components/reveal";
-import { IMG } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 
-/** From the bottom of the pile to the top. Sizes follow the width of the pile. */
+/**
+ * From the bottom of the pile to the top. Sizes follow the width of the pile.
+ * The photos are from Unsplash and saved here, so they never change.
+ */
 const PRINTS = [
   {
-    src: IMG.loungeSofa,
-    alt: "A brown leather sofa in a light, quiet room",
+    src: artStudio,
+    alt: "A painter's studio with canvases, a white chair and shelves of paint",
     className: "left-[2%] top-[4%] w-[55%] -rotate-7",
-    photo: "aspect-[13/10]",
+    photo: "aspect-[13/10] object-[60%_50%]",
   },
   {
-    src: IMG.musicRoomGuitars,
-    alt: "Guitars on the wall above a mixing desk in a music studio",
+    src: photoStudio,
+    alt: "A wooden chair in front of a glowing orange backdrop",
     className: "right-[3%] top-[9%] w-[52%] rotate-5",
-    photo: "aspect-[10/11] object-[38%_50%]",
+    photo: "aspect-[10/11] object-[52%_50%]",
   },
   {
-    src: IMG.photoStudioCyc,
-    alt: "A photo studio with large lights around a white backdrop",
+    src: recordingStudio,
+    alt: "A wood-lined recording studio with speakers around a mixing desk",
     className: "bottom-[2%] left-[4%] w-[57%] -rotate-2",
     photo: "aspect-[13/9]",
   },
@@ -35,7 +40,7 @@ export function PhotoPrints({ className }: { className?: string }) {
     <Reveal className={cn("@container relative aspect-[624/580]", className)}>
       {PRINTS.map((print) => (
         <div
-          key={print.src}
+          key={print.alt}
           className={cn(
             "absolute rounded-xs bg-white p-[2cqw] pb-[5.5cqw] shadow-print",
             print.className,
@@ -44,8 +49,6 @@ export function PhotoPrints({ className }: { className?: string }) {
           <Image
             src={print.src}
             alt={print.alt}
-            width={1600}
-            height={1067}
             sizes="(min-width: 1024px) 26vw, 52vw"
             className={cn("w-full object-cover", print.photo)}
           />
