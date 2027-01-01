@@ -1,22 +1,31 @@
 /** What the server sends and accepts. Its own lists are in src/options.ts there. */
 
-export type StudioCategory =
-  | "photography"
-  | "film"
-  | "podcast"
-  | "music"
-  | "art";
+/** A kind of studio, as saved in the database. */
+export interface Category {
+  /** Also used in web addresses, such as `podcast`. */
+  id: string;
+  label: string;
+  blurb: string;
+  image: string | null;
+  imageAlt: string;
+  /** Suggestions for hosts. */
+  equipment: string[];
+  samplePhotos: string[];
+}
+
+/** The lists around studios. */
+export interface Lists {
+  categories: Category[];
+  amenities: string[];
+  /** What active studios offer, the most common first. */
+  tags: string[];
+}
 
 export type ListingStatus = "draft" | "active" | "paused" | "archived";
 
 /** The last two follow from the time. The server works them out. */
 export type BookingStatus =
-  | "pending"
-  | "confirmed"
-  | "declined"
-  | "cancelled"
-  | "expired"
-  | "completed";
+  "pending" | "confirmed" | "declined" | "cancelled" | "expired" | "completed";
 
 export type CancellationPolicy = "flexible" | "moderate" | "strict";
 
@@ -37,7 +46,8 @@ export interface StudioSummary {
   id: string;
   name: string;
   tagline: string;
-  category: StudioCategory;
+  /** The id of a category. */
+  category: string;
   city: string;
   area: string;
   capacity: number;
@@ -67,7 +77,8 @@ export interface Studio {
   name: string;
   tagline: string;
   description: string;
-  category: StudioCategory;
+  /** The id of a category. */
+  category: string;
   city: string;
   area: string;
   /** Only sent to the owner. */

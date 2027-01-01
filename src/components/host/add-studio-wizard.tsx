@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { api, ApiError, errorMessage } from "@/lib/api";
-import { CATEGORY_META } from "@/lib/constants";
 import { formatMoney, pluralize } from "@/lib/format";
 import { smallPhoto } from "@/lib/images";
+import { useLists } from "@/lib/lists";
 import { refreshStudios } from "@/lib/refresh";
 import {
   checkForm,
@@ -115,7 +115,7 @@ export function AddStudioWizard() {
       showErrors(
         found,
         status === "draft"
-          ? "A draft needs a name and sensible numbers. Fix the marked fields to save it."
+          ? "A draft needs a name, category, city and numbers. Fix the marked fields to save it."
           : "Almost there. Fix the marked fields to publish your studio.",
       );
       return;
@@ -225,12 +225,13 @@ export function AddStudioWizard() {
 }
 
 function ReviewStep({ form }: FieldsProps) {
+  const { labelOf } = useLists();
   const openDays = Object.values(form.weeklyHours).filter(Boolean).length;
   const rows = [
-    ["Category", CATEGORY_META[form.category].label],
+    ["Category", labelOf(form.category) || "Not chosen"],
     ["Location", [form.area, form.city].filter((part) => part.trim()).join(", ") || "Not set"],
-    ["Capacity", pluralize(Number(form.capacity), "person", "people")],
-    ["Size", `${Number(form.sizeSqft).toLocaleString("en-US")} sq. ft.`],
+    ["Capacity", form.capacity ? pluralize(Number(form.capacity), "person", "people") : "Not set"],
+    ["Size", form.sizeSqft ? `${Number(form.sizeSqft).toLocaleString("en-US")} sq. ft.` : "Not set"],
     ["Hourly rate", form.hourlyRate ? formatMoney(Number(form.hourlyRate)) : "Not set"],
     ["Security deposit", formatMoney(Number(form.securityDeposit))],
     ["Booking length", `${form.minHours} to ${form.maxHours} hours`],

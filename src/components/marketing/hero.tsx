@@ -9,14 +9,14 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-fade";
-import type { StudioCategory } from "@/lib/types";
-import { CATEGORY_META } from "@/lib/constants";
+import { useLists } from "@/lib/lists";
 import { IMG } from "@/lib/photos";
 import { Eyebrow } from "@/components/section";
 import { Button } from "@/components/ui/button";
 
 interface HeroSlide {
-  category: StudioCategory;
+  /** The id of the category it links to. */
+  category: string;
   /** The last word of the headline gets its own style. */
   headline: [line: string, start: string, lastWord: string];
   text: string;
@@ -144,6 +144,7 @@ export function Hero() {
 
 function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
   const [line, start, lastWord] = slide.headline;
+  const label = useLists().labelOf(slide.category);
   // One main heading per page.
   const Title = isFirst ? "h1" : "h2";
 
@@ -157,9 +158,7 @@ function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
           {start}{" "}
           <span className="font-editorial font-normal italic tracking-[-0.02em]">{lastWord}</span>
         </Title>
-        <p className="max-w-lg text-base leading-relaxed text-body sm:text-lg">
-          {slide.text}
-        </p>
+        <p className="max-w-lg text-base leading-relaxed text-body sm:text-lg">{slide.text}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <Button asChild>
             <Link href="/studios">Explore Studios</Link>
@@ -179,12 +178,14 @@ function Slide({ slide, isFirst }: { slide: HeroSlide; isFirst: boolean }) {
           sizes="(min-width: 1024px) 41vw, 92vw"
           className="object-cover"
         />
-        <Link
-          href={`/studios?category=${slide.category}`}
-          className="absolute bottom-4 left-4 hidden rounded-full bg-surface/90 px-4 py-2.5 text-xs font-semibold text-ink backdrop-blur transition-colors hover:bg-surface sm:block"
-        >
-          {CATEGORY_META[slide.category].label}
-        </Link>
+        {label ? (
+          <Link
+            href={`/studios?category=${slide.category}`}
+            className="absolute bottom-4 left-4 hidden rounded-full bg-surface/90 px-4 py-2.5 text-xs font-semibold text-ink backdrop-blur transition-colors hover:bg-surface sm:block"
+          >
+            {label}
+          </Link>
+        ) : null}
       </div>
     </div>
   );

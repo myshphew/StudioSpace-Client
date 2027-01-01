@@ -3,7 +3,7 @@ import { Logo } from "@/components/logo";
 import { BrandIcon } from "@/components/brand-icons";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { FooterYear } from "@/components/layout/footer-year";
-import { CATEGORY_META, CATEGORY_ORDER } from "@/lib/constants";
+import { FooterCategories } from "@/components/layout/footer-categories";
 
 const COLUMNS = [
   {
@@ -17,10 +17,8 @@ const COLUMNS = [
   },
   {
     heading: "Popular categories",
-    links: CATEGORY_ORDER.map((category) => ({
-      href: `/studios?category=${category}`,
-      label: CATEGORY_META[category].label,
-    })),
+    /** From the database instead. */
+    links: null,
   },
   {
     heading: "Hosting",
@@ -39,6 +37,9 @@ const COLUMNS = [
     ],
   },
 ];
+
+const LINK =
+  "text-sm text-body underline-offset-4 transition-colors hover:text-ink hover:underline";
 
 /** Put StudioSpace's own pages here once they exist. */
 const SOCIAL = [
@@ -73,16 +74,17 @@ export function SiteFooter() {
                   {col.heading}
                 </p>
                 <ul className="flex flex-col gap-3">
-                  {col.links.map((link) => (
-                    <li key={`${col.heading}-${link.label}`}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-body underline-offset-4 transition-colors hover:text-ink hover:underline"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {col.links ? (
+                    col.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className={LINK}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))
+                  ) : (
+                    <FooterCategories className={LINK} />
+                  )}
                 </ul>
               </nav>
             ))}

@@ -1,7 +1,7 @@
 "use client";
 
-import { AMENITIES_LIBRARY, CATEGORY_META, CATEGORY_ORDER, EQUIPMENT_PRESETS } from "@/lib/constants";
-import type { CancellationPolicy, StudioCategory } from "@/lib/types";
+import { useLists } from "@/lib/lists";
+import type { CancellationPolicy } from "@/lib/types";
 import type { FormErrors, StudioForm } from "@/lib/studio-form";
 import { pluralize } from "@/lib/format";
 import { useSession } from "@/lib/auth/session";
@@ -37,6 +37,7 @@ export const windowLabel = (days: string) => WINDOWS[days] ?? `${days} days ahea
 
 export function BasicsFields({ form, patch, errors }: FieldsProps) {
   const { user } = useSession();
+  const { categories, error, labelOf } = useLists();
 
   return (
     <div className="grid gap-6 sm:grid-cols-2">
@@ -51,15 +52,34 @@ export function BasicsFields({ form, patch, errors }: FieldsProps) {
         />
       </Field>
 
-      <Field label="Studio category" htmlFor="studio-category" required error={errors.category}>
-        <Select value={form.category} onValueChange={(v) => patch({ category: v as StudioCategory })}>
-          <SelectTrigger id="studio-category" aria-label="Studio category">
-            {CATEGORY_META[form.category].label}
+      <Field
+        label="Studio category"
+        htmlFor="studio-category"
+        required
+        error={
+          error ? "The categories didn't load. We keep trying, one moment." : errors.category
+        }
+      >
+        <Select
+          value={form.category}
+          disabled={!categories}
+          onValueChange={(category) => patch({ category })}
+        >
+          <SelectTrigger
+            id="studio-category"
+            aria-label="Studio category"
+            aria-invalid={Boolean(errors.category)}
+          >
+            {labelOf(form.category) || (
+              <span className="text-muted">
+                {categories ? "Choose a category" : "Loading..."}
+              </span>
+            )}
           </SelectTrigger>
           <SelectContent>
-            {CATEGORY_ORDER.map((c) => (
-              <SelectItem key={c} value={c}>
-                {CATEGORY_META[c].label}
+            {categories?.map((c) => (
+              <SelectItem key={c.id} value={c.id}>
+                {c.label}
               </SelectItem>
             ))}
           </SelectContent>
@@ -76,6 +96,7 @@ export function BasicsFields({ form, patch, errors }: FieldsProps) {
           id="studio-capacity"
           value={form.capacity}
           onChange={(capacity) => patch({ capacity })}
+          placeholder="5"
           unit="people"
           invalid={Boolean(errors.capacity)}
         />
@@ -130,6 +151,7 @@ export function BasicsFields({ form, patch, errors }: FieldsProps) {
           id="studio-size"
           value={form.sizeSqft}
           onChange={(sizeSqft) => patch({ sizeSqft })}
+          placeholder="500"
           unit="sq. ft."
           invalid={Boolean(errors.sizeSqft)}
         />
@@ -257,6 +279,8 @@ export function PricingFields({ form, patch, errors }: FieldsProps) {
 }
 
 export function PhotosFields({ form, patch, errors }: FieldsProps) {
+  const { categories, amenities } = useLists();
+
   return (
     <div className="flex flex-col gap-10">
       <PhotoPicker
@@ -267,8 +291,13 @@ export function PhotosFields({ form, patch, errors }: FieldsProps) {
       <div className="grid gap-10 lg:grid-cols-2">
         <ChipPicker
           label="Equipment"
-          hint={errors.equipment ?? "What's in the room that creators can use."}
-          options={EQUIPMENT_PRESETS[form.category]}
+          hint={
+            errors.equipment ??
+            (form.category
+              ? "What's in the room that creators can use."
+              : "Choose a category first to see suggestions, or add your own.")
+          }
+          options={categories?.find((c) => c.id === form.category)?.equipment ?? []}
           value={form.equipment}
           onChange={(equipment) => patch({ equipment })}
           inputId="studio-equipment"
@@ -276,7 +305,7 @@ export function PhotosFields({ form, patch, errors }: FieldsProps) {
         <ChipPicker
           label="Amenities"
           hint={errors.amenities ?? "The extras that make a long day easier."}
-          options={AMENITIES_LIBRARY}
+          options={amenities ?? []}
           value={form.amenities}
           onChange={(amenities) => patch({ amenities })}
           inputId="studio-amenities"

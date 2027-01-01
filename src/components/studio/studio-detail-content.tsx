@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import type { Studio, StudioPage } from "@/lib/types";
-import { CATEGORY_META, CANCELLATION_POLICY_LABEL } from "@/lib/constants";
+import { CANCELLATION_POLICY_LABEL } from "@/lib/constants";
+import { useLists } from "@/lib/lists";
 import { formatDate, formatMoney, formatMonth, formatTime, pluralize } from "@/lib/format";
 import { Avatar } from "@/components/avatar";
 import { Gallery } from "@/components/studio/gallery";
@@ -14,9 +15,9 @@ import { StarRow } from "@/components/status";
 import { Reveal } from "@/components/reveal";
 
 export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
-  const meta = CATEGORY_META[studio.category];
+  const category = useLists().labelOf(studio.category);
   const specs = [
-    { label: "Studio type", value: meta.label },
+    { label: "Studio type", value: category || "Studio" },
     { label: "Capacity", value: `Up to ${pluralize(studio.capacity, "person", "people")}` },
     { label: "Size", value: `${studio.sizeSqft.toLocaleString("en-US")} sq. ft.` },
     { label: "Minimum booking", value: pluralize(studio.minHours, "hour") },
@@ -57,7 +58,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li>{meta.label}</li>
+            <li>{category || "Studio"}</li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="font-medium text-ink">
               {studio.name}
@@ -74,7 +75,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="rounded-xs bg-quiet px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-body">
-                    {meta.label}
+                    {category || "Studio"}
                   </span>
                   {studio.status !== "active" ? (
                     <span className="rounded-xs bg-warning-soft px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-warning">

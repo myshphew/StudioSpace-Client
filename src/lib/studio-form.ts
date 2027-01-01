@@ -1,18 +1,17 @@
-import { EQUIPMENT_PRESETS } from "@/lib/constants";
 import { minutesOf } from "@/lib/format";
 import { IMAGE_HOST_HINT, isAllowedImage } from "@/lib/images";
 import type {
   CancellationPolicy,
   ListingStatus,
   Studio,
-  StudioCategory,
   WeeklyHours,
 } from "@/lib/types";
 
 /** What Add Studio and Update Studio fill in. Numbers stay text while typing. */
 export interface StudioForm {
   name: string;
-  category: StudioCategory;
+  /** The id of a category, or "" until one is chosen. */
+  category: string;
   city: string;
   area: string;
   address: string;
@@ -37,26 +36,27 @@ export type FormErrors = Partial<Record<keyof StudioForm, string>>;
 
 export const MAX_PHOTOS = 10;
 
+/** Empty, apart from booking rules and opening hours to start from. */
 export function newStudioForm(): StudioForm {
   const weekday = { open: "10:00", close: "20:00" };
   return {
     name: "",
-    category: "photography",
-    city: "Dhaka",
+    category: "",
+    city: "",
     area: "",
     address: "",
     tagline: "",
     description: "",
-    capacity: "5",
-    sizeSqft: "500",
+    capacity: "",
+    sizeSqft: "",
     hourlyRate: "",
     securityDeposit: "0",
     minHours: "2",
     maxHours: "8",
     cancellationPolicy: "moderate",
     images: [],
-    equipment: EQUIPMENT_PRESETS.photography.slice(0, 3),
-    amenities: ["Wi-Fi", "Air conditioning"],
+    equipment: [],
+    amenities: [],
     weeklyHours: {
       0: null,
       1: weekday,
@@ -127,12 +127,13 @@ const LIMITS = {
 
 /**
  * Finds mistakes before anything is sent. The server checks everything again.
- * A draft may be unfinished, so it only needs a name and sensible numbers.
+ * A draft may be unfinished, so it only needs a name, category, city and numbers.
  */
 export function checkForm(form: StudioForm, status: ListingStatus): FormErrors {
   const errors: FormErrors = {};
 
   if (form.name.trim().length < 2) errors.name = "Give your studio a name, at least 2 characters.";
+  if (!form.category) errors.category = "Choose a category.";
   if (form.city.trim().length < 2) errors.city = "Add the city.";
   for (const [field, { label, min, max }] of Object.entries(LIMITS)) {
     const text = form[field as keyof typeof LIMITS].trim();

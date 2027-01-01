@@ -83,7 +83,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Hero slider with at least 3 slides | Built | Photography, podcast and music, with previous, next and pause. It stays still when the device asks for reduced motion |
 | 6 top-rated or newest studios from MongoDB | Built | The 6 best rated |
 | Studio card: image, category, title, `$XX / hr`, rating, location, "View Details" button | Built | |
-| Category cards that open `/studios` already filtered | Built | All 5 categories |
+| Category cards that open `/studios` already filtered | Built | Names, texts and photos come from the database |
 | "How Booking Works" in 4 steps | Built | The brief's step names. Step 3 says the booking is pending until the host confirms |
 | "Host Guarantee & Creator Support" section | Built | Promises only what the site does, and the Terms say the same. See decision 9 |
 
@@ -186,7 +186,7 @@ A booking can't be cancelled, confirmed or declined once its start time has pass
 
 ## Data to store in MongoDB
 
-Better Auth creates its own collections for users, sessions and linked accounts. StudioSpace adds four more. Field names follow [types.ts](src/lib/types.ts).
+Better Auth creates its own collections for users, sessions and linked accounts. StudioSpace adds its own. Field names follow [types.ts](src/lib/types.ts).
 
 **`studios`**
 
@@ -196,6 +196,11 @@ Better Auth creates its own collections for users, sessions and linked accounts.
 - Content: `images`, `amenities`, `equipment`, `rating`, `reviewCount`
 - Availability: `weeklyHours`, `unavailableDates`, `advanceWindowDays`
 - State: `status` (`draft`, `active`, `paused`, `archived`), `createdAt`, `updatedAt`
+
+**`categories`** and **`amenities`**
+
+- The lists that hosts and the search choose from, with each category's name, text, photo, equipment suggestions and sample photos. Nothing like this is written in the site's code
+- The server's README explains how to change them
 
 **`bookings`**
 
