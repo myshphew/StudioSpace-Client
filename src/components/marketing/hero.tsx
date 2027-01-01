@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Lamp } from "@/components/lamp";
 import { SearchBar } from "@/components/marketing/search-bar";
+import { Sticker } from "@/components/marketing/sticker";
 import { IMG } from "@/lib/photos";
 
 const ROOMS = [IMG.rehearsalRoom, IMG.whiteDaylight, IMG.neonCorridor, IMG.glassCorridor, IMG.loungeSofa];
@@ -18,6 +19,10 @@ export function Hero() {
         cord={6}
         className="absolute left-1/2 top-0 w-(--lamp) -translate-x-1/2"
         glowClassName="lamp-on"
+      />
+      <Sticker
+        name="camera"
+        className="left-[5%] top-10 w-18 -rotate-10 sm:left-[9%] sm:top-20 sm:w-30 lg:left-[11%] lg:top-28 lg:w-40"
       />
 
       <div className="container-page relative flex flex-col items-center gap-6 pt-[calc(var(--lamp)*1.283+2.5rem)] text-center">
