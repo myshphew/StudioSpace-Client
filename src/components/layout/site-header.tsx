@@ -21,9 +21,10 @@ import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 const NAV_LINKS = [
-  { href: "/studios", label: "Explore" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Home" },
+  { href: "/studios", label: "Explore Studios" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/about", label: "About Us" },
 ];
 
 export function SiteHeader() {
@@ -54,11 +55,15 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+        <nav
+          aria-label="Main"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
+        >
           {NAV_LINKS.map((link) => {
             // Updating your own studio isn't exploring.
             const active =
-              (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
+              (pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(`${link.href}/`))) &&
               !pathname.startsWith("/studios/edit/");
             return (
               <Link
@@ -77,7 +82,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link href="/add-studio" className="hidden lg:block">
+          <Link href="/add-studio" className="hidden xl:block">
             <Button variant="secondary" size="sm">
               <Plus className="size-4" aria-hidden />
               List your space
@@ -96,7 +101,7 @@ export function SiteHeader() {
                 </Button>
               </Link>
               <Link href="/register" className="hidden lg:block">
-                <Button size="sm">Get started</Button>
+                <Button size="sm">Register</Button>
               </Link>
             </>
           )}

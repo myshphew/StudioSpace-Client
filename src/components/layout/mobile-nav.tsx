@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { LogOut, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/avatar";
@@ -13,6 +19,7 @@ import { useSession } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/studios", label: "Explore Studios" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About Us" },
@@ -136,14 +143,11 @@ export function MobileNav() {
                 </DialogClose>
                 <DialogClose asChild>
                   <Button asChild variant="dark" className="w-full">
-                    <Link href="/register">Get started</Link>
+                    <Link href="/register">Register</Link>
                   </Button>
                 </DialogClose>
               </div>
             )}
-            <p className="mt-6 text-center text-xs text-neutral-500">
-              Demo build — studio data is fictional.
-            </p>
           </div>
         </div>
       </DialogContent>

@@ -69,12 +69,12 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Requirement | Status | Notes |
 | --- | --- | --- |
 | Logo with an aperture or spotlight icon on the left | Built | The studio lamp logo |
-| Links: Home, Explore Studios, How It Works, About Us | Partly | No "Home" link; only the logo goes home |
-| Login and Register buttons for guests | Built | Labelled "Log in" and "Get started" |
+| Links: Home, Explore Studios, How It Works, About Us | Built | |
+| Login and Register buttons for guests | Built | Labelled "Log in" and "Register" |
 | Avatar menu: user name, Dashboard, Add New Studio, My Studio Listings, My Bookings, Logout | Built | Starts with the photo, name and email. Booking Requests, Favorites and My Profile come after the brief's links |
 | Sticky header that marks the current page | Built | |
 | Footer: logo, mission, copyright, terms, quick links | Built | |
-| Footer: popular categories, newsletter box, social links with the new X logo | Missing | |
+| Footer: popular categories, newsletter box, social links with the new X logo | Built | The social links open each site's home page until StudioSpace has its own pages |
 
 ### Home page
 
@@ -223,7 +223,7 @@ Small visual issues: page titles end with "— StudioSpace" twice, the studio pa
 
 Commit each finished piece separately. That also builds the commit history the brief asks for.
 
-1. **Add the missing parts:** footer items, 404 illustration.
+1. **Add the missing parts:** 404 illustration.
 2. **Add the dark theme.**
 3. **Add the PDF invoice.**
 4. **Put it online:** deploy both parts, then add the live link and the test login to the README.

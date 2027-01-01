@@ -151,8 +151,6 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **"View Details" on cards.** A full-width secondary button at the bottom of every card, lined up across the row. The rest of the card stays clickable.
 
-**Footer.** Add a "Popular categories" column with the 5 categories, a one-line newsletter box, and social icons. Use the new X logo, never the Twitter bird. Lucide, the icon set used here, may not include current brand logos, so add the X logo as an SVG.
-
 **Avatar menu.** Start with the photo, name and email, then Dashboard, Add New Studio, My Studio Listings, My Bookings and Log out.
 
 **Dashboard.** Three number boxes (active studios, requests waiting, upcoming bookings), then the next few bookings. Use the existing card style.
@@ -223,7 +221,7 @@ Every dark text colour above has a contrast of at least 4.5 on its background.
 | 6. Same logo style and size in the navbar | One Logo component in one shared header |
 | 7. Grid with equal images | Studio and category grids |
 | 8. Equal cards | Full-height cards in every row |
-| 9. New X logo | To build, with the footer |
+| 9. New X logo | Done, in the footer |
 | 10. Responsive | 1, 2 or 3 columns. Dark theme and new parts still need checking |
 
 ## Before calling a screen done

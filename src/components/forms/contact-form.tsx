@@ -3,15 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { toast } from "sonner";
+import { api, ApiError, errorMessage } from "@/lib/api";
 import { useSession } from "@/lib/auth/session";
+import { looksLikeEmail } from "@/lib/messages";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 
 const SUBJECTS = [
   { value: "booking", label: "Booking a space" },
@@ -21,44 +19,54 @@ const SUBJECTS = [
   { value: "other", label: "Something else" },
 ] as const;
 
-export function ContactForm() {
-  const { user, ready } = useSession();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: "booking",
-    message: "",
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [state, setState] = useState<"idle" | "sending" | "error" | "sent">("idle");
+const EMPTY = {
+  name: null as string | null,
+  email: null as string | null,
+  subject: "booking",
+  message: "",
+};
 
-  const patch = (p: Partial<typeof form>) => setForm((f) => ({ ...f, ...p }));
-  const name = form.name || (ready && user ? user.name : "");
-  const email = form.email || (ready && user ? user.email : "");
+export function ContactForm() {
+  const { user } = useSession();
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [problem, setProblem] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+
+  const patch = (p: Partial<typeof form>) => {
+    setForm((f) => ({ ...f, ...p }));
+    setErrors({});
+  };
+  // Signed-in people start with their own details, and can change them.
+  const name = form.name ?? user?.name ?? "";
+  const email = form.email ?? user?.email ?? "";
 
   const validate = () => {
     const next: Record<string, string> = {};
-    if (!name.trim()) next.name = "Add your name so we know who to reply to.";
+    if (name.trim().length < 2) next.name = "Add your name so we know who to reply to.";
     if (!email.trim()) next.email = "We need your email to reply.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      next.email = "That email doesn't look right yet.";
-    if (!form.subject) next.subject = "Pick a subject so it reaches the right desk.";
-    if (form.message.trim().length < 10)
-      next.message = "A few more words helps us help you — tell us what you need.";
+    else if (!looksLikeEmail(email)) next.email = "That email doesn't look right yet.";
+    if (form.message.trim().length < 10) next.message = "Write at least 10 characters.";
     return next;
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next = validate();
     setErrors(next);
-    if (Object.keys(next).length > 0) {
-      setState("error");
-      return;
-    }
+    setProblem("");
+    if (Object.keys(next).length > 0) return;
     setState("sending");
-    // Demo seam: the backend endpoint will take this exact payload.
-    setTimeout(() => setState("sent"), 700);
+    try {
+      await api("/contact", { method: "POST", body: { ...form, name, email } });
+      setForm(EMPTY);
+      setState("sent");
+      toast.success("Message sent.");
+    } catch (error) {
+      if (error instanceof ApiError) setErrors(error.fields);
+      setProblem(errorMessage(error));
+      setState("idle");
+    }
   };
 
   if (state === "sent") {
@@ -74,8 +82,7 @@ export function ContactForm() {
           Message sent.
         </h2>
         <p className="max-w-md text-sm leading-relaxed text-neutral-700">
-          Thanks for writing in. We&rsquo;ll get back to you within 2 working
-          days — usually sooner.
+          Thanks for writing in. The StudioSpace team has your message and will answer by email.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           <Button asChild variant="secondary">
@@ -91,12 +98,12 @@ export function ContactForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
-      {state === "error" && Object.keys(errors).length > 0 ? (
+      {problem || Object.keys(errors).length > 0 ? (
         <p
           className="rounded-sm bg-error-soft px-4 py-3 text-sm leading-relaxed text-error"
           role="alert"
         >
-          Message didn&rsquo;t send. Check the highlighted fields and try again.
+          {problem || "Your message wasn't sent yet. Check the marked fields and try again."}
         </p>
       ) : null}
 
@@ -104,6 +111,8 @@ export function ContactForm() {
         <Field label="Your name" htmlFor="contact-name" required error={errors.name}>
           <Input
             id="contact-name"
+            autoComplete="name"
+            maxLength={100}
             value={name}
             onChange={(e) => patch({ name: e.target.value })}
             placeholder="Amara Hossain"
@@ -114,6 +123,8 @@ export function ContactForm() {
           <Input
             id="contact-email"
             type="email"
+            autoComplete="email"
+            maxLength={254}
             value={email}
             onChange={(e) => patch({ email: e.target.value })}
             placeholder="you@studio.space"
@@ -140,6 +151,7 @@ export function ContactForm() {
       <Field label="Message" htmlFor="contact-message" required error={errors.message}>
         <Textarea
           id="contact-message"
+          maxLength={5000}
           value={form.message}
           onChange={(e) => patch({ message: e.target.value })}
           placeholder="Tell us what's on your mind..."
@@ -149,7 +161,7 @@ export function ContactForm() {
       </Field>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-neutral-500">We reply within 2 working days.</p>
+        <p className="text-xs text-neutral-500">We answer by email.</p>
         <Button type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Send Message"}
         </Button>
