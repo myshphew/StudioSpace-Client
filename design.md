@@ -194,7 +194,9 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Login pages** ([layout.tsx](src/app/(auth)/layout.tsx)): the room from the 404 page with the lamp on, set up for a shoot. The form is the paper backdrop.
 
-**Booking panel** ([booking-panel.tsx](src/components/booking/booking-panel.tsx)): price, calendar, start times, hours, total and "Book Workspace Now". It stays beside the page on desktops. On smaller screens it is further down, so the price and a "See Free Times" button sit under the photos.
+**Booking panel** ([booking-panel.tsx](src/components/booking/booking-panel.tsx)): price, calendar, start times, hours, total and "Book Workspace Now". It stays beside the page on desktops.
+
+**Booking bar** ([booking-bar.tsx](src/components/booking/booking-bar.tsx)): replaces the panel on phones and tablets. The price, the next free day and "Book Workspace Now" stay at the bottom of the screen, and the button opens a sheet with three steps: pick a time, last step, request sent. A guest logs in on the last step, and that sends the request too, so nobody has to leave the studio. Making an account or using Google does leave it, and leads back to the last step with the time still chosen. Messages from the site appear above the bar.
 
 **Filters** ([studios-browser.tsx](src/components/studio/studios-browser.tsx)): a panel in the page from 640px. On phones a sheet, with "Reset" and "Show 12 Studios" always in view. The number changes with every choice.
 
@@ -218,7 +220,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Sheets** ([sheet.tsx](src/components/ui/sheet.tsx)): slide up from the bottom on phones, for a task that belongs to the page behind it. The title and the main button stay in place and the rest scrolls. Only one sheet at a time: a next step changes what is in it.
 
-**Dialogs:** for booking, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
+**Dialogs:** for booking on desktops, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
 
 **Toasts** (Sonner, bottom right): short news after an action, such as "Booking request sent." Form mistakes belong next to the field, not in a toast.
 

@@ -109,7 +109,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; without it, the site says it is off and accepts photo links. Tried with a real key |
 | Explore page shows all available studios | Built | 12 at a time. Categories are a row of tabs. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Built | The gallery has previous and next, a counter, arrow keys, swiping and "View All Photos" |
-| "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
+| "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host. On phones and tablets the button stays at the bottom of the screen and opens a sheet instead |
 | My Studio Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
 | Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
 | Update page with saved values, then a toast and `/my-listings` | Built | At `/studios/edit/[id]`. The old address leads there |

@@ -7,15 +7,18 @@ import { useSettings } from "@/lib/hooks";
 import { safeNext, withNext } from "@/lib/safe-next";
 import { Button } from "@/components/ui/button";
 
-/** Google login. It switches on by itself once the server has its Google keys. */
-export function GoogleButton() {
+/**
+ * Google login. It switches on by itself once the server has its Google keys.
+ * `next` is the page to come back to, taken from the address when left out.
+ */
+export function GoogleButton({ next: page }: { next?: string }) {
   const settings = useSettings();
   const [busy, setBusy] = useState(false);
   const isOff = settings?.googleLogin === false;
 
   const start = async () => {
     setBusy(true);
-    const next = safeNext(new URLSearchParams(window.location.search).get("next"));
+    const next = safeNext(page ?? new URLSearchParams(window.location.search).get("next"));
     try {
       const { url } = await api<{ url: string }>("/auth/sign-in/social", {
         method: "POST",

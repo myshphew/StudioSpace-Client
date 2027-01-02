@@ -120,6 +120,12 @@
     scroll-behavior: smooth;
   }
 
+  html[data-bottom-bar] {
+    @media (width < 64rem) {
+      --bottom-bar: 73px;
+    }
+  }
+
   html.lenis,
   html.lenis body {
     height: auto;
@@ -138,6 +144,8 @@
     background-color: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Room for the booking bar of a studio page, so it never covers the footer. */
+    padding-bottom: var(--bottom-bar, 0px);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

@@ -72,7 +72,7 @@ export function StudioDetailsSkeleton() {
           <div className="skeleton h-28 w-full rounded-sm" />
           <div className="skeleton h-40 w-full max-w-2xl rounded-sm" />
         </div>
-        <div className="skeleton h-[560px] w-full rounded-lg" />
+        <div className="skeleton hidden h-[560px] w-full rounded-lg lg:block" />
       </div>
     </div>
   );

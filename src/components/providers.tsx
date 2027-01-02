@@ -21,7 +21,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <DataProvider>
       <SessionProvider>
         {children}
-        <Toaster position="bottom-right" toastOptions={{ classNames: toastClasses }} />
+        <Toaster
+          position="bottom-right"
+          // Above the booking bar of a studio page.
+          mobileOffset={{ bottom: "calc(var(--bottom-bar, 0px) + 1rem)" }}
+          toastOptions={{ classNames: toastClasses }}
+        />
       </SessionProvider>
     </DataProvider>
   );

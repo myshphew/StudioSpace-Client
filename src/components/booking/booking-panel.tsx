@@ -7,12 +7,12 @@ import { toast } from "sonner";
 import type { Booking, Studio } from "@/lib/types";
 import { useSession } from "@/lib/auth/session";
 import { withNext } from "@/lib/safe-next";
-import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 import { BookingDialog } from "@/components/booking/booking-dialog";
 import { BookingPicker } from "@/components/booking/booking-picker";
-import { PriceSummary, Row } from "@/components/booking/price-summary";
-import { useBookingChoice } from "@/components/booking/use-booking-choice";
-import { BookingStatusBadge } from "@/components/status";
+import { PriceSummary } from "@/components/booking/price-summary";
+import { SentDetails } from "@/components/booking/sent-details";
+import { addressWithChoice, useBookingChoice } from "@/components/booking/use-booking-choice";
 import { Button } from "@/components/ui/button";
 
 export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: string }) {
@@ -33,13 +33,7 @@ export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: s
     toast("Log in to book this workspace.", {
       description: "You'll come straight back here, with your time still chosen.",
     });
-    const query = new URLSearchParams();
-    if (choice.date) query.set("date", choice.date);
-    if (choice.startMin !== null) {
-      query.set("start", String(choice.startMin));
-      query.set("hours", String(choice.hours));
-    }
-    router.push(withNext("/login", `/studios/${studio.id}?${query}`));
+    router.push(withNext("/login", addressWithChoice(studio, choice)));
   };
 
   if (sent) {
@@ -49,20 +43,9 @@ export function BookingPanel({ studio, hostName }: { studio: Studio; hostName: s
         aria-live="polite"
       >
         <h2 className="type-block text-ink">Request sent.</h2>
-        <p className="mt-3 leading-relaxed text-body">
-          {hostName} has your request now. You&rsquo;ll see the answer in My Bookings. Until
-          it&rsquo;s confirmed, the time isn&rsquo;t held for you.
-        </p>
-        <dl className="mt-5 flex flex-col gap-3 border-t border-line pt-5 text-[15px]">
-          <Row label="Status">
-            <BookingStatusBadge status={sent.status} />
-          </Row>
-          <Row label="Studio">{sent.studioName}</Row>
-          <Row label="Date">{formatShortDate(sent.date)}</Row>
-          <Row label="Time">{formatRange(sent)}</Row>
-          <Row label="Total">{formatMoney(sent.total)}</Row>
-          <Row label="Reference">{sent.reference}</Row>
-        </dl>
+        <div className="mt-3">
+          <SentDetails booking={sent} hostName={hostName} />
+        </div>
         <div className="mt-6 flex flex-col gap-2.5">
           <Button asChild className="w-full">
             <Link href="/my-bookings">View My Bookings</Link>
