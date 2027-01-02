@@ -361,6 +361,16 @@
     transform: translateY(6px) scale(0.98);
   }
 }
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sink {
+  to {
+    transform: translateY(100%);
+  }
+}
 @keyframes slide-in-right {
   from {
     transform: translateX(100%);
@@ -395,4 +405,15 @@
 }
 [data-state="closed"].anim-sheet {
   animation: slide-out-right 200ms var(--ease-standard);
+}
+[data-state="open"].anim-rise {
+  animation: rise 260ms var(--ease-standard);
+}
+[data-state="closed"].anim-rise {
+  animation: sink 180ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state].anim-rise {
+    animation: none;
+  }
 }

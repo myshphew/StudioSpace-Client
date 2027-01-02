@@ -26,6 +26,19 @@ function watchDay(onChange: () => void) {
   return () => clearInterval(timer);
 }
 
+/** Whether the screen fits a media query. False until the page runs in the browser. */
+export function useMedia(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
 /** The optional parts the server has switched on. Undefined while loading. */
 export function useSettings() {
   return useSWR<{ googleLogin: boolean; photoUpload: boolean }>("/settings").data;

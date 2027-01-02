@@ -196,6 +196,8 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Booking panel** ([booking-panel.tsx](src/components/booking/booking-panel.tsx)): price, calendar, start times, hours, total and "Book Workspace Now". It stays beside the page on desktops. On smaller screens it is further down, so the price and a "See Free Times" button sit under the photos.
 
+**Filters** ([studios-browser.tsx](src/components/studio/studios-browser.tsx)): a panel in the page from 640px. On phones a sheet, with "Reset" and "Show 12 Studios" always in view. The number changes with every choice.
+
 **Account menu** ([account-nav.tsx](src/components/layout/account-nav.tsx)): on the Dashboard, My Bookings, Booking Requests, My Studio Listings, Favorites and My Profile. It shows how many requests are waiting. On phones the names are shorter and the row scrolls to the current page. New account pages go in the [(account) folder](src/app/(main)/(account)/) and get it by themselves.
 
 **Next booking** ([next-booking.tsx](src/components/account/next-booking.tsx)): the day and time in large type, the studio, and its room. The small photo opens the whole one. On phones and tablets there is no space for the room, so it is left out.
@@ -214,6 +216,8 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Status badge** ([status.tsx](src/components/status.tsx)): always includes the word, never just an icon or a colour.
 
+**Sheets** ([sheet.tsx](src/components/ui/sheet.tsx)): slide up from the bottom on phones, for a task that belongs to the page behind it. The title and the main button stay in place and the rest scrolls. Only one sheet at a time: a next step changes what is in it.
+
 **Dialogs:** for booking, and to confirm anything that can't be undone. The title asks the question ("Delete this studio?"), the text says what will happen, and the buttons name the action. Never use the browser's own `alert` or `confirm`.
 
 **Toasts** (Sonner, bottom right): short news after an action, such as "Booking request sent." Form mistakes belong next to the field, not in a toast.
@@ -226,7 +230,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 - The big lamp switches on once, just after the page opens.
 - Sections fade up 16px over about half a second the first time they appear.
-- Photos grow very slightly when hovered. Dialogs open in 200ms.
+- Photos grow very slightly when hovered. Dialogs open in 200ms, and sheets slide up in 260ms.
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
 
 ## Words
