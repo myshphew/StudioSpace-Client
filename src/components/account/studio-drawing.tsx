@@ -50,8 +50,8 @@ export function StudioDrawing({
   );
 }
 
-/** By the id of the category in the database. */
-const ROOMS: Record<string, React.ReactNode> = {
+/** By the id of the category in the database. The About page shows them all side by side. */
+export const ROOMS: Record<string, React.ReactNode> = {
   podcast: <PodcastRoom />,
   photography: <PhotographyRoom />,
   film: <FilmRoom />,

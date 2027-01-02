@@ -22,6 +22,7 @@ The lamp belongs to the logo, so it is rare. Use the [Lamp component](src/compon
 | --- | --- |
 | Top of the home page | Lit, over the headline and the search |
 | "List your space" band on the home page | Large, in black and cream on the orange |
+| Top of the About page | A real switch. Lit, over the title and all five studio set-ups |
 | Login pages and the 404 page | A real switch ([room.tsx](src/components/room.tsx)). Lit on the login pages, off on the 404 |
 | Dashboard | Lit over the next booking. With nothing coming up, off and a switch |
 | Error page and a studio that is gone | Off, above the message ([dark-room.tsx](src/components/dark-room.tsx)) |
@@ -30,7 +31,7 @@ Never use it as a small mark: not in tabs, menus, badges, cards, lists or empty 
 
 ### The rooms
 
-On the Dashboard, the lamp hangs over a line drawing that fits the studio you booked ([studio-drawing.tsx](src/components/account/studio-drawing.tsx)).
+On the Dashboard, the lamp hangs over a line drawing that fits the studio you booked ([studio-drawing.tsx](src/components/account/studio-drawing.tsx)). The top of the About page shows the first five below side by side, in one wide room ([studio-floor.tsx](src/components/about/studio-floor.tsx)).
 
 | Studio type | In the room |
 | --- | --- |
@@ -90,7 +91,7 @@ Every other colour is named by its job, so `bg-surface` or `text-muted` is right
 | `strong`, `on-strong` | `#111111`, `#F7F4EE` | `#F7F4EE`, `#111111` | The selected day, dark buttons, initials |
 | `night` | `#111111` | `#0C0C0B` | Sections that are dark in both themes |
 
-The footer, the category band on the home page and the 404 page are dark in both themes. Give such a part the class `dark-section`, and everything inside it uses the dark values.
+The footer, the category band on the home page, the numbers on the About page and the 404 page are dark in both themes. Give such a part the class `dark-section`, and everything inside it uses the dark values.
 
 ### Status
 
@@ -185,13 +186,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 
-**One room, one day** ([one-room.tsx](src/components/about/one-room.tsx)): the top of the About page. An empty room stays in view while you scroll, and a photographer, a painter, a podcast and a band use it at 8 AM, 12 PM, 4 PM and 8 PM. The buttons with the times do the same as scrolling. The page ends in the same room the next morning.
-
-- The colours of each time are in [room-drawing.tsx](src/components/about/room-drawing.tsx), and the things in the room are in [room-things.tsx](src/components/about/room-things.tsx). They are large solid shapes in charcoal, cream, orange, honey and clay, without outlines, words or a lamp.
-- Only the empty room changes with the theme (`--color-empty-*`). Every other time has its own light.
-- Words never lie on the drawing. They are beside it on desktops and above it on phones. On screens under 480px tall nothing stays in view, and the buttons change the room.
-
-**House rules** ([house-rules.tsx](src/components/about/house-rules.tsx)): our four promises on a sheet of white paper, taped to the About page. White in both themes, like the photo prints.
+**About page** ([page.tsx](src/app/(main)/about/page.tsx)): full-width bands like the home page: beige top, cream, beige, black, cream and one orange band at the end. Titles are on the left and their words on the right. The drawing at the top shows two studio set-ups on phones, three on tablets and five on computers.
 
 **Steps** ([steps.tsx](src/components/marketing/steps.tsx)): a line, a large number, a title and a sentence for each step. Only for things that happen in that order.
 
@@ -231,7 +226,6 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 - The big lamp switches on once, just after the page opens.
 - Sections fade up 16px over about half a second the first time they appear.
-- On the About page, the light and the things in the room change over about a second as you scroll.
 - Photos grow very slightly when hovered. Dialogs open in 200ms.
 - All of this turns off when the visitor's device asks for reduced motion. New animation must do the same.
 

@@ -1,14 +1,6 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-/* Phones on their side, and pages that are zoomed in a lot */
-@custom-variant low (@media (height < 480px));
-/* Where the room on the About page stands beside the words, not below them */
-@custom-variant beside {
-  @media (width >= 64rem), (width >= 40rem) and (height < 480px) {
-    @slot;
-  }
-}
 
 @theme {
   /* Brand */
@@ -31,13 +23,6 @@
   --color-beam: #fbfaf7;
   /* The same light where it falls on a quiet panel */
   --color-lit: #fbfaf7;
-
-  /* The room on the About page before anyone comes in */
-  --color-empty-wall: #e4dfd3;
-  --color-empty-floor: #cdc7b8;
-  --color-empty-sky: #efece4;
-  --color-empty-sun: #dad4c6;
-  --color-empty-frame: #f7f4ee;
 
   /* Text */
   --color-ink: #111111;
@@ -99,10 +84,6 @@
   --color-room: #0c0c0b;
   --color-beam: #272723;
   --color-lit: #33332e;
-  --color-empty-wall: #24221e;
-  --color-empty-floor: #1a1815;
-  --color-empty-sky: #33302a;
-  --color-empty-sun: #45413a;
   --color-ink: #f7f4ee;
   --color-body: #d8d4c9;
   --color-muted: #b8b5aa;
