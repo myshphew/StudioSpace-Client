@@ -1,16 +1,19 @@
 import Image from "next/image";
 import { Lamp } from "@/components/lamp";
-import { SearchBar } from "@/components/marketing/search-bar";
+import { HeroSearch } from "@/components/marketing/search-bar";
 import { IMG } from "@/lib/photos";
 
 const ROOMS = [IMG.rehearsalRoom, IMG.whiteDaylight, IMG.neonCorridor, IMG.glassCorridor, IMG.loungeSofa];
 
-/** The first thing on the home page: the lamp from the logo, with the search in its light. */
+/**
+ * The first thing on the home page: the lamp from the logo, with the search in its
+ * light. On phones the lamp is smaller, so that the search fits on the first screen.
+ */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-room [--half:calc(var(--lamp)/2)] [--lamp:min(clamp(140px,25svh,230px),42vw)] [--spread:max(46vw,240px)] [--top:calc(var(--lamp)*0.945)]"
+      className="relative overflow-hidden bg-room [--half:calc(var(--lamp)/2)] [--lamp:clamp(96px,16svh,140px)] [--spread:max(46vw,240px)] [--top:calc(var(--lamp)*0.945)] sm:[--lamp:min(clamp(140px,25svh,230px),42vw)]"
     >
       <div aria-hidden="true" className="light-on beam absolute inset-0 bg-beam" />
       <Lamp
@@ -26,12 +29,12 @@ export function Hero() {
           <br />
           Make something extraordinary.
         </h1>
-        <p className="max-w-[520px] text-base leading-relaxed text-body sm:text-lg">
+        <p className="hidden max-w-[520px] text-lg leading-relaxed text-body sm:block">
           From photography studios to podcast rooms, discover creative spaces that bring your next
           big idea to life.
         </p>
         <div className="mt-4 w-full max-w-[1040px] text-left">
-          <SearchBar />
+          <HeroSearch />
         </div>
       </div>
 

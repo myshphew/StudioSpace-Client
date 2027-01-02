@@ -20,7 +20,7 @@ The lamp belongs to the logo, so it is rare. Use the [Lamp component](src/compon
 
 | Scene | Lamp |
 | --- | --- |
-| Top of the home page | Lit, over the headline and the search |
+| Top of the home page | Lit, over the headline and the search. Smaller on phones, so the search fits on the first screen |
 | "List your space" band on the home page | Large, in black and cream on the orange |
 | Top of the About page | A real switch. Lit, over the title and all five studio set-ups |
 | Login pages and the 404 page | A real switch ([room.tsx](src/components/room.tsx)). Lit on the login pages, off on the 404 |
@@ -182,7 +182,7 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Studio card** ([studio-card.tsx](src/components/studio/studio-card.tsx)): a 4:5 photo with a heart button, then name, rating, category, location, price, the availability in words, and a full-width "View Details" button. It has no box around it. All cards in a row have equal height, and the whole card can be clicked.
 
-**Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
+**Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below. On phones the search is one field for the area and a row of studio types, each one tap away from its studios. The date is in the filters there, and the sentence under the headline is left out.
 
 **Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 
