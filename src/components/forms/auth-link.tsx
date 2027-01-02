@@ -17,11 +17,20 @@ export function AuthLink({
   return <AuthLinkLook href={withNext(page, next)}>{children}</AuthLinkLook>;
 }
 
-/** The same link for while the address is still unknown. */
-export function AuthLinkLook({ href, children }: { href: string; children: React.ReactNode }) {
+/** The same link to an address that is already known, or not known yet. */
+export function AuthLinkLook({
+  href,
+  onClick,
+  children,
+}: {
+  href: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       className="font-semibold text-ink underline underline-offset-4 hover:text-body"
     >
       {children}

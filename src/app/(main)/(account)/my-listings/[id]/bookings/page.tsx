@@ -1,5 +1,5 @@
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { StudioBookingsContent } from "@/components/host/studio-bookings-content";
 
 export const metadata = {
@@ -9,16 +9,16 @@ export const metadata = {
 
 export default function ListingBookingsPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
+    <>
+      <AccountHeader
         title="Studio bookings."
         description="Requests and bookings for this space. You confirm or decline each one."
       />
-      <div className="mt-14">
+      <div className="mt-8">
         <RequireAuth>
           <StudioBookingsContent />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }

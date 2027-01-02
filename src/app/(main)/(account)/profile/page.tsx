@@ -1,5 +1,5 @@
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { ProfileContent } from "@/components/account/profile-content";
 
 export const metadata = {
@@ -9,16 +9,16 @@ export const metadata = {
 
 export default function ProfilePage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
+    <>
+      <AccountHeader
         title="My Profile."
         description="How creators and hosts see you — keep it human, keep it current."
       />
-      <div className="mt-14">
+      <div className="mt-8">
         <RequireAuth>
           <ProfileContent />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }

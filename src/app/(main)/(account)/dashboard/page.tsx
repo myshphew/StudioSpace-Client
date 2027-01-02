@@ -1,5 +1,5 @@
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { DashboardContent } from "@/components/account/dashboard-content";
 
 export const metadata = {
@@ -9,16 +9,13 @@ export const metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className="container-page pb-24">
-      <PageHeader
-        title="Dashboard."
-        description="What you host, what needs an answer and what's coming up."
-      />
-      <div className="mt-14">
+    <>
+      <AccountHeader title="Dashboard." />
+      <div className="mt-2.5">
         <RequireAuth>
           <DashboardContent />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }

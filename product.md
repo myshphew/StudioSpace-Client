@@ -109,7 +109,7 @@ One account does both jobs. A creator becomes a host by adding a studio. There i
 | Image upload with imgbb or postimage | Built | Through the server to imgbb, in Add Studio, Update Studio and Profile. Needs `IMGBB_API_KEY`; without it, the site says it is off and accepts photo links. Tried with a real key |
 | Explore page shows all available studios | Built | 12 at a time. Categories are a row of tabs. Search, filters and sorting run on the server and stay in the address |
 | Details page: specs, gallery carousel, amenities, host, reviews | Built | The gallery has previous and next, a counter, arrow keys, swiping and "View All Photos" |
-| "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host |
+| "Book Workspace Now" button that opens a booking dialog | Built | Choose the time on the page or in the dialog. It shows the price and takes a message for the host. On phones and tablets the button stays at the bottom of the screen and opens a sheet instead |
 | My Studio Listings with Update and Delete | Built | Also Pause, Archive and Reopen |
 | Ask before deleting, then show a toast | Built | If the studio has upcoming confirmed bookings, the dialog says why it can't be deleted |
 | Update page with saved values, then a toast and `/my-listings` | Built | At `/studios/edit/[id]`. The old address leads there |
@@ -154,7 +154,7 @@ The first site and the brief disagreed in these places. This is what was decided
 | 4 | Removing a studio | Delete, after a confirmation | Delete, Pause and Archive |
 | 5 | Cancelling | Pending bookings | Pending and confirmed, until the start time |
 | 6 | What blocks a time slot | Confirmed bookings only | The same |
-| 7 | Dashboard | In the avatar menu | A small `/dashboard` with three counts, links and the next bookings |
+| 7 | Dashboard | In the avatar menu | `/dashboard` opens with your next booking. Hosts can answer their first two requests there, and the bookings after that are listed below |
 | 8 | Forgot password | Listed on the login form, but "don't implement" it | The link is there and says reset isn't available yet |
 | 9 | Host guarantee | Promises liability protection and 24/7 support | The section explains what the site really offers, and the Terms agree |
 | 10 | Test login | In the README | Left out on purpose. Everyone registers their own account or uses Google |

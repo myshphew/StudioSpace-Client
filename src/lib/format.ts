@@ -32,13 +32,13 @@ export function formatMonth(moment: string) {
   });
 }
 
-/** Minutes after midnight → `2:30 PM`. */
+/** Minutes after midnight → `2:30 PM`. The space never breaks over two lines. */
 export function formatMinutes(minutes: number) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   const ampm = h % 24 >= 12 ? "PM" : "AM";
   const hour = h % 12 === 0 ? 12 : h % 12;
-  return m === 0 ? `${hour} ${ampm}` : `${hour}:${String(m).padStart(2, "0")} ${ampm}`;
+  return `${hour}${m === 0 ? "" : `:${String(m).padStart(2, "0")}`}\u00a0${ampm}`;
 }
 
 /** `14:30` → `2:30 PM`. */
@@ -46,7 +46,7 @@ export const formatTime = (hhmm: string) => formatMinutes(minutesOf(hhmm));
 
 /** `10 AM – 1 PM`. */
 export const formatRange = (time: { startMin: number; endMin: number }) =>
-  `${formatMinutes(time.startMin)} – ${formatMinutes(time.endMin)}`;
+  `${formatMinutes(time.startMin)}\u00a0– ${formatMinutes(time.endMin)}`;
 
 /** The clock in Dhaka, as `yyyy-mm-dd hh:mm`. */
 export function dhakaClock() {

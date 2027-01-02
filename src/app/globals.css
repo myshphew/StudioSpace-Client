@@ -21,6 +21,8 @@
   --color-field: #8a8980;
   --color-room: #f0ece4;
   --color-beam: #fbfaf7;
+  /* The same light where it falls on a quiet panel */
+  --color-lit: #fbfaf7;
 
   /* Text */
   --color-ink: #111111;
@@ -60,6 +62,7 @@
   --shadow-card: 0 4px 20px rgb(17 17 17 / 0.04);
   --shadow-dropdown: 0 12px 36px rgb(17 17 17 / 0.1);
   --shadow-pop: 0 8px 28px rgb(17 17 17 / 0.14);
+  --shadow-print: 0 2px 5px rgb(17 17 17 / 0.1), 0 16px 32px -14px rgb(17 17 17 / 0.45);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -80,6 +83,7 @@
   --color-field: #77776e;
   --color-room: #0c0c0b;
   --color-beam: #272723;
+  --color-lit: #33332e;
   --color-ink: #f7f4ee;
   --color-body: #d8d4c9;
   --color-muted: #b8b5aa;
@@ -97,6 +101,7 @@
   --shadow-card: 0 4px 20px rgb(0 0 0 / 0.3);
   --shadow-dropdown: 0 12px 36px rgb(0 0 0 / 0.5);
   --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
+  --shadow-print: 0 2px 5px rgb(0 0 0 / 0.4), 0 16px 32px -14px rgb(0 0 0 / 0.9);
   --shimmer: rgb(255 255 255 / 0.06);
 }
 
@@ -113,6 +118,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  html[data-bottom-bar] {
+    @media (width < 64rem) {
+      --bottom-bar: 73px;
+    }
   }
 
   html.lenis,
@@ -133,6 +144,8 @@
     background-color: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Room for the booking bar of a studio page, so it never covers the footer. */
+    padding-bottom: var(--bottom-bar, 0px);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -183,6 +196,15 @@
   text-wrap: balance;
 }
 
+/* The title of an account page, where the content matters more than the title. */
+@utility type-account {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
 @utility type-section {
   font-family: var(--font-display);
   font-size: clamp(2.125rem, 3.4vw, 3rem);
@@ -208,19 +230,15 @@
   line-height: 1.2;
 }
 
-/* The lamp's glow, used as the mark for "you are here". The element needs
-   `relative`, and a little room underneath. */
-@utility glow-mark {
+/* A line under the page, tab or category you are on. The element needs `relative`. */
+@utility line-mark {
   &::after {
     content: "";
     position: absolute;
-    bottom: -5px;
-    left: 50%;
-    width: 18px;
-    height: 9px;
-    margin-left: -9px;
-    border-radius: 0 0 9px 9px;
-    background-color: var(--color-brand-orange);
+    inset-inline: 0;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--color-ink);
   }
 }
 
@@ -265,7 +283,7 @@
   }
 }
 
-/* The lamp switches on once, when the page opens or when it scrolls into view. */
+/* The lamp switches on once, when the page opens. */
 @keyframes lamp-on {
   from {
     fill: var(--color-edge);
@@ -282,19 +300,10 @@
 .light-on {
   animation: light-on 320ms var(--ease-standard) 380ms backwards;
 }
-.lamp-waits {
-  transition: fill 260ms var(--ease-standard) 420ms;
-}
-.reveal:not(.is-inview) .lamp-waits {
-  fill: var(--color-edge);
-}
 @media (prefers-reduced-motion: reduce) {
   .lamp-on,
   .light-on {
     animation: none;
-  }
-  .lamp-waits {
-    transition: none;
   }
 }
 
@@ -360,6 +369,16 @@
     transform: translateY(6px) scale(0.98);
   }
 }
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sink {
+  to {
+    transform: translateY(100%);
+  }
+}
 @keyframes slide-in-right {
   from {
     transform: translateX(100%);
@@ -394,4 +413,15 @@
 }
 [data-state="closed"].anim-sheet {
   animation: slide-out-right 200ms var(--ease-standard);
+}
+[data-state="open"].anim-rise {
+  animation: rise 260ms var(--ease-standard);
+}
+[data-state="closed"].anim-rise {
+  animation: sink 180ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state].anim-rise {
+    animation: none;
+  }
 }

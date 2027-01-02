@@ -7,7 +7,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import useSWRInfinite from "swr/infinite";
 import type { StudioList } from "@/lib/types";
 import { SORT_OPTIONS, type SortValue } from "@/lib/constants";
-import { useToday } from "@/lib/hooks";
+import { useMedia, useToday } from "@/lib/hooks";
 import { useLists } from "@/lib/lists";
 import { formatDate, formatMoney, pluralize } from "@/lib/format";
 import { EmptyState } from "@/components/empty-state";
@@ -22,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
@@ -115,12 +116,13 @@ export function StudiosBrowser() {
   const filters = readFilters(useSearchParams().toString());
   const query = toQuery(filters);
 
-  const today = useToday();
+  const isPhone = useMedia("(width < 40rem)");
   const lists = useLists();
   // A shared link may contain something that is no longer in the list.
   const tags = [...new Set([...(lists.tags ?? []), ...filters.amenities])];
   const [panelOpen, setPanelOpen] = useState(false);
   const categoryRow = useRef<HTMLDivElement>(null);
+  const results = useRef<HTMLParagraphElement>(null);
   const hasCategories = Boolean(lists.categories);
 
   // On a phone the row is wider than the screen, so bring the chosen one into view.
@@ -162,6 +164,24 @@ export function StudiosBrowser() {
     filters.date,
   ].filter(Boolean).length;
   const onlyCategory = filters.category !== "all" && filterCount === 0 && !filters.search;
+
+  // Closing the sheet isn't enough: the studios are still below the fold.
+  const showResults = () => {
+    setPanelOpen(false);
+    results.current?.scrollIntoView({ block: "start" });
+  };
+
+  const fields = (
+    <FilterFields
+      filters={filters}
+      tags={tags}
+      isPhone={isPhone}
+      location={location}
+      onLocation={setLocation}
+      maxPrice={maxPrice}
+      onMaxPrice={setMaxPrice}
+    />
+  );
 
   return (
     <div className="flex flex-col gap-8 pb-24 pt-8">
@@ -211,127 +231,27 @@ export function StudiosBrowser() {
         </div>
       </div>
 
-      {panelOpen ? (
+      {isPhone ? (
+        <Sheet
+          open={panelOpen}
+          onOpenChange={setPanelOpen}
+          title="Filters"
+          footer={
+            <>
+              <Button variant="ghost" className="-ml-3 px-3" onClick={reset} disabled={!query}>
+                Reset
+              </Button>
+              <Button className="flex-1" onClick={showResults}>
+                {data && !error ? `Show ${pluralize(total, "Studio")}` : "Show Studios"}
+              </Button>
+            </>
+          }
+        >
+          <div className="grid gap-x-3 gap-y-5 min-[360px]:grid-cols-2">{fields}</div>
+        </Sheet>
+      ) : panelOpen ? (
         <div className="grid gap-5 rounded-lg border border-line bg-surface p-5 sm:grid-cols-2 sm:p-7">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-location">Location</Label>
-            <Input
-              id="filter-location"
-              value={location}
-              maxLength={100}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="Gulshan, Banani, Dhanmondi..."
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-capacity">Minimum capacity</Label>
-            <Select
-              value={String(filters.minCapacity)}
-              onValueChange={(v) => patch({ minCapacity: Number(v) })}
-            >
-              <SelectTrigger id="filter-capacity" aria-label="Minimum capacity">
-                {filters.minCapacity === 0 ? "Any size" : `${filters.minCapacity}+ people`}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">Any size</SelectItem>
-                {[5, 10, 15, 25].map((n) => (
-                  <SelectItem key={n} value={String(n)}>
-                    {n}+ people
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-price">Highest hourly rate</Label>
-            <div className="flex h-12 items-center gap-3">
-              <input
-                id="filter-price"
-                type="range"
-                min={10}
-                max={ANY_PRICE}
-                step={5}
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))}
-                aria-valuetext={maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
-                className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-ink"
-              />
-              <span className="w-20 text-right text-[15px] font-semibold text-ink">
-                {maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice)}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-date">Available on</Label>
-            <Input
-              id="filter-date"
-              type="date"
-              value={filters.date}
-              min={today || undefined}
-              onChange={(e) => patch({ date: e.target.value })}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="filter-rating">Minimum rating</Label>
-            <Select
-              value={String(filters.minRating)}
-              onValueChange={(v) => patch({ minRating: Number(v) })}
-            >
-              <SelectTrigger id="filter-rating" aria-label="Minimum rating">
-                {filters.minRating === 0 ? "Any rating" : `${filters.minRating}+ stars`}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="0">Any rating</SelectItem>
-                {["4", "4.5", "4.8"].map((n) => (
-                  <SelectItem key={n} value={n}>
-                    {n}+ stars
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {tags.length > 0 ? (
-            <div className="sm:col-span-2">
-              <p className="text-[15px] font-semibold text-ink">Amenities and equipment</p>
-              <div
-                className="mt-2 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Filter by amenities and equipment"
-              >
-                {tags.map((tag) => {
-                  const active = filters.amenities.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() =>
-                        patch({
-                          amenities: active
-                            ? filters.amenities.filter((x) => x !== tag)
-                            : [...filters.amenities, tag],
-                        })
-                      }
-                      className={cn(
-                        "min-h-10 rounded-full border px-4 text-[15px] transition-colors",
-                        active
-                          ? "border-ink bg-strong text-on-strong"
-                          : "border-field text-ink hover:border-ink hover:bg-quiet",
-                      )}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-
+          {fields}
           <div className="flex items-center justify-end sm:col-span-2">
             <Button variant="ghost" onClick={reset} disabled={!query}>
               Reset Filters
@@ -344,7 +264,7 @@ export function StudiosBrowser() {
         ref={categoryRow}
         role="group"
         aria-label="Studio category"
-        className="relative -mx-5 flex gap-7 overflow-x-auto px-5 pb-2.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:gap-y-1 sm:px-0"
+        className="relative -mx-5 flex gap-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-9 sm:gap-y-1 sm:px-0"
       >
         {[{ id: "all", label: "All spaces" }, ...(lists.categories ?? [])].map((tab) => {
           const isActive = filters.category === tab.id;
@@ -356,7 +276,7 @@ export function StudiosBrowser() {
               onClick={() => patch({ category: tab.id })}
               className={cn(
                 "relative h-11 shrink-0 whitespace-nowrap font-display text-xl font-bold tracking-[-0.02em] transition-colors focus-visible:-outline-offset-2",
-                isActive ? "glow-mark text-ink" : "text-muted hover:text-ink",
+                isActive ? "line-mark text-ink" : "text-muted hover:text-ink",
               )}
             >
               {tab.label}
@@ -371,7 +291,7 @@ export function StudiosBrowser() {
       </div>
 
       {data ? (
-        <p className="-mt-2 text-muted" role="status">
+        <p ref={results} className="-mt-2 scroll-mt-20 text-muted" role="status">
           {pluralize(total, "space")} to explore
           {filters.date ? `, free on ${formatDate(filters.date)}` : ""}
         </p>
@@ -418,5 +338,173 @@ export function StudiosBrowser() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Every filter, in the panel on large screens and in the sheet on phones. Both
+ * show the same fields. Only the order differs, so that two short ones fit side
+ * by side on a phone.
+ */
+function FilterFields({
+  filters,
+  tags,
+  isPhone,
+  location,
+  onLocation,
+  maxPrice,
+  onMaxPrice,
+}: {
+  filters: Filters;
+  tags: string[];
+  isPhone: boolean;
+  location: string;
+  onLocation: (value: string) => void;
+  maxPrice: number;
+  onMaxPrice: (value: number) => void;
+}) {
+  const today = useToday();
+  const priceName = maxPrice >= ANY_PRICE ? "Any price" : formatMoney(maxPrice);
+
+  const capacityField = (
+    <div className="flex min-w-0 flex-col gap-2">
+      <Label htmlFor="filter-capacity">{isPhone ? "People" : "Minimum capacity"}</Label>
+      <Select
+        value={String(filters.minCapacity)}
+        onValueChange={(v) => patch({ minCapacity: Number(v) })}
+      >
+        <SelectTrigger
+          id="filter-capacity"
+          aria-label={isPhone ? "People" : "Minimum capacity"}
+        >
+          {filters.minCapacity === 0 ? "Any size" : `${filters.minCapacity}+ people`}
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="0">Any size</SelectItem>
+          {[5, 10, 15, 25].map((n) => (
+            <SelectItem key={n} value={String(n)}>
+              {n}+ people
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+
+  const dateField = (
+    <div className="flex min-w-0 flex-col gap-2">
+      <Label htmlFor="filter-date">Available on</Label>
+      <Input
+        id="filter-date"
+        type="date"
+        // Date fields on an iPhone would otherwise be wider than half the sheet.
+        className="min-w-0"
+        value={filters.date}
+        min={today || undefined}
+        onChange={(e) => patch({ date: e.target.value })}
+      />
+    </div>
+  );
+
+  return (
+    <>
+      <div className="flex flex-col gap-2 min-[360px]:max-sm:col-span-2">
+        <Label htmlFor="filter-location">Location</Label>
+        <Input
+          id="filter-location"
+          value={location}
+          maxLength={100}
+          onChange={(e) => onLocation(e.target.value)}
+          placeholder="Gulshan, Banani, Dhanmondi..."
+        />
+      </div>
+
+      {isPhone ? dateField : capacityField}
+      {isPhone ? capacityField : null}
+
+      <div className="flex flex-col gap-2 min-[360px]:max-sm:col-span-2">
+        <div className="flex items-baseline justify-between gap-4">
+          <Label htmlFor="filter-price">Highest hourly rate</Label>
+          <span className="text-[15px] font-semibold text-ink sm:hidden" aria-hidden>
+            {priceName}
+          </span>
+        </div>
+        <div className="flex h-8 items-center gap-3 sm:h-12">
+          <input
+            id="filter-price"
+            type="range"
+            min={10}
+            max={ANY_PRICE}
+            step={5}
+            value={maxPrice}
+            onChange={(e) => onMaxPrice(Number(e.target.value))}
+            aria-valuetext={priceName}
+            className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-ink"
+          />
+          <span className="hidden w-20 text-right text-[15px] font-semibold text-ink sm:block">
+            {priceName}
+          </span>
+        </div>
+      </div>
+
+      {isPhone ? null : dateField}
+
+      <div className="flex flex-col gap-2 min-[360px]:max-sm:col-span-2">
+        <Label htmlFor="filter-rating">Minimum rating</Label>
+        <Select
+          value={String(filters.minRating)}
+          onValueChange={(v) => patch({ minRating: Number(v) })}
+        >
+          <SelectTrigger id="filter-rating" aria-label="Minimum rating">
+            {filters.minRating === 0 ? "Any rating" : `${filters.minRating}+ stars`}
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="0">Any rating</SelectItem>
+            {["4", "4.5", "4.8"].map((n) => (
+              <SelectItem key={n} value={n}>
+                {n}+ stars
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {tags.length > 0 ? (
+        <div className="min-[360px]:col-span-2">
+          <p className="text-[15px] font-semibold text-ink">Amenities and equipment</p>
+          <div
+            className="mt-2 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter by amenities and equipment"
+          >
+            {tags.map((tag) => {
+              const active = filters.amenities.includes(tag);
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    patch({
+                      amenities: active
+                        ? filters.amenities.filter((x) => x !== tag)
+                        : [...filters.amenities, tag],
+                    })
+                  }
+                  className={cn(
+                    "min-h-10 rounded-full border px-4 text-[15px] transition-colors",
+                    active
+                      ? "border-ink bg-strong text-on-strong"
+                      : "border-field text-ink hover:border-ink hover:bg-quiet",
+                  )}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

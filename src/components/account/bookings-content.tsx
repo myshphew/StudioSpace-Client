@@ -2,15 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { Mail, MapPin } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Booking, BookingStatus } from "@/lib/types";
+import { changeAddress } from "@/lib/address";
 import { api, errorMessage } from "@/lib/api";
 import { useMyBookings } from "@/lib/bookings";
 import { formatMoney, formatRange, formatShortDate } from "@/lib/format";
 import { refreshBookings } from "@/lib/refresh";
 import { EmptyState } from "@/components/empty-state";
+import { FilterPills } from "@/components/filter-pills";
 import { LoadError } from "@/components/load-error";
+import { DateBlock } from "@/components/booking/date-block";
 import { InvoiceButton } from "@/components/booking/invoice-button";
 import { BookingStatusBadge } from "@/components/status";
 import { StudioImage } from "@/components/studio/studio-image";
@@ -23,9 +27,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 
-const TABS: { value: string; label: string; statuses?: BookingStatus[] }[] = [
+const FILTERS: { value: string; label: string; statuses?: BookingStatus[] }[] = [
   { value: "all", label: "All" },
   { value: "pending", label: "Pending", statuses: ["pending"] },
   { value: "confirmed", label: "Confirmed", statuses: ["confirmed"] },
@@ -34,147 +38,233 @@ const TABS: { value: string; label: string; statuses?: BookingStatus[] }[] = [
   { value: "declined", label: "Not accepted", statuses: ["declined", "expired"] },
 ];
 
+const isOpen = (booking: Booking) =>
+  booking.status === "pending" || booking.status === "confirmed";
+const detailsButtonId = (booking: Booking) => `details-of-${booking.id}`;
+const cancelButtonId = (booking: Booking) => `cancel-${booking.id}`;
+
 export function BookingsContent() {
   const { data, error, mutate } = useMyBookings();
-  const [tab, setTab] = useState("all");
+  // The address holds the chosen part and the booking with its details open,
+  // so a link from the Dashboard, a reload and the back button all show the right one.
+  const params = useSearchParams();
+  const filter = FILTERS.find((f) => f.value === params.get("show")) ?? FILTERS[0];
+  const expanded = params.get("booking");
+  const setFilter = (value: string) => changeAddress({ show: value === "all" ? null : value });
+  const [cancelling, setCancelling] = useState<Booking | null>(null);
+  const [isCancelling, setIsCancelling] = useState(false);
 
   if (!data) {
     if (error) return <LoadError error={error} onRetry={() => mutate()} />;
     return <ListSkeleton />;
   }
 
-  const inTab = (statuses?: BookingStatus[]) =>
+  if (data.bookings.length === 0) {
+    return (
+      <EmptyState
+        title="No bookings yet."
+        description="Your next creative session starts with a request. Find a space and pick a time."
+        action={
+          <Button asChild>
+            <Link href="/studios">Explore Studios</Link>
+          </Button>
+        }
+      />
+    );
+  }
+
+  const inFilter = (statuses?: BookingStatus[]) =>
     statuses ? data.bookings.filter((b) => statuses.includes(b.status)) : data.bookings;
-  const visible = inTab(TABS.find((t) => t.value === tab)?.statuses);
+  const visible = inFilter(filter.statuses);
+  // The server sends the latest date first. What is still to come reads better the other way.
+  const groups = [
+    { title: "Coming up", bookings: visible.filter(isOpen).reverse() },
+    { title: "Earlier and closed", bookings: visible.filter((booking) => !isOpen(booking)) },
+  ].filter((group) => group.bookings.length > 0);
 
   return (
-    <Tabs value={tab} onValueChange={setTab}>
-      <TabsList>
-        {TABS.map((t) => (
-          <TabsTrigger key={t.value} value={t.value}>
-            {t.label}
-            <span className="ml-1.5 font-sans text-sm font-medium tracking-normal text-muted">{inTab(t.statuses).length}</span>
-          </TabsTrigger>
-        ))}
-      </TabsList>
+    <div className="@container">
+      <FilterPills
+        label="Show bookings"
+        options={FILTERS.map((f) => ({ ...f, count: inFilter(f.statuses).length }))}
+        value={filter.value}
+        onChange={setFilter}
+      />
 
-      <TabsContent value={tab} forceMount>
-        {visible.length > 0 ? (
-          <ul className="flex flex-col gap-4">
-            {visible.map((booking) => (
-              <BookingRow key={booking.id} booking={booking} />
-            ))}
-          </ul>
-        ) : data.bookings.length === 0 ? (
-          <EmptyState
-            title="No bookings yet."
-            description="Your next creative session starts with a request. Find a space and pick a time."
-            action={
-              <Button asChild>
-                <Link href="/studios">Explore Studios</Link>
-              </Button>
-            }
-          />
-        ) : (
-          <EmptyState
-            title="Nothing here right now."
-            description="None of your bookings are in this state."
-            action={
-              <Button variant="secondary" onClick={() => setTab("all")}>
-                Show All
-              </Button>
-            }
-          />
-        )}
-      </TabsContent>
-    </Tabs>
+      {groups.length > 0 ? (
+        groups.map((group) => (
+          <section key={group.title} className="mt-9">
+            <h2 className="type-card text-ink">{group.title}</h2>
+            <ul className="mt-4 border-b border-line">
+              {group.bookings.map((booking) => (
+                <BookingRow
+                  key={booking.id}
+                  booking={booking}
+                  isExpanded={expanded === booking.id}
+                  onToggle={() =>
+                    changeAddress({ booking: expanded === booking.id ? null : booking.id })
+                  }
+                  onCancel={() => {
+                    setCancelling(booking);
+                    setIsCancelling(true);
+                  }}
+                />
+              ))}
+            </ul>
+          </section>
+        ))
+      ) : (
+        <EmptyState
+          className="mt-8"
+          title="Nothing here right now."
+          description="None of your bookings are in this state."
+          action={
+            <Button variant="secondary" onClick={() => setFilter("all")}>
+              Show All
+            </Button>
+          }
+        />
+      )}
+
+      {cancelling ? (
+        <CancelDialog booking={cancelling} open={isCancelling} onOpenChange={setIsCancelling} />
+      ) : null}
+    </div>
   );
 }
 
-function BookingRow({ booking }: { booking: Booking }) {
-  const [isCancelling, setIsCancelling] = useState(false);
-  const canCancel = booking.status === "pending" || booking.status === "confirmed";
+function BookingRow({
+  booking,
+  isExpanded,
+  onToggle,
+  onCancel,
+}: {
+  booking: Booking;
+  isExpanded: boolean;
+  onToggle: () => void;
+  onCancel: () => void;
+}) {
+  const detailsId = `booking-${booking.id}`;
 
   return (
-    <li className="flex flex-col gap-5 rounded-md border border-line bg-surface p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+    <li className="grid grid-cols-[64px_minmax(0,1fr)_30px] items-start gap-x-3.5 gap-y-4 border-t border-line py-5 @2xl:grid-cols-[48px_92px_minmax(0,1fr)_auto] @2xl:items-center @2xl:gap-x-5.5 @min-[54rem]:grid-cols-[48px_92px_minmax(0,1fr)_auto_auto]">
+      <DateBlock date={booking.date} className="hidden @2xl:flex" />
       <Link
         href={`/studios/${booking.studioId}`}
         tabIndex={-1}
         aria-hidden
-        className="relative aspect-[4/3] overflow-hidden rounded-sm bg-quiet sm:aspect-auto sm:size-24 sm:shrink-0"
+        className="relative size-16 overflow-hidden rounded-sm bg-quiet @2xl:h-[70px] @2xl:w-[92px]"
       >
-        <StudioImage
-          src={booking.studioImage}
-          alt=""
-          sizes="(min-width: 640px) 120px, 92vw"
-          className="object-cover"
-        />
+        <StudioImage src={booking.studioImage} alt="" sizes="92px" className="object-cover" />
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="min-w-0 text-[15px] text-body">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Link
             href={`/studios/${booking.studioId}`}
-            className="min-w-0 break-words font-display text-lg font-bold tracking-[-0.025em] text-ink underline-offset-4 hover:underline"
+            className="min-w-0 break-words font-display text-lg font-bold leading-snug tracking-[-0.025em] text-ink underline-offset-4 hover:underline"
           >
             {booking.studioName}
           </Link>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="text-[15px] text-body">
-          {formatShortDate(booking.date)} · {formatRange(booking)}
+        <p className="mt-1 font-medium text-ink">
+          <span className="@2xl:hidden">{formatShortDate(booking.date)}, </span>
+          {formatRange(booking)}
         </p>
-        {booking.hostName ? (
-          <p className="flex items-start gap-2 text-[15px] text-body">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
-            {booking.address || booking.studioArea}
-          </p>
-        ) : null}
-        {booking.hostEmail ? (
-          <p className="flex items-start gap-2 text-[15px] text-body">
-            <Mail className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
-            <span className="min-w-0 break-words">
-              {booking.hostName},{" "}
-              <a href={`mailto:${booking.hostEmail}`} className="underline underline-offset-4">
-                {booking.hostEmail}
-              </a>
-            </span>
-          </p>
-        ) : null}
-        {booking.closedReason ? (
-          <p className="text-[15px] text-body">{booking.closedReason}</p>
-        ) : null}
-        {booking.message ? (
-          <p className="max-w-xl truncate text-[15px] text-muted" title={booking.message}>
-            “{booking.message}”
-          </p>
-        ) : null}
-        <p className="text-sm text-muted">
-          {booking.reference} · {formatMoney(booking.total)}
-          {booking.securityDeposit > 0 ? ` · deposit ${formatMoney(booking.securityDeposit)}` : ""},
-          paid directly to the host
+        <p className="mt-0.5 break-words">
+          {booking.address || booking.studioArea}
+          {booking.status === "pending" ? ". You get the address once the host confirms." : ""}
         </p>
+        {booking.closedReason ? <p className="mt-0.5">{booking.closedReason}</p> : null}
       </div>
 
-      <div className="flex shrink-0 flex-wrap gap-2.5 empty:hidden sm:flex-col sm:items-stretch">
-        <InvoiceButton booking={booking} label={`Download invoice for ${booking.studioName}`} />
-        {canCancel ? (
+      <div className="col-span-full row-start-2 flex gap-2 empty:hidden @2xl:col-start-3 @min-[54rem]:col-end-5 @min-[54rem]:col-start-4 @min-[54rem]:row-start-1">
+        <InvoiceButton
+          booking={booking}
+          label={`Download invoice for ${booking.studioName}`}
+          className="px-3 @max-2xl:flex-1"
+        />
+        {isOpen(booking) ? (
           <Button
+            id={cancelButtonId(booking)}
             variant="secondary"
             size="sm"
             aria-label={`Cancel booking at ${booking.studioName}`}
-            onClick={() => setIsCancelling(true)}
+            onClick={onCancel}
+            className="px-3 @max-2xl:flex-1"
           >
             Cancel Booking
           </Button>
         ) : null}
       </div>
 
-      <CancelDialog booking={booking} open={isCancelling} onOpenChange={setIsCancelling} />
+      {/* On phones only the arrow, in the corner. */}
+      <Button
+        id={detailsButtonId(booking)}
+        variant="ghost"
+        size="sm"
+        aria-expanded={isExpanded}
+        aria-controls={isExpanded ? detailsId : undefined}
+        aria-label={`Details of ${booking.studioName}, ${formatShortDate(booking.date)}`}
+        onClick={onToggle}
+        className="col-start-3 row-start-1 -my-2 w-11 px-0 font-medium text-body @2xl:col-start-4 @2xl:my-0 @2xl:w-auto @2xl:px-3 @min-[54rem]:-ml-3.5 @min-[54rem]:col-start-5"
+      >
+        <span className="hidden @2xl:inline">Details</span>
+        <ChevronDown
+          className={cn("size-4 transition-transform duration-200", isExpanded && "rotate-180")}
+          aria-hidden
+        />
+      </Button>
+
+      {isExpanded ? <BookingFacts id={detailsId} booking={booking} /> : null}
     </li>
   );
 }
 
+function BookingFacts({ id, booking }: { id: string; booking: Booking }) {
+  return (
+    <dl
+      id={id}
+      className="col-span-full grid gap-x-7 gap-y-4 rounded-md bg-quiet px-5 py-4.5 text-[15px] text-ink @md:grid-cols-2 @2xl:col-start-2 @min-[54rem]:grid-cols-3"
+    >
+      {booking.hostName ? (
+        <Fact name="Host">
+          {booking.hostName}
+          {booking.hostEmail ? (
+            <>
+              ,{" "}
+              <a href={`mailto:${booking.hostEmail}`} className="underline underline-offset-4">
+                {booking.hostEmail}
+              </a>
+            </>
+          ) : null}
+        </Fact>
+      ) : null}
+      <Fact name="Price">{formatMoney(booking.total)}, paid directly to the host</Fact>
+      {booking.securityDeposit > 0 ? (
+        <Fact name="Deposit">{formatMoney(booking.securityDeposit)}</Fact>
+      ) : null}
+      {booking.message ? (
+        <Fact name="Your message">
+          <span className="whitespace-pre-line">“{booking.message}”</span>
+        </Fact>
+      ) : null}
+      <Fact name="Reference">{booking.reference}</Fact>
+    </dl>
+  );
+}
+
+function Fact({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-sm text-muted">{name}</dt>
+      <dd className="mt-0.5 [overflow-wrap:anywhere]">{children}</dd>
+    </div>
+  );
+}
+
+/** One dialog for the whole list, because a cancelled booking moves to another part of it. */
 function CancelDialog({
   booking,
   open,
@@ -212,7 +302,16 @@ function CancelDialog({
         onOpenChange(next);
       }}
     >
-      <DialogContent>
+      <DialogContent
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          // The button that opened this is gone once the booking is cancelled.
+          const button =
+            document.getElementById(cancelButtonId(booking)) ??
+            document.getElementById(detailsButtonId(booking));
+          button?.focus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>Cancel this booking?</DialogTitle>
           <DialogDescription>
@@ -241,12 +340,20 @@ function CancelDialog({
   );
 }
 
+/** Also used by the lists of booking requests. */
 export function ListSkeleton() {
   return (
-    <div className="flex flex-col gap-4" aria-busy="true">
-      <div className="skeleton mb-4 h-10 w-full max-w-md" />
-      <div className="skeleton h-32 w-full rounded-md" />
-      <div className="skeleton h-32 w-full rounded-md" />
+    <div aria-busy="true">
+      <div className="skeleton mb-9 h-11 w-full max-w-lg rounded-sm" />
+      {[1, 2, 3].map((row) => (
+        <div key={row} className="flex gap-5 border-t border-line py-5">
+          <div className="skeleton size-16 shrink-0 rounded-sm" />
+          <div className="flex w-full flex-col gap-2.5 pt-1">
+            <div className="skeleton h-5 w-full max-w-60 rounded-xs" />
+            <div className="skeleton h-4 w-full max-w-96 rounded-xs" />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

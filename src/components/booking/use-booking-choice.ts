@@ -27,6 +27,17 @@ function pickedFrom(params: URLSearchParams): Picked {
   };
 }
 
+/** The studio's page with this choice in its address, to come back to after logging in. */
+export function addressWithChoice(studio: Studio, choice: BookingChoice) {
+  const query = new URLSearchParams();
+  if (choice.date) query.set("date", choice.date);
+  if (choice.startMin !== null) {
+    query.set("start", String(choice.startMin));
+    query.set("hours", String(choice.hours));
+  }
+  return `/studios/${studio.id}?${query}`;
+}
+
 /** The studio's confirmed bookings. Everything on the page shares one request. */
 const useBusyTimes = (studio: Studio) =>
   useSWR<{ booked: BusyTime[] }>(`/studios/${studio.id}/availability`);

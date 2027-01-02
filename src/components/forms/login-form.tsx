@@ -18,7 +18,22 @@ function googleProblem(code: string | null) {
   return "Google login didn't work. Try again, or use your email.";
 }
 
-export function LoginForm() {
+export function LoginForm({
+  id = "login",
+  submitLabel = "Log In",
+  busyLabel = "Logging in...",
+  next,
+  onLoggedIn,
+}: {
+  /** Names the fields. Next.js keeps pages in memory, so two forms can't share names. */
+  id?: string;
+  submitLabel?: string;
+  busyLabel?: string;
+  /** Where Google brings people back to. Taken from the address when left out. */
+  next?: string;
+  /** Runs once the person is logged in, in place of moving on to another page. */
+  onLoggedIn?: () => Promise<void>;
+}) {
   const { refresh } = useSession();
   const googleError = googleProblem(useSearchParams().get("error"));
   const [email, setEmail] = useState("");
@@ -40,9 +55,13 @@ export function LoginForm() {
         method: "POST",
         body: { email: email.trim(), password },
       });
-      // GuestOnly moves on to the right page as soon as the session arrives.
-      await refresh();
-      toast.success("Welcome back.");
+      if (onLoggedIn) {
+        await onLoggedIn();
+      } else {
+        // GuestOnly moves on to the right page as soon as the session arrives.
+        await refresh();
+        toast.success("Welcome back.");
+      }
       setPassword("");
     } catch (error) {
       const isWrong = error instanceof ApiError && [400, 401].includes(error.status);
@@ -63,9 +82,9 @@ export function LoginForm() {
         </p>
       ) : null}
 
-      <Field label="Email address" htmlFor="login-email" required>
+      <Field label="Email address" htmlFor={`${id}-email`} required>
         <Input
-          id="login-email"
+          id={`${id}-email`}
           type="email"
           autoComplete="email"
           value={email}
@@ -76,7 +95,7 @@ export function LoginForm() {
 
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-4">
-          <Label htmlFor="login-password" required>
+          <Label htmlFor={`${id}-password`} required>
             Password
           </Label>
           <button
@@ -89,7 +108,7 @@ export function LoginForm() {
           </button>
         </div>
         <Input
-          id="login-password"
+          id={`${id}-password`}
           type="password"
           autoComplete="current-password"
           value={password}
@@ -108,11 +127,11 @@ export function LoginForm() {
       </div>
 
       <Button type="submit" size="lg" disabled={busy}>
-        {busy ? "Logging in..." : "Log In"}
+        {busy ? busyLabel : submitLabel}
       </Button>
 
       <OrDivider />
-      <GoogleButton />
+      <GoogleButton next={next} />
     </form>
   );
 }

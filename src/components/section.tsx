@@ -22,7 +22,7 @@ export function SectionHeading({
   );
 }
 
-/** The title at the top of every page except Home. */
+/** The title at the top of every page except Home and the account pages. */
 export function PageHeader({
   title,
   description,
@@ -37,6 +37,26 @@ export function PageHeader({
       <h1 className="type-page max-w-4xl text-ink">{title}</h1>
       {description ? (
         <p className="max-w-2xl text-lg leading-relaxed text-body">{description}</p>
+      ) : null}
+    </header>
+  );
+}
+
+/** The title at the top of an account page, beside the account menu. */
+export function AccountHeader({
+  title,
+  description,
+  className,
+}: {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <header className={cn("flex flex-col gap-2.5", className)}>
+      <h1 className="type-account text-ink">{title}</h1>
+      {description ? (
+        <p className="max-w-[800px] leading-relaxed text-body">{description}</p>
       ) : null}
     </header>
   );

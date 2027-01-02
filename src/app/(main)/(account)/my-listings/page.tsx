@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RequireAuth } from "@/components/gates";
-import { PageHeader } from "@/components/section";
+import { AccountHeader } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { MyListingsContent } from "@/components/host/my-listings-content";
 
@@ -11,9 +11,9 @@ export const metadata = {
 
 export default function MyListingsPage() {
   return (
-    <div className="container-page pb-24">
+    <>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <PageHeader
+        <AccountHeader
           title="My Studio Listings."
           description="All your studios in one place. Publish, update, pause or delete them here."
           className="max-w-2xl"
@@ -22,11 +22,11 @@ export default function MyListingsPage() {
           <Link href="/add-studio">Add New Studio</Link>
         </Button>
       </div>
-      <div className="mt-14">
+      <div className="mt-8">
         <RequireAuth>
           <MyListingsContent />
         </RequireAuth>
       </div>
-    </div>
+    </>
   );
 }

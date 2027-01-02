@@ -8,12 +8,11 @@ import { formatDate, formatMoney, formatMonth, formatTime, pluralize } from "@/l
 import { useNow } from "@/lib/hooks";
 import { Avatar } from "@/components/avatar";
 import { Gallery } from "@/components/studio/gallery";
+import { BookingBar } from "@/components/booking/booking-bar";
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { SimilarStudios } from "@/components/studio/similar-studios";
 import { FavoriteButton } from "@/components/studio/favorite-button";
 import { StarRating, StarRow } from "@/components/status";
-import { Lamp } from "@/components/lamp";
-import { Button } from "@/components/ui/button";
 import { useFreeDay } from "@/components/booking/use-booking-choice";
 
 const NOT_BOOKABLE: Partial<Record<ListingStatus, string>> = {
@@ -73,10 +72,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
                 <p className="text-muted">No reviews yet</p>
               )}
               {NOT_BOOKABLE[studio.status] ? (
-                <p className="flex items-center gap-2 font-semibold">
-                  <Lamp className="w-5" />
-                  {NOT_BOOKABLE[studio.status]}
-                </p>
+                <p className="font-semibold">{NOT_BOOKABLE[studio.status]}</p>
               ) : (
                 <NextFreeDay studio={studio} />
               )}
@@ -93,17 +89,7 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
           <Gallery images={studio.images} studioName={studio.name} />
         </div>
 
-        {/* On smaller screens the booking panel is further down the page. */}
-        <div className="mt-6 flex items-center justify-between gap-4 lg:hidden">
-          <p className="text-muted">
-            <span className="type-block text-ink">{formatMoney(studio.hourlyRate)}</span> / hr
-          </p>
-          {studio.status === "active" ? (
-            <Button asChild variant="dark">
-              <a href={`#book-${studio.id}`}>See Free Times</a>
-            </Button>
-          ) : null}
-        </div>
+        <BookingBar studio={studio} hostName={host.name} />
 
         <div className="mt-14 grid gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-x-20">
           <div className="flex min-w-0 flex-col gap-14">
@@ -178,11 +164,11 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
             ) : null}
           </div>
 
-          {/* Taller than most screens, so it stops at its button, not at its top. */}
-          <div
-            id={`book-${studio.id}`}
-            className="scroll-mt-24 lg:flex lg:flex-col lg:justify-end [@media(min-height:1120px)]:lg:justify-start"
-          >
+          {/*
+            Smaller screens have BookingBar instead. This one is taller than most
+            screens, so it stops at its button, not at its top.
+          */}
+          <div className="hidden lg:flex lg:flex-col lg:justify-end [@media(min-height:1120px)]:lg:justify-start">
             <div className="lg:sticky lg:bottom-6 [@media(min-height:1120px)]:lg:bottom-auto [@media(min-height:1120px)]:lg:top-24">
               <BookingPanel studio={studio} hostName={host.name} />
             </div>
@@ -197,14 +183,14 @@ export function StudioDetailContent({ studio, host, reviews }: StudioPage) {
 
 const CRUMB = "inline-block py-2 underline-offset-4 hover:text-ink hover:underline";
 
-/** Lit while there is still a day to book. */
 function NextFreeDay({ studio }: { studio: Studio }) {
   const { isReady, freeDay } = useFreeDay(studio);
   if (!isReady) return null;
   return (
-    <p className="flex items-center gap-2 font-semibold">
-      <Lamp lit={freeDay !== null} className="w-5" />
-      {freeDay ? `Next free on ${formatDate(freeDay, { weekday: "short", month: "short", day: "numeric" })}` : "No free days right now"}
+    <p className="font-semibold">
+      {freeDay
+        ? `Next free on ${formatDate(freeDay, { weekday: "short", month: "short", day: "numeric" })}`
+        : "No free days right now"}
     </p>
   );
 }

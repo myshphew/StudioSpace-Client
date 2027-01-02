@@ -1,8 +1,7 @@
-import { Star } from "lucide-react";
+import { Check, Clock, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BOOKING_STATUS_META, LISTING_STATUS_META, type StatusMeta } from "@/lib/constants";
 import type { BookingStatus, ListingStatus } from "@/lib/types";
-import { Lamp } from "@/components/lamp";
 import { Badge } from "@/components/ui/badge";
 
 export function StarRating({
@@ -45,7 +44,7 @@ export function StarRow({ value, className }: { value: number; className?: strin
   );
 }
 
-/** Always says the status in words. The lamp only repeats it: lit is yes, unlit is not now. */
+/** Always says the status in words. The colour and the small icon only repeat it. */
 export function BookingStatusBadge({ status }: { status: BookingStatus }) {
   return <StatusBadge {...BOOKING_STATUS_META[status]} />;
 }
@@ -54,10 +53,11 @@ export function ListingStatusBadge({ status }: { status: ListingStatus }) {
   return <StatusBadge {...LISTING_STATUS_META[status]} />;
 }
 
-function StatusBadge({ label, description, lamp, isProblem }: StatusMeta) {
+function StatusBadge({ label, description, tone }: StatusMeta) {
   return (
-    <Badge tone={isProblem ? "error" : lamp ? "lamp" : "neutral"} title={description}>
-      {lamp ? <Lamp lit={lamp === "lit"} className="-my-0.5 w-3.5" /> : null}
+    <Badge tone={tone} title={description}>
+      {tone === "success" ? <Check className="size-3.5" strokeWidth={2.5} aria-hidden /> : null}
+      {tone === "waiting" ? <Clock className="size-3.5" aria-hidden /> : null}
       {label}
     </Badge>
   );
