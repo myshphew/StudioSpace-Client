@@ -6,7 +6,6 @@ import { Hero } from "@/components/marketing/hero";
 import { HomeSteps } from "@/components/marketing/home-steps";
 import { HostGuarantee } from "@/components/marketing/host-guarantee";
 import { PhotoPrints } from "@/components/marketing/photo-prints";
-import { Sticker } from "@/components/marketing/sticker";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section";
 import { Button } from "@/components/ui/button";
@@ -20,11 +19,7 @@ export default function HomePage() {
       </div>
       <CategoryGrid />
       <HomeSteps />
-      <div className="relative flex flex-col gap-20 py-20 sm:gap-28 sm:py-28">
-        <Sticker
-          name="clapper"
-          className="right-[8%] top-0 w-22 -translate-y-1/2 rotate-6 sm:w-32 lg:w-36"
-        />
+      <div className="flex flex-col gap-20 py-20 sm:gap-28 sm:py-28">
         <WhyStudioSpace />
         <HostGuarantee />
       </div>

@@ -14,19 +14,19 @@ const PRINTS = [
   {
     src: artStudio,
     alt: "A painter's studio with canvases, a white chair and shelves of paint",
-    className: "left-[2%] top-[4%] w-[55%] -rotate-7",
+    className: "left-[5.2%] top-[4%] w-[55%] -rotate-7",
     photo: "aspect-[13/10] object-[60%_50%]",
   },
   {
     src: photoStudio,
     alt: "A wooden chair in front of a glowing orange backdrop",
-    className: "right-[3%] top-[9%] w-[52%] rotate-5",
+    className: "right-[3%] top-[10.7%] w-[52%] rotate-5",
     photo: "aspect-[10/11] object-[52%_50%]",
   },
   {
     src: recordingStudio,
     alt: "A wood-lined recording studio with speakers around a mixing desk",
-    className: "bottom-[2%] left-[4%] w-[57%] -rotate-2",
+    className: "bottom-[2%] left-[0.8%] w-[57%] -rotate-2",
     photo: "aspect-[13/9]",
   },
 ];

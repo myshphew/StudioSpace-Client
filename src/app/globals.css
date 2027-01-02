@@ -241,11 +241,6 @@
   line-height: 1.2;
 }
 
-/* Follows the shape of a cut-out sticker, which a box shadow can't. */
-@utility sticker-shadow {
-  filter: drop-shadow(0 1px 2px rgb(17 17 17 / 0.2)) drop-shadow(0 8px 10px rgb(17 17 17 / 0.16));
-}
-
 /* A line under the page, tab or category you are on. The element needs `relative`. */
 @utility line-mark {
   &::after {

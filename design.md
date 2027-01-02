@@ -183,8 +183,6 @@ Reuse these before making something new. They live in [src/components](src/compo
 
 **Home hero** ([hero.tsx](src/components/marketing/hero.tsx)): the lamp hangs from the header and lights the headline and the search, with a strip of photos below.
 
-**Sticker** ([sticker.tsx](src/components/marketing/sticker.tsx)): one clapperboard on the home page, tilted, across the edge above "More than four walls". It is a plain cream shape with a white edge and a few large solid shapes in charcoal, orange, honey `#F5B546` and clay `#A8431C`. No words, no thin detail and no lamp. It looks the same in both themes and never covers words or buttons. Don't add more of them without a good reason.
-
 **Photo prints** ([photo-prints.tsx](src/components/marketing/photo-prints.tsx)): three printed photos of studios, lying on the page next to "More than four walls", with the stamp on the corner. No box or colour behind them. The paper stays white in the dark theme. The photos are warm and woody, show three kinds of studio, have no people in them, and are saved in the project.
 
 **One room, one day** ([one-room.tsx](src/components/about/one-room.tsx)): the top of the About page. An empty room stays in view while you scroll, and a photographer, a painter, a podcast and a band use it at 8 AM, 12 PM, 4 PM and 8 PM. The buttons with the times do the same as scrolling. The page ends in the same room the next morning.
